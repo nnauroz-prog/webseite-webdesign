@@ -518,6 +518,46 @@ export const SERIEN_AKTUELL: Record<string, StorySerie> = {
       },
     ],
   },
+  "2026-11-29": {
+    titel: "Wie bezahlt man",
+    folien: [
+      {
+        rolle: "aufhaenger",
+        kicker: "Hand aufs Herz",
+        text: "Zahlt man bei Ihnen mit Karte? Die Frage stellt sich vor der Tür.",
+        betont: "vor der Tür",
+        zusatz:
+          "Wer es nicht weiß, kommt mit leerem Portemonnaie, oder kommt gar nicht erst.",
+        thema: "vertrauen",
+      },
+      {
+        rolle: "problem",
+        kicker: "Red Flag",
+        text: "Auf der Website steht nichts zu Bezahlung, Anzahlung oder Rechnung.",
+        betont: "oder Rechnung",
+        zusatz:
+          "Gerade bei größeren Aufträgen ist das die stille Frage: Muss ich etwas vorstrecken?",
+        thema: "anfrage",
+      },
+      {
+        rolle: "loesung",
+        kicker: "Green Flag",
+        text: "Ein kurzer Absatz sagt, wie und wann bezahlt wird.",
+        betont: "wann bezahlt wird",
+        zusatz:
+          "Karte vor Ort, Rechnung nach Abschluss: Klarheit nimmt die letzte Hürde vor dem Anruf.",
+        thema: "texte",
+      },
+      {
+        rolle: "einladung",
+        kicker: "Kurz gesagt",
+        text: "Erzählen Sie uns, wie man bei Ihnen bezahlt.",
+        betont: "bei Ihnen bezahlt",
+        zusatz: "Daraus wird ein Absatz, der eine Frage weniger offenlässt.",
+        thema: "anfrage",
+      },
+    ],
+  },
 };
 
 /** Die Serie des Tages (yyyy-mm-dd) oder null, wenn es keine gibt. */
