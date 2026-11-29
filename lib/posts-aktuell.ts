@@ -426,4 +426,33 @@ export const POSTS_AKTUELL: Record<string, AktuellerPost[]> = {
       anlass: "Erster Advent morgen",
     },
   ],
+  "2026-11-29": [
+    {
+      kicker: "Mal ehrlich",
+      text: "Ihre Website arbeitet für Sie. Hat sie je eine Einarbeitung bekommen?",
+      betont: "eine Einarbeitung",
+      zusatz:
+        "Neuen Leuten erklären Sie alles. Ihrer Website haben Sie vielleicht nur ein Logo gegeben.",
+      thema: "eindruck",
+      anlass: "Sonntag",
+    },
+    {
+      kicker: "Kleiner Reminder",
+      text: "Jede Antwort, die auf der Seite fehlt, kommt im Dezember als Anruf zurück.",
+      betont: "als Anruf zurück",
+      zusatz:
+        "Mitten in der vollsten Zeit des Jahres. Ein Satz zu Zeiten und Fristen spart viele davon.",
+      thema: "pflege",
+      anlass: "Erster Advent",
+    },
+    {
+      kicker: "Real Talk",
+      text: "Kunden lesen Ihre Website nicht von oben nach unten. Sie springen.",
+      betont: "Sie springen",
+      zusatz:
+        "Zu Preis, Fotos, Kontakt, in beliebiger Folge. Gut, wenn jeder Teil für sich verständlich ist.",
+      thema: "texte",
+      anlass: "Adventszeit",
+    },
+  ],
 };
