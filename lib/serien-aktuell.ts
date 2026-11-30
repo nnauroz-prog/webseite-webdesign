@@ -558,6 +558,46 @@ export const SERIEN_AKTUELL: Record<string, StorySerie> = {
       },
     ],
   },
+  "2026-11-30": {
+    titel: "Ohne Lesebrille",
+    folien: [
+      {
+        rolle: "aufhaenger",
+        kicker: "POV",
+        text: "Die Brille liegt im Auto. Die Öffnungszeiten stehen in grauer Mini-Schrift.",
+        betont: "grauer Mini-Schrift",
+        zusatz:
+          "Wer nicht lesen kann, ruft nicht an. Er sucht eine Seite, die er lesen kann.",
+        thema: "handy",
+      },
+      {
+        rolle: "problem",
+        kicker: "Red Flag",
+        text: "Hellgrau auf Weiß sieht edel aus und liest sich wie Nebel.",
+        betont: "wie Nebel",
+        zusatz:
+          "Draußen am Handy, bei Wintersonne oder im Dunkeln. Schick hilft nichts, wenn es keiner entziffert.",
+        thema: "eindruck",
+      },
+      {
+        rolle: "loesung",
+        kicker: "Green Flag",
+        text: "Dunkle Schrift, ruhige Größe, ein Gedanke pro Absatz.",
+        betont: "pro Absatz",
+        zusatz: "Lesbar ist nicht langweilig. Lesbar ist höflich.",
+        thema: "texte",
+      },
+      {
+        rolle: "einladung",
+        kicker: "Kurz gesagt",
+        text: "Erzählen Sie uns, wer Ihre Seite liest.",
+        betont: "Seite liest",
+        zusatz:
+          "Laufkundschaft oder Stammgäste von früher: Danach richtet sich, wie wir sie bauen.",
+        thema: "anfrage",
+      },
+    ],
+  },
 };
 
 /** Die Serie des Tages (yyyy-mm-dd) oder null, wenn es keine gibt. */

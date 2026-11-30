@@ -455,4 +455,33 @@ export const POSTS_AKTUELL: Record<string, AktuellerPost[]> = {
       anlass: "Adventszeit",
     },
   ],
+  "2026-11-30": [
+    {
+      kicker: "Mythos",
+      text: "Wer online nichts verkauft, braucht keine gute Website.",
+      betont: "keine gute Website",
+      zusatz:
+        "Verkauft wird bei Ihnen am Telefon und im Laden. Entschieden wird vorher, auf der Seite.",
+      thema: "eindruck",
+      anlass: "Cyber Monday",
+    },
+    {
+      kicker: "Green Flag",
+      text: "Die Seite nennt einen konkreten nächsten Schritt, keinen allgemeinen.",
+      betont: "keinen allgemeinen",
+      zusatz:
+        "„Anrufen, drei Fragen, ein Termin“ nimmt mehr Angst als jedes „Kontaktieren Sie uns“.",
+      thema: "anfrage",
+      anlass: "Montag",
+    },
+    {
+      kicker: "Merken",
+      text: "Wer zweimal auf Ihrer Seite war, ist nicht unentschlossen. Er sucht etwas.",
+      betont: "Er sucht etwas",
+      zusatz:
+        "Meist eine Antwort, die nirgends steht: Preis, Dauer, ob Sie sein Problem kennen.",
+      thema: "texte",
+      anlass: "Dezember ab morgen",
+    },
+  ],
 };
