@@ -484,4 +484,34 @@ export const POSTS_AKTUELL: Record<string, AktuellerPost[]> = {
       anlass: "Dezember ab morgen",
     },
   ],
+  "2026-12-19": [
+    {
+      kicker: "Kurz gesagt",
+      text: "Jeder Gruß auf der Startseite ist auch ein Datum.",
+      betont: "auch ein Datum",
+      zusatz: "Im Februar verrät er, wann hier zuletzt jemand aufgeräumt hat.",
+      thema: "pflege",
+      anlass: "Vierter Advent morgen",
+    },
+    {
+      kicker: "Website-Wahrheit",
+      text: "Am Tresen sagen Sie „Bin gleich bei Ihnen“. Nach dem Formular sagt es keiner.",
+      betont: "sagt es keiner",
+      zusatz:
+        "Stille nach dem Absenden fühlt sich an wie ein leerer Laden. Ein Satz, wann Sie antworten, reicht.",
+      thema: "vertrauen",
+      anlass: "Letzter Samstag vor dem Fest",
+    },
+    {
+      kicker: "Mythos",
+      text: "Zwischen den Jahren schaut auf Websites sowieso keiner.",
+      betont: "sowieso keiner",
+      zusatz:
+        "Wer frei hat, liest in Ruhe und fragt dort an, wo es ohne Anruf geht.",
+      thema: "anfrage",
+      anlass: "Ferien ab Montag",
+      quelle:
+        "https://www.hamburg.de/leben-in-hamburg/ferien-feiertage-termine-378818",
+    },
+  ],
 };

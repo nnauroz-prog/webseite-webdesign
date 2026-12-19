@@ -598,6 +598,47 @@ export const SERIEN_AKTUELL: Record<string, StorySerie> = {
       },
     ],
   },
+  "2026-12-19": {
+    titel: "Was die anderen nehmen",
+    folien: [
+      {
+        rolle: "aufhaenger",
+        kicker: "POV",
+        text: "Glühweinstand, lange Tafel. Man bestellt, was der Vordermann hält.",
+        betont: "der Vordermann hält",
+        zusatz:
+          "Nicht aus Bequemlichkeit. Wer neu ist, sucht ein Zeichen, dass die Wahl passt.",
+        thema: "eindruck",
+      },
+      {
+        rolle: "problem",
+        kicker: "Red Flag",
+        text: "Online gibt es keinen Vordermann. Nur eine lange Liste ohne Hinweis.",
+        betont: "ohne Hinweis",
+        zusatz:
+          "Alles gleich groß nebeneinander: Wer neu ist, wählt nicht. Er verschiebt es.",
+        thema: "texte",
+      },
+      {
+        rolle: "loesung",
+        kicker: "Merken",
+        text: "Ein Satz wie „Damit fangen viele an“ ersetzt den Vordermann.",
+        betont: "ersetzt den Vordermann",
+        zusatz:
+          "Nur, wenn es stimmt. Dann nimmt er Neuen die Angst, falsch zu wählen.",
+        thema: "vertrauen",
+      },
+      {
+        rolle: "einladung",
+        kicker: "Kleiner Reminder",
+        text: "Erzählen Sie uns, womit Ihre Kunden meistens anfangen.",
+        betont: "meistens anfangen",
+        zusatz:
+          "Erstberatung, Kleinauftrag oder Probetermin: Wir setzen es dahin, wo Neue zuerst schauen.",
+        thema: "anfrage",
+      },
+    ],
+  },
 };
 
 /** Die Serie des Tages (yyyy-mm-dd) oder null, wenn es keine gibt. */
