@@ -514,4 +514,35 @@ export const POSTS_AKTUELL: Record<string, AktuellerPost[]> = {
         "https://www.hamburg.de/leben-in-hamburg/ferien-feiertage-termine-378818",
     },
   ],
+  "2026-12-20": [
+    {
+      kicker: "Hand aufs Herz",
+      text: "Bei Ihnen geht der Chef selbst ans Telefon. Steht das irgendwo?",
+      betont: "Steht das irgendwo?",
+      zusatz:
+        "Für Sie ist das Alltag. Für jemanden, der zuletzt in einer Warteschleife hing, ein Grund.",
+      thema: "vertrauen",
+      anlass: "Vierter Advent",
+    },
+    {
+      kicker: "Mythos",
+      text: "Preise auf der Website schrecken Kunden ab.",
+      betont: "schrecken Kunden ab",
+      zusatz:
+        "Ohne Anhaltspunkt rät der Kunde. Wer zu hoch rät, ruft gar nicht erst an.",
+      thema: "anfrage",
+      anlass: "Winteranfang morgen",
+      quelle:
+        "https://www.stuttgarter-zeitung.de/panorama/wintersonnenwende-2026-wann-werden-die-tage-wieder-laenger-79853725.html",
+    },
+    {
+      kicker: "Red Flag",
+      text: "Das Foto vom leeren Laden sollte ordentlich wirken. Es wirkt verlassen.",
+      betont: "wirkt verlassen",
+      zusatz:
+        "Leere Räume fotografiert man am Ruhetag. So sehen sie dann auch aus.",
+      thema: "eindruck",
+      anlass: "Sonntag",
+    },
+  ],
 };
