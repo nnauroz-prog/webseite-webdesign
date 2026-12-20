@@ -639,6 +639,47 @@ export const SERIEN_AKTUELL: Record<string, StorySerie> = {
       },
     ],
   },
+  "2026-12-20": {
+    titel: "Der Tab daneben",
+    folien: [
+      {
+        rolle: "aufhaenger",
+        kicker: "Website-Wahrheit",
+        text: "Verglichen werden Sie nicht mit dem Besten, sondern mit dem Letzten.",
+        betont: "mit dem Letzten",
+        zusatz:
+          "Gegen einen Konzern müssen Sie nicht antreten. Nur gegen den Tab daneben.",
+        thema: "eindruck",
+      },
+      {
+        rolle: "problem",
+        kicker: "POV",
+        text: "Abends, Sofa, vier Seiten offen. Alle versprechen Qualität und Zuverlässigkeit.",
+        betont: "Qualität und Zuverlässigkeit",
+        zusatz:
+          "Wenn alle dasselbe sagen, bleibt keiner hängen. Dann entscheidet der Zufall.",
+        thema: "texte",
+      },
+      {
+        rolle: "loesung",
+        kicker: "Merken",
+        text: "Ein Satz, den der Tab daneben nicht sagen kann, macht den Unterschied.",
+        betont: "nicht sagen kann",
+        zusatz:
+          "„Auch samstags“, „Nur Altbau“, „Hunde willkommen“: Konkretes bleibt hängen.",
+        thema: "texte",
+      },
+      {
+        rolle: "einladung",
+        kicker: "Real Talk",
+        text: "Erzählen Sie uns, was nur bei Ihnen so ist.",
+        betont: "nur bei Ihnen",
+        zusatz:
+          "Das kleine Detail, das Stammkunden längst kennen. Daraus wird der Satz, der hängen bleibt.",
+        thema: "anfrage",
+      },
+    ],
+  },
 };
 
 /** Die Serie des Tages (yyyy-mm-dd) oder null, wenn es keine gibt. */
