@@ -545,4 +545,37 @@ export const POSTS_AKTUELL: Record<string, AktuellerPost[]> = {
       anlass: "Sonntag",
     },
   ],
+  "2026-12-21": [
+    {
+      kicker: "Merken",
+      text: "Jeder Besucher sucht auf Ihrer Seite ein einziges Wort: seins.",
+      betont: "seins",
+      zusatz:
+        "„Kassenpatient“, „glutenfrei“, „Dachrinne“: Steht es da, liest er weiter. Sonst ist er weg.",
+      thema: "texte",
+      anlass: "Winteranfang",
+      quelle:
+        "https://www.stuttgarter-zeitung.de/panorama/wintersonnenwende-2026-wann-werden-die-tage-wieder-laenger-79853725.html",
+    },
+    {
+      kicker: "Real Talk",
+      text: "Eine falsche Nummer auf der Website klingelt nie. Darum merkt es keiner.",
+      betont: "merkt es keiner",
+      zusatz:
+        "Fehler, die Stille machen, meldet niemand. Einmal im Monat selbst anrufen reicht.",
+      thema: "pflege",
+      anlass: "Ferienbeginn in Hamburg",
+      quelle:
+        "https://www.hamburg.de/leben-in-hamburg/ferien-feiertage-termine-378818",
+    },
+    {
+      kicker: "Hot Take",
+      text: "Ein schlichtes Design verzeiht man. Eine offene Frage nicht.",
+      betont: "offene Frage nicht",
+      zusatz:
+        "Die Optik sieht man einmal. Die fehlende Antwort merkt man bei jedem Klick.",
+      thema: "eindruck",
+      anlass: "Montag",
+    },
+  ],
 };

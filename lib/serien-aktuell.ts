@@ -680,6 +680,47 @@ export const SERIEN_AKTUELL: Record<string, StorySerie> = {
       },
     ],
   },
+  "2026-12-21": {
+    titel: "Besuch bei den Eltern",
+    folien: [
+      {
+        rolle: "aufhaenger",
+        kicker: "POV",
+        text: "Besuch zum Fest: Der Sohn sieht, was die Mutter nicht mehr schafft.",
+        betont: "nicht mehr schafft",
+        zusatz:
+          "Gesucht wird dann vom Sofa der Eltern aus. Oder später, aus einer anderen Stadt.",
+        thema: "eindruck",
+      },
+      {
+        rolle: "problem",
+        kicker: "Red Flag",
+        text: "Die Seite redet nur mit der Mutter. Gesucht hat der Sohn aus Köln.",
+        betont: "Sohn aus Köln",
+        zusatz:
+          "Er fragt anderes: Wer kommt, wie läuft der Anfang, geht das auch aus der Ferne?",
+        thema: "texte",
+      },
+      {
+        rolle: "loesung",
+        kicker: "Green Flag",
+        text: "Ein Absatz für Angehörige: Was sie von weit weg regeln können.",
+        betont: "von weit weg",
+        zusatz:
+          "Rückruf zu einer festen Zeit, Abstimmung per Mail, wer vor Ort aufschließt.",
+        thema: "vertrauen",
+      },
+      {
+        rolle: "einladung",
+        kicker: "Kurz gesagt",
+        text: "Erzählen Sie uns, wer bei Ihnen eigentlich anruft.",
+        betont: "eigentlich anruft",
+        zusatz:
+          "Manchmal ist es nicht der Kunde selbst. Dann schreiben wir auch für den, der sucht.",
+        thema: "anfrage",
+      },
+    ],
+  },
 };
 
 /** Die Serie des Tages (yyyy-mm-dd) oder null, wenn es keine gibt. */
