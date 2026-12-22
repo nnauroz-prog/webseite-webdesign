@@ -578,4 +578,34 @@ export const POSTS_AKTUELL: Record<string, AktuellerPost[]> = {
       anlass: "Montag",
     },
   ],
+  "2026-12-22": [
+    {
+      kicker: "Mythos",
+      text: "Ein Google-Eintrag ersetzt die Website.",
+      betont: "ersetzt die Website",
+      zusatz:
+        "Der Eintrag sagt, wo und wann. Die Website sagt, warum gerade Sie.",
+      thema: "google",
+      anlass: "Dienstag",
+    },
+    {
+      kicker: "Website-Wahrheit",
+      text: "Ihr Angebot ist gewachsen. Die Website kennt noch die Anfänge.",
+      betont: "noch die Anfänge",
+      zusatz: "Was Sie inzwischen am besten können, kommt darin gar nicht vor.",
+      thema: "pflege",
+      anlass: "Jahresende naht",
+    },
+    {
+      kicker: "Green Flag",
+      text: "Die Seite sagt offen, was passiert, wenn mal etwas schiefgeht.",
+      betont: "etwas schiefgeht",
+      zusatz:
+        "Wer das Unangenehme regelt, bevor es eintritt, wirkt nicht unsicher. Er wirkt erfahren.",
+      thema: "vertrauen",
+      anlass: "Weihnachtsmarkt bis morgen",
+      quelle:
+        "https://www.hamburg.de/tourismus/weihnachten-hamburg/weihnachtsmarkt-hamburg/weihnachtsmarkt-rathausmarkt-301092",
+    },
+  ],
 };

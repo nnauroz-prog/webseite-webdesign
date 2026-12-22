@@ -721,6 +721,46 @@ export const SERIEN_AKTUELL: Record<string, StorySerie> = {
       },
     ],
   },
+  "2026-12-22": {
+    titel: "Gutschein unterm Baum",
+    folien: [
+      {
+        rolle: "aufhaenger",
+        kicker: "POV",
+        text: "Unterm Baum ein Gutschein von Ihnen. Der Beschenkte kennt Sie nicht.",
+        betont: "kennt Sie nicht",
+        zusatz:
+          "Der Schenker hat entschieden. Ob er sich freut, entscheidet Ihre Website.",
+        thema: "eindruck",
+      },
+      {
+        rolle: "problem",
+        kicker: "Red Flag",
+        text: "Wie man den Gutschein einlöst, steht nirgends.",
+        betont: "steht nirgends",
+        zusatz:
+          "Termin nötig? Auch online? Wer zögert, legt ihn in die Schublade. Dort liegt er bis zum Umzug.",
+        thema: "texte",
+      },
+      {
+        rolle: "loesung",
+        kicker: "Merken",
+        text: "Drei Zeilen „Gutschein einlösen“ machen aus einem Geschenk einen Termin.",
+        betont: "einen Termin",
+        zusatz:
+          "Wie, wo, ob mit Anmeldung. Mehr braucht der Beschenkte nicht für den ersten Schritt.",
+        thema: "vertrauen",
+      },
+      {
+        rolle: "einladung",
+        kicker: "Kleiner Reminder",
+        text: "Erzählen Sie uns, was man bei Ihnen verschenken kann.",
+        betont: "verschenken kann",
+        zusatz: "Daraus wird ein Absatz, den auch Beschenkte sofort verstehen.",
+        thema: "anfrage",
+      },
+    ],
+  },
 };
 
 /** Die Serie des Tages (yyyy-mm-dd) oder null, wenn es keine gibt. */
