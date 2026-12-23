@@ -357,6 +357,14 @@ const FAQ: { q: string; a: string; link?: { href: string; label: string } }[] =
       a: "Der Monatsbeitrag läuft weiter wie vereinbart und ist ab dann zum Monatsende kündbar. Kündigen Sie, übergeben wir Ihnen die Seite, die Inhalte und den Zugang zur Domain.",
     },
     {
+      q: "Ich habe schon eine Website. Muss sie ganz neu?",
+      a: "Nicht unbedingt. Manchmal reicht Pflege oder ein Umbau. Schicken Sie uns die Adresse, wir sehen uns die Seite kostenlos an und sagen Ihnen, was wir an Ihrer Stelle tun würden.",
+      link: {
+        href: "/website-ueberarbeiten",
+        label: "Website überarbeiten lassen",
+      },
+    },
+    {
       q: "Ziehen Sie meine Wix- oder Jimdo-Seite um?",
       a: "Ja. Vorher sichern wir alle Bilder der alten Seite, einen Teil der Texte schreiben wir neu. Alte Adressen leiten wir per 301-Weiterleitung auf die passenden neuen Seiten um und prüfen danach in der Google Search Console, ob Google alles findet. Die Gestaltung aus dem Baukasten lässt sich meist nicht mitnehmen, die Seite bauen wir deshalb neu.",
       link: {

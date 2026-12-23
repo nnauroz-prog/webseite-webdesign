@@ -160,6 +160,10 @@ ${paketText}
 
 Auch für Websites, die Sitalo nicht gebaut hat: Basis ab ${WARTUNG_PREISE.basis}, Plus ab ${WARTUNG_PREISE.plus}, Werkbank ab ${WARTUNG_PREISE.werkbank} im Monat; Übernahme einmalig ab ${WARTUNG_PREISE.uebernahme}. Alle Preise inkl. 19 % MwSt. Details: ${SITE_URL}/wartung
 
+## Alte Website überarbeiten
+
+Für Betriebe, die schon eine Website haben, gibt es drei Wege: pflegen (Wartung), umbauen (Preis nach der kostenlosen Durchsicht) oder neu bauen (Festpreis wie bei den Paketen). Die Domain bleibt auf den Namen des Kunden eingetragen, alte Adressen werden per 301-Weiterleitung auf die passenden neuen Seiten umgeleitet. Details: ${SITE_URL}/website-ueberarbeiten
+
 ## Was nicht extra kostet und was extra kostet
 
 Nicht abgerechnet:

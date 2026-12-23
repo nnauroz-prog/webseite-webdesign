@@ -139,6 +139,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
       {
         q: "Ich habe schon eine Website. Kann die modernisiert werden?",
         a: "Ja. Schreiben Sie im Anfrageformular kurz dazu, dass es um Ihre bestehende Seite geht, und nennen Sie die Adresse. Oder Sie schicken sie über die kostenlose Durchsicht. Danach sagen wir Ihnen, ob sich ein Umbau lohnt oder ein Neubau sinnvoller ist.",
+        link: { href: "/website-ueberarbeiten", label: "Website überarbeiten lassen: drei Wege" },
       },
       {
         q: "Für welche Branchen arbeiten Sie?",
