@@ -608,4 +608,35 @@ export const POSTS_AKTUELL: Record<string, AktuellerPost[]> = {
         "https://www.hamburg.de/tourismus/weihnachten-hamburg/weihnachtsmarkt-hamburg/weihnachtsmarkt-rathausmarkt-301092",
     },
   ],
+  "2026-12-23": [
+    {
+      kicker: "Hand aufs Herz",
+      text: "Würden Sie dem Menschen auf Ihrem Teamfoto die Haustür öffnen?",
+      betont: "die Haustür öffnen",
+      zusatz:
+        "Wer in fremde Wohnungen kommt, wird vorher genau angesehen. Unscharf und düster lädt keiner ein.",
+      thema: "vertrauen",
+      anlass: "Heiligabend morgen",
+    },
+    {
+      kicker: "Unpopular Opinion",
+      text: "Bescheidenheit wirkt online nicht bescheiden. Sondern leer.",
+      betont: "Sondern leer",
+      zusatz:
+        "Was Sie am Telefon beiläufig erzählen, steht nirgends. Dabei würde genau das überzeugen.",
+      thema: "eindruck",
+      anlass: "Letzter Weihnachtsmarkttag",
+      quelle:
+        "https://www.hamburg.de/tourismus/weihnachten-hamburg/weihnachtsmarkt-hamburg/weihnachtsmarkt-rathausmarkt-301092",
+    },
+    {
+      kicker: "Mythos",
+      text: "Meine Kunden sind älter, die suchen nicht am Handy.",
+      betont: "nicht am Handy",
+      zusatz:
+        "Sie suchen dort wie alle, oft mit größerer Schrift. Die Frage ist, ob Ihre Seite das aushält.",
+      thema: "handy",
+      anlass: "Mitte der Woche",
+    },
+  ],
 };
