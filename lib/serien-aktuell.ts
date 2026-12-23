@@ -761,6 +761,47 @@ export const SERIEN_AKTUELL: Record<string, StorySerie> = {
       },
     ],
   },
+  "2026-12-23": {
+    titel: "Keine dumme Frage",
+    folien: [
+      {
+        rolle: "aufhaenger",
+        kicker: "Real Talk",
+        text: "Der Anruf scheitert selten am Preis. Eher an der Angst vor der dummen Frage.",
+        betont: "der dummen Frage",
+        zusatz:
+          "Braucht man einen Termin? Darf man einfach vorbeikommen? Ist das zu klein für Sie?",
+        thema: "eindruck",
+      },
+      {
+        rolle: "problem",
+        kicker: "Red Flag",
+        text: "Steht die Antwort nirgends, bleibt nur der Anruf. Und genau der fällt schwer.",
+        betont: "fällt schwer",
+        zusatz:
+          "Keiner merkt, dass er da war. Er ist einfach leise wieder gegangen.",
+        thema: "texte",
+      },
+      {
+        rolle: "loesung",
+        kicker: "Green Flag",
+        text: "Drei Fragen, die sich keiner zu stellen traut. Mit Antwort.",
+        betont: "Mit Antwort",
+        zusatz:
+          "Wer seine Frage schon beantwortet sieht, ruft mit einer besseren an.",
+        thema: "vertrauen",
+      },
+      {
+        rolle: "einladung",
+        kicker: "Kurz gesagt",
+        text: "Erzählen Sie uns, was Kunden am Telefon fast entschuldigend fragen.",
+        betont: "fast entschuldigend fragen",
+        zusatz:
+          "Genau diese Fragen gehören auf die Seite. Gut beantwortet, ohne Fachwort.",
+        thema: "anfrage",
+      },
+    ],
+  },
 };
 
 /** Die Serie des Tages (yyyy-mm-dd) oder null, wenn es keine gibt. */
