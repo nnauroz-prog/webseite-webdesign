@@ -3,6 +3,7 @@ import "server-only";
 import type { RedaktionModell } from "@/lib/redaktion/modell";
 import type { RedaktionEreignis } from "@/lib/redaktion/vertrag";
 import type { SerieZeile } from "@/lib/serien-store";
+import type { StorySerie } from "@/lib/story-serie";
 
 import { berlinDateIso } from "@/lib/admin/berlin-time";
 import { POSTS_AKTUELL } from "@/lib/posts-aktuell";
@@ -48,6 +49,9 @@ export type RedaktionOptionen = {
   jetzt?: Date;
   modell?: RedaktionModell;
   fristMs?: number;
+  /** Nur für Tests: feste Serien statt SERIEN_AKTUELL (sonst hängt das
+   * Ergebnis davon ab, wie viele Tage der Morgenlauf schon angehängt hat). */
+  serienAktuell?: Readonly<Record<string, StorySerie>>;
 };
 
 function codeOf(err: unknown): string {
@@ -105,7 +109,7 @@ export async function bearbeiteAuftrag(
 
   const kontext = baueKontext(auftrag.datum, jetzt, {
     karten: POSTS_AKTUELL,
-    serienAktuell: SERIEN_AKTUELL,
+    serienAktuell: optionen.serienAktuell ?? SERIEN_AKTUELL,
     gespeichert: gespeichert ?? [],
     vorrat: [...SPRUECHE, ...SPRUECHE_EXTRA],
   });

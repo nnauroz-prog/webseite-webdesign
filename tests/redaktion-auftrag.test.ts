@@ -276,13 +276,16 @@ describe("bearbeiteAuftrag: vom Auftrag zur gespeicherten Serie", () => {
   });
 
   it("zweiter Auftrag: Die Sätze der ersten Serie gelten als erschienen", async () => {
-    await auftrag(guterLauf());
+    // Ohne die festen Serien des Morgenlaufs: Sonst verdrängen genug
+    // neuere Tage die erste Serie aus dem Blick des Scouts.
+    const ohneFeste = { serienAktuell: {} };
+    await auftrag(guterLauf(), AUFTRAG, ohneFeste);
     const m = attrappe([
       antwort(IDEE),
       antwort(GUTE_SERIE),
       antwort(ANDERE_SERIE),
     ]);
-    const s = await auftrag(m);
+    const s = await auftrag(m, AUFTRAG, ohneFeste);
     // Der Scout sieht die erste Serie.
     assert.ok(m.anfragen[0].nutzer.includes("„Black Friday“ (Fr 27.11.)"));
     assert.ok(m.anfragen[0].nutzer.includes(GUTE_SERIE.folien[0].text));
