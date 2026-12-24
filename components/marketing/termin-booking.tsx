@@ -24,6 +24,8 @@ import {
 import { submitLead } from "@/lib/submit-lead";
 import { cn } from "@/lib/utils";
 
+import { useInsBild } from "./ins-bild";
+
 /**
  * Termin-Buchung mit Tages- und Slot-Picker.
  *
@@ -66,6 +68,7 @@ export function TerminBooking() {
   const [consent, setConsent] = useState(false);
   const [honeypot, setHoneypot] = useState("");
   const [status, setStatus] = useState<Status>({ kind: "idle" });
+  const dankeKarte = useInsBild<HTMLDivElement>(status.kind === "success");
 
   const nameOk = name.trim().length >= 2;
   const emailOk = /\S+@\S+\.\S+/.test(email);
@@ -116,7 +119,12 @@ export function TerminBooking() {
 
   if (status.kind === "success") {
     return (
-      <div className="border-border/60 bg-card/60 ring-foreground/5 rounded-2xl border p-8 text-center ring-1">
+      <div
+        ref={dankeKarte}
+        tabIndex={-1}
+        role="status"
+        className="border-border/60 bg-card/60 ring-foreground/5 rounded-2xl border p-8 text-center ring-1 outline-none"
+      >
         <span
           aria-hidden="true"
           className="bg-gold/15 text-foreground mx-auto inline-flex h-12 w-12 items-center justify-center rounded-full"
@@ -310,9 +318,12 @@ export function TerminBooking() {
             Terminbestätigung gespeichert werden. Details in der{" "}
             <a
               href="/datenschutz"
+              target="_blank"
+              rel="noopener"
               className="text-foreground underline underline-offset-4"
             >
               Datenschutzerklärung
+              <span className="sr-only"> (öffnet ein neues Fenster)</span>
             </a>
             .
           </span>
