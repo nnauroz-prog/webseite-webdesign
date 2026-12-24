@@ -639,4 +639,33 @@ export const POSTS_AKTUELL: Record<string, AktuellerPost[]> = {
       anlass: "Mitte der Woche",
     },
   ],
+  "2026-12-24": [
+    {
+      kicker: "Real Talk",
+      text: "Ihr Kunde hat einen Notfall. Sie haben Donnerstag.",
+      betont: "Sie haben Donnerstag",
+      zusatz:
+        "„Das machen wir jede Woche“ beruhigt ihn. Ihnen klingt das nur zu banal für die Website.",
+      thema: "vertrauen",
+      anlass: "Dienst an Heiligabend",
+    },
+    {
+      kicker: "Website-Wahrheit",
+      text: "Manche fragen nie an, weil sie so ungern absagen.",
+      betont: "ungern absagen",
+      zusatz:
+        "„Passt es doch nicht, genügt eine Zeile.“ Wer leicht wieder rauskommt, kommt leichter rein.",
+      thema: "anfrage",
+      anlass: "Silvester in Sicht",
+    },
+    {
+      kicker: "Hot Take",
+      text: "Der strengste Besucher Ihrer Website ist heute die Oma Ihres Azubis.",
+      betont: "Oma Ihres Azubis",
+      zusatz:
+        "Er zeigt ihr, wo er arbeitet. Preise sind ihr egal. Sie will sehen, ob er es gut getroffen hat.",
+      thema: "eindruck",
+      anlass: "Heiligabend",
+    },
+  ],
 };
