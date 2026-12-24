@@ -504,22 +504,27 @@ export function centAusPreistext(text: string): number {
 }
 
 /** Laufende Leistungen gehören in den Monatsbeitrag, nicht in den Einmalpreis. */
-const LAUFEND_RE = /hosting|kleine änderung|bevorzugt/i;
+const LAUFEND_RE = /hosting|kleine änderung|bevorzugt|regelmäßig/i;
 
 const PAKET_POS_RE = new RegExp(
   `^paket-(${PAKETE.map((p) => p.slug).join("|")})-(einmalig|monatlich)$`,
 );
 
-/** Die beiden Paket-Positionen (IDs „paket-<slug>-einmalig|monatlich“). */
+/**
+ * Die beiden Paket-Positionen (IDs „paket-<slug>-einmalig|monatlich“).
+ * Jede Leistung aus lib/pakete-data.ts steht genau einmal da, ohne
+ * Kürzung: Was die Website verspricht, soll auch im Angebot stehen.
+ */
 export function paketPositionen(
   slug: PaketSlug,
 ): [AngebotPosition, AngebotPosition] {
   const p = paketBySlug(slug);
-  const umfang = p.contents.filter((c) => !LAUFEND_RE.test(c)).slice(0, 6);
+  const umfang = p.contents.filter((c) => !LAUFEND_RE.test(c));
   const laufend = [
     "Hosting in der EU mit SSL und Backups",
     "Updates und technische Pflege",
-    ...p.contents.filter((c) => /kleine änderung|bevorzugt/i.test(c)),
+    // Das Hosting steht oben schon, ausführlicher als in der Paketliste.
+    ...p.contents.filter((c) => LAUFEND_RE.test(c) && !/hosting/i.test(c)),
   ];
   return [
     {
@@ -709,6 +714,24 @@ export function hinweisKontext(
 const HINWEIS_FESTPREIS =
   "Alle Preise sind Festpreise für den beschriebenen Umfang. Erweiterungen besprechen wir vorher mit Ihnen und nennen Ihnen den Preis, bevor wir damit anfangen.";
 
+/** Dieselbe Zusage wie auf /website-erstellen-lassen („Die Seite gehört Ihnen“). */
+const HINWEIS_EIGENTUM =
+  "Eigentum: Die Domain läuft auf Ihren Namen. Inhalte und Quellcode (alle Dateien der Seite) gehören Ihnen. Wechseln Sie den Anbieter, übergeben wir Ihnen alles.";
+
+/**
+ * Korrekturrunden wie auf /website-erstellen-lassen: eine, bei Studio bis
+ * zu drei. Ohne Paket legt der Inhaber den Umfang selbst fest, dann
+ * versprechen wir hier nichts.
+ */
+function korrekturHinweis(paket: PaketSlug | null): string {
+  if (!paket) return "";
+  const runden =
+    paket === "studio"
+      ? "Bis zu drei Runden sind im Preis."
+      : "Eine Runde ist im Preis.";
+  return `Korrekturen: ${runden} Sie schicken uns Ihre Änderungswünsche gesammelt.`;
+}
+
 /** Satz zur Umsatzsteuer (auch für die Summen der Kundenseite). */
 export function ustHinweis(satz: UstSatz): string {
   return satz === 0
@@ -736,6 +759,8 @@ function hinweisBausteine(k: HinweisKontext): string[] {
   return [
     HINWEIS_FESTPREIS,
     ablauf,
+    korrekturHinweis(k.paket),
+    HINWEIS_EIGENTUM,
     k.monatlich
       ? "Der Monatsbeitrag beginnt mit dem Livegang. Mindestlaufzeit 6 Monate, danach monatlich kündbar."
       : "",
@@ -756,6 +781,11 @@ export function standardHinweise(k: HinweisKontext): string {
  * Baustein weg (keine monatliche Position mehr), verschwindet sein
  * Absatz; kommt einer dazu, wird er an seiner Stelle eingefügt,
  * solange der Text noch erkennbar der Standardtext ist.
+ *
+ * Ältere Entwürfe ohne die Absätze „Korrekturen“ und „Eigentum“ bleiben
+ * ohne sie: Was im alten Text fehlt, lässt sich nicht von einem Absatz
+ * unterscheiden, den der Inhaber gelöscht hat. Den neuen Standardtext
+ * holt im Editor „Standardtext einsetzen“.
  *
  * Im Editor bei jeder Änderung aufrufen; in der Server Action
  * ebenfalls (mit dem gespeicherten Stand als alt), dann ist es egal,
@@ -785,7 +815,9 @@ export function syncHinweise(
           .replace(`${a[i]}\n\n`, "")
           .replace(a[i], "");
       }
-    } else if (!a[i] && n[i]) {
+    } else if (!a[i] && n[i] && !out.includes(n[i])) {
+      // Steht der Absatz schon da, hat der Editor ihn vor dem Speichern
+      // eingefügt; die Server Action darf ihn dann nicht verdoppeln.
       const next = n.slice(i + 1).find((s) => s && out.includes(s));
       if (next) out = out.replace(next, () => `${n[i]}\n\n${next}`);
       else if (n.slice(0, i).some((s) => s && out.includes(s)))

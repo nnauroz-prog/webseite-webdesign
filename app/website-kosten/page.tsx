@@ -310,7 +310,17 @@ export default function WebsiteKostenPage() {
           krumen="Website-Kosten"
           eyebrow="Ratgeber · Preise"
           titel="Was kostet eine Website?"
-          unter="Zwischen null Euro und mehreren zehntausend, je nachdem, wer sie baut und was sie können muss. Für kleine Betriebe liegt eine professionell gebaute Website nach unserer Einschätzung meist bei einigen hundert bis wenigen tausend Euro, dazu kommen laufende Kosten. Hier steht, wovon der Preis abhängt, was jeden Monat anfällt und was Sie im Angebot prüfen sollten."
+          // Der eigene Preis zuerst, dann die Marktspanne. Unsere
+          // Einschätzung für kleine Betriebe steht unter der Tabelle.
+          unter={
+            <>
+              Bei uns kostet eine Website {STARTER_SETUP} zum Festpreis, dazu{" "}
+              {STARTER_MONTHLY} im Monat. Am Markt reicht die Spanne von null
+              Euro bis zu mehreren zehntausend, je nachdem, wer sie baut und was
+              sie können muss. Hier steht, wovon der Preis abhängt, was jeden
+              Monat anfällt und was Sie im Angebot prüfen sollten.
+            </>
+          }
           aktionen={
             <>
               <Link href="/anfrage" className="btn-signal btn-gross">
@@ -324,7 +334,9 @@ export default function WebsiteKostenPage() {
           meta={
             <>
               Sitalo Webdesign, Hamburg · zuletzt überarbeitet am{" "}
-              <time dateTime={STAND}>{formatDate(STAND)}</time>
+              <time dateTime={STAND} className="whitespace-nowrap">
+                {formatDate(STAND)}
+              </time>
             </>
           }
           bild={
@@ -442,6 +454,11 @@ export default function WebsiteKostenPage() {
               </div>
             ))}
           </dl>
+          <p className="mt-5 max-w-3xl text-[15px] leading-relaxed text-[#6e6e73]">
+            Für kleine Betriebe liegt eine professionell gebaute Website nach
+            unserer Einschätzung meist bei einigen hundert bis wenigen tausend
+            Euro, dazu kommen laufende Kosten.
+          </p>
         </Abschnitt>
 
         {/* Laufende Kosten */}

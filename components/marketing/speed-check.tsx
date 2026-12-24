@@ -366,8 +366,15 @@ function ResultPanel({ data }: { data: ScoreData }) {
           </p>
           <p className="text-stahl-hell mt-4 max-w-2xl text-[15px] leading-relaxed">
             Woran es liegt, sagen wir Ihnen in der Durchsicht. Beheben lässt es
-            sich mit einer neuen Seite oder an Ihrer bestehenden über unsere
-            Wartung, auch wenn wir die Seite nicht gebaut haben.
+            sich mit einer{" "}
+            <Link
+              href="/website-ueberarbeiten"
+              className="text-background underline underline-offset-4"
+            >
+              überarbeiteten oder neuen Website
+            </Link>{" "}
+            oder an Ihrer bestehenden über unsere Wartung, auch wenn wir die
+            Seite nicht gebaut haben.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link href="/audit" className="btn-signal h-12 text-[15px]">

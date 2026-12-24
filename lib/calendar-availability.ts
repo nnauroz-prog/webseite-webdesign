@@ -8,7 +8,8 @@
  *
  * Pflege:
  *   - `BLOCKED_DATES` füllen, wenn ganze Tage rausfallen sollen
- *     (z. B. Urlaub, Feiertage). ISO-Datum (yyyy-mm-dd).
+ *     (z. B. Urlaub). ISO-Datum (yyyy-mm-dd). Feiertage, Heiligabend
+ *     und Silvester sind schon berücksichtigt.
  *   - Slots-Konfiguration anpassen, wenn die Arbeitszeit sich
  *     verschiebt.
  *
@@ -70,6 +71,18 @@ export function hamburgHolidays(year: number): Map<string, string> {
     [`${year}-12-25`, "1. Weihnachtstag"],
     [`${year}-12-26`, "2. Weihnachtstag"],
   ]);
+}
+
+/**
+ * Heiligabend und Silvester: keine gesetzlichen Feiertage, trotzdem
+ * bieten wir da keine Termine an. Bewusst nicht in hamburgHolidays(),
+ * denn mit der Liste rechnet auch der Mitgliederbereich seine Werktage
+ * (lib/admin/berlin-time.ts).
+ */
+function geschlossenerTag(iso: string): string | undefined {
+  if (iso.endsWith("-12-24")) return "Heiligabend";
+  if (iso.endsWith("-12-31")) return "Silvester";
+  return undefined;
 }
 
 /** Ostersonntag nach der anonymen gregorianischen Osterformel. */
@@ -169,7 +182,7 @@ export function nextWorkdays(count: number, fromDate?: Date): DayCell[] {
     if (d !== 0 && d !== 6) {
       const iso = isoDate(cursor);
       const isToday = iso === todayIso;
-      const holiday = holidayName(cursor, iso);
+      const holiday = holidayName(cursor, iso) ?? geschlossenerTag(iso);
       // Heute ist nur buchbar, solange noch ein Slot mit genug
       // Vorlauf übrig ist.
       const todayExhausted =

@@ -18,11 +18,9 @@ export const metadata: Metadata = {
 };
 
 /**
- * Hafen-Formen für die Terminbuchung. termin-booking.tsx ist gesperrt;
- * diese Regeln greifen nur, solange dort noch die alten Klassen stehen:
- * Karten und Datums-Kacheln werden kantig, Pillen (Uhrzeiten, Knopf)
- * bekommen 2 px. Wird die Komponente selbst umgestellt, laufen die
- * Regeln ins Leere.
+ * Formen für die Terminbuchung: Karte und Datums-Kacheln bekommen die
+ * 18-px-Ecken der übrigen Seite, der feine Ring fällt weg. Das greift
+ * nur, solange in termin-booking.tsx rounded-2xl und ring-1 stehen.
  */
 const BOOKING_HAFEN =
   "[&_.rounded-2xl]:rounded-[18px] [&_.ring-1]:ring-0";
@@ -30,7 +28,7 @@ const BOOKING_HAFEN =
 /**
  * `/termin` — Termin-Buchungs-Seite.
  *
- * Verbindlicher Pfad zwischen „interessiert" und „wir sprechen":
+ * Kurzer Weg zwischen „interessiert" und „wir sprechen":
  * Tag und Uhrzeit direkt wählen, wir bestätigen von Hand.
  *
  * Bewusst manuell statt Cal.com / Calendly: passt zur Größe des

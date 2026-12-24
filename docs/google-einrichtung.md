@@ -61,8 +61,11 @@ Firmen.
 4. Frage „Möchten Sie einen Standort hinzufügen, den Kunden besuchen
    können?“ → **Nein**, wenn Kunden nicht in Ihr Büro kommen.
    Dann wird Ihre Anschrift nicht öffentlich gezeigt.
-5. Einzugsgebiet: **Hamburg** und zusätzlich **Deutschland** oder
-   einzelne Bundesländer.
+5. Einzugsgebiet: **Hamburg, Norderstedt, Ahrensburg, Pinneberg,
+   Reinbek, Buchholz, Buxtehude, Stade, Lüneburg, Lübeck**.
+   Nicht „Deutschland“ und keine Bundesländer: Google lässt nur Gebiete
+   bis etwa zwei Autostunden zu, höchstens zwanzig. „Ganz Deutschland“
+   gehört nur in die Beschreibung (Schritt 8).
 6. Telefon: **0160 7621876**, Website: **https://www.sitalo.de**
 7. Bestätigung: Google verlangt meist ein kurzes Video (Firmenschild,
    Arbeitsplatz, Werkzeug) oder schickt eine Postkarte mit Code. Den
@@ -81,7 +84,7 @@ Firmen.
 9. Wenn das Profil steht: im Profil auf **Teilen** tippen und den Link
    kopieren. In Vercel unter **Environment Variables** eintragen:
    - Name: `BUSINESS_PROFILE_URLS`
-   - Value: der kopierte Link (weitere Profile wie Apple Karten mit
+   - Value: der kopierte Link (weitere Profile wie Instagram mit
      Komma dahinter)
    Danach wie in Teil 1 **Redeploy**. So verbindet Google Website und
    Profil sicher. Alternativ den Link einfach mir schicken.
@@ -100,12 +103,22 @@ Firmen.
   das Profil sperren.
 
 **Einträge in Verzeichnissen** (je 5–10 Min., überall dieselben Daten:
-„Sitalo Webdesign“, 0160 7621876, https://www.sitalo.de):
+„Sitalo Webdesign“, 0160 7621876, https://www.sitalo.de). Zuerst muss
+die Anschrift im Impressum stehen. Was dabei zu beachten ist, steht in
+docs/sichtbarkeit.md, Punkt 0 und 5.
 
-- Bing Places (bingplaces.com, kann das Google-Profil importieren)
-- Apple Business Connect (businessconnect.apple.com) – für Apple Karten
-- Das Örtliche, Gelbe Seiten, 11880
-- Branchenverzeichnisse der Handwerkskammer oder IHK, falls Mitglied
+Jetzt, in dieser Reihenfolge:
+
+1. Bing Places (bingplaces.com, kann das Google-Profil importieren)
+2. Branchenbuch von hamburg.de, nur der kostenlose Grundeintrag
+3. Gelbe Seiten, nur der kostenlose **GRUNDEINTRAG**, nicht der
+   „Starteintrag“
+
+Später, mit dem ersten gezeigten Projekt: TechBehemoths, Trustlocal
+(Basisprofil), ProvenExpert, Dr. Web.
+
+Apple Business Connect (businessconnect.apple.com, für Apple Karten):
+nur, wenn die Anschrift öffentlich sein darf.
 
 **Verweise von anderen Seiten** helfen am meisten, wenn sie echt sind:
 Bitten Sie Kunden, im Impressum oder Fuß ihrer Website „Website:

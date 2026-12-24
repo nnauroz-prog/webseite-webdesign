@@ -1,12 +1,14 @@
 /**
- * Pflichtangabe Telefon in den Formularen der Website (Anfrage,
- * Durchsicht, Termin). Die Website verspricht „wir melden uns“ und legt
- * sich auf keinen Weg fest; damit das in jedem Fall geht, braucht jede
- * Anfrage eine Nummer, unter der man jemanden erreicht.
+ * Pflichtangaben in den Formularen der Website (Anfrage, Durchsicht,
+ * Termin): die Prüfregeln und die Hinweise unter den Feldern. Alle drei
+ * Formulare lesen sie hier, damit überall dieselben Worte stehen.
  *
- * Die Regel ist dieselbe wie beim Anrufen-Knopf im Admin
- * (lib/admin/links.ts): Was dort einen Link ergibt, gilt hier als
- * Nummer. Browser und Server prüfen mit derselben Funktion.
+ * Telefon ist Pflicht, weil die Website „wir melden uns“ verspricht und
+ * sich auf keinen Weg festlegt; damit das in jedem Fall geht, braucht
+ * jede Anfrage eine Nummer, unter der man jemanden erreicht. Die Regel
+ * ist dieselbe wie beim Anrufen-Knopf im Admin (lib/admin/links.ts): Was
+ * dort einen Link ergibt, gilt hier als Nummer. Browser und Server
+ * prüfen mit derselben Funktion.
  */
 import { telHref } from "@/lib/admin/links";
 
@@ -30,4 +32,64 @@ export function telefonAus(
 ): string | null {
   const feld = fields.find(([label]) => label === TELEFON_LABEL);
   return feld && telefonGueltig(feld[1]) ? feld[1].trim() : null;
+}
+
+/* ---------- Hinweise unter den Feldern ----------
+
+   Je Feld eine reine Funktion: Wert hinein, Hinweis heraus, oder
+   undefined, wenn alles passt. Ob und wann der Hinweis erscheint (nach
+   dem Verlassen des Feldes, nach dem Absenden), entscheidet das Formular. */
+
+export function hinweisName(wert: string): string | undefined {
+  return wert.trim().length >= 2
+    ? undefined
+    : "Wie dürfen wir Sie ansprechen? Bitte mindestens zwei Buchstaben.";
+}
+
+/** Dieselbe Regel wie auf dem Server (app/api/anfrage/route.ts), damit dort nichts mehr scheitert, was hier durchging. */
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+export function hinweisEmail(wert: string): string | undefined {
+  const adresse = wert.trim();
+  if (adresse === "") return "Bitte tragen Sie Ihre E-Mail-Adresse ein.";
+  return EMAIL_RE.test(adresse)
+    ? undefined
+    : "Die Adresse sieht noch nicht vollständig aus, etwa name@betrieb.de.";
+}
+
+export function hinweisTelefon(wert: string): string | undefined {
+  if (wert.trim() === "") return "Unter welcher Nummer erreichen wir Sie?";
+  return telefonGueltig(wert) ? undefined : TELEFON_HINWEIS;
+}
+
+export function hinweisHaekchen(gesetzt: boolean): string | undefined {
+  return gesetzt
+    ? undefined
+    : "Bitte noch das Häkchen setzen, damit wir Ihnen antworten dürfen.";
+}
+
+/**
+ * Adresse der Website (Durchsicht), mit oder ohne https://. Jeder Teil
+ * beginnt und endet mit Buchstabe oder Ziffer, am Ende steht eine Endung
+ * aus mindestens zwei Buchstaben; „..de“ oder „test-.de“ fallen durch.
+ * Umlaute sind erlaubt, es gibt Adressen wie müller-bäckerei.de.
+ */
+const HOST_RE =
+  /^(?:[\p{L}\p{N}](?:[\p{L}\p{N}-]{0,61}[\p{L}\p{N}])?\.)+\p{L}{2,}$/u;
+
+export function hinweisWebsite(wert: string): string | undefined {
+  const host = wert
+    .trim()
+    .replace(/^https?:\/\//i, "")
+    .replace(/[/?#].*$/, "");
+  return HOST_RE.test(host)
+    ? undefined
+    : "Bitte tragen Sie die Adresse Ihrer Seite ein, etwa cafe-nordlicht.de.";
+}
+
+/** Die Zeile beim Absende-Knopf: was noch fehlt, in Formular-Reihenfolge. */
+export function standZeile(offen: readonly string[]): string {
+  return offen.length === 0
+    ? "Alles da. Bereit zum Senden."
+    : `Noch offen: ${offen.join(", ")}`;
 }

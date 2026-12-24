@@ -15,7 +15,7 @@ import {
 import { MarketingFooter } from "@/components/marketing/marketing-footer";
 import { MarketingHeader } from "@/components/marketing/marketing-header";
 import { Produktleiste } from "@/components/marketing/produktleiste";
-import { PAKETE, WARTUNG_PREISE } from "@/lib/pakete-data";
+import { PAKETE, UEBERNAHME_SATZ, WARTUNG_PREISE } from "@/lib/pakete-data";
 import { ogFor } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
 
@@ -112,10 +112,13 @@ const BLEIBT = [
   },
 ];
 
+/** „ab 599 €“ → 599 für die strukturierten Daten. */
+const zahl = (betrag: string) => Number(betrag.replace(/\D/g, ""));
+
 const FAQ: { q: string; a: string }[] = [
   {
     q: "Was kostet es, eine Website überarbeiten zu lassen?",
-    a: `Das hängt vom Weg ab. Laufende Pflege gibt es ab ${WARTUNG_PREISE.basis} im Monat, die Übernahme einer fremden Seite kostet einmalig ab ${WARTUNG_PREISE.uebernahme}. Ein Umbau richtet sich nach dem Aufwand, den Preis nennen wir nach der Durchsicht. Ein Neubau kostet ${STARTER.setup} für eine einzelne Seite und ${BUSINESS.setup} für eine Website mit mehreren Unterseiten, dazu kommt der Monatsbeitrag des Pakets. Alle Preise inkl. 19\u00A0% MwSt. Den Festpreis bekommen Sie schriftlich, bevor wir anfangen.`,
+    a: `Das hängt vom Weg ab. Laufende Pflege gibt es ab ${WARTUNG_PREISE.basis} im Monat. ${UEBERNAHME_SATZ} Ein Umbau richtet sich nach dem Aufwand, den Preis nennen wir nach der Durchsicht. Ein Neubau kostet ${STARTER.setup} für eine einzelne Seite und ${BUSINESS.setup} für eine Website mit mehreren Unterseiten, dazu kommt der Monatsbeitrag des Pakets. Alle Preise inkl. 19\u00A0% MwSt. Den Festpreis bekommen Sie schriftlich, bevor wir anfangen.`,
   },
   {
     q: "Umbau oder Neubau: Was lohnt sich?",
@@ -157,6 +160,33 @@ export default function WebsiteUeberarbeitenPage() {
       areaServed: { "@type": "Country", name: "Deutschland" },
       serviceType: "Website-Relaunch",
       url,
+      // Nur die beiden Wege mit festem Einstiegspreis; der Umbau richtet
+      // sich nach dem Aufwand. minPrice, weil beides „ab“-Preise sind.
+      offers: [
+        {
+          "@type": "Offer",
+          name: "Laufende Pflege",
+          url: `${SITE_URL}/wartung`,
+          priceSpecification: {
+            "@type": "UnitPriceSpecification",
+            minPrice: zahl(WARTUNG_PREISE.basis),
+            priceCurrency: "EUR",
+            unitCode: "MON",
+            valueAddedTaxIncluded: true,
+          },
+        },
+        {
+          "@type": "Offer",
+          name: "Neubau zum Festpreis",
+          url: `${SITE_URL}/pakete`,
+          priceSpecification: {
+            "@type": "PriceSpecification",
+            minPrice: zahl(STARTER.setup),
+            priceCurrency: "EUR",
+            valueAddedTaxIncluded: true,
+          },
+        },
+      ],
     },
     {
       "@context": "https://schema.org",

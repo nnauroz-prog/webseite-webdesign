@@ -9,7 +9,7 @@
  */
 export const SEITEN_STAND = {
   "/webseite-erstellen": { veroeffentlicht: "2026-11-01", stand: "2026-11-07" },
-  "/website-kosten": { veroeffentlicht: "2026-10-31", stand: "2026-11-07" },
+  "/website-kosten": { veroeffentlicht: "2026-10-31", stand: "2026-12-24" },
   "/vergleich": { veroeffentlicht: "2026-06-07", stand: "2026-11-07" },
   "/website-erstellen-lassen": { stand: "2026-12-23" },
   "/website-ueberarbeiten": {

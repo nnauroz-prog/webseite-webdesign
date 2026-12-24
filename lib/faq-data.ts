@@ -5,7 +5,7 @@
  */
 
 import { STUNDENSATZ_EUR } from "@/lib/honorar-data";
-import { MONATSBEITRAEGE, PAKETE, WARTUNG_PREISE } from "@/lib/pakete-data";
+import { MONATSBEITRAEGE, PAKETE, UEBERNAHME_SATZ, WARTUNG_PREISE } from "@/lib/pakete-data";
 
 export type FaqGroup = {
   id: string;
@@ -38,10 +38,11 @@ export const FAQ_GROUPS: FaqGroup[] = [
       {
         q: "Kann ich erst einmal eine Einschätzung meiner aktuellen Seite bekommen?",
         a: "Ja, kostenlos. Über die Seite „Kostenlose Durchsicht“ schicken Sie uns die Adresse Ihrer Seite. Wir sehen sie uns selbst an und nennen Ihnen meist innerhalb von zwei Werktagen drei bis fünf konkrete Punkte. Ob daraus ein Auftrag wird, entscheiden Sie. Die technischen Messwerte liefert der Ladezeit-Test automatisch in etwa 30 Sekunden.",
+        link: { href: "/audit", label: "Kostenlose Durchsicht Ihrer Website" },
       },
       {
         q: "Was passiert nach meiner Anfrage?",
-        a: "Nach dem Absenden sehen Sie eine Bestätigung auf der Seite. Wir lesen Ihre Angaben und melden uns meist am selben Werktag. Bis Sie ein Angebot unterschreiben, kostet Sie das nichts.",
+        a: "Nach dem Absenden sehen Sie eine Bestätigung auf der Seite. Wir lesen Ihre Angaben und melden uns meist am selben Werktag. Bis Sie ein Angebot annehmen, kostet Sie das nichts.",
       },
       {
         q: "Was, wenn ich noch gar nichts vorbereitet habe?",
@@ -60,6 +61,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
       {
         q: "Was kostet das Ganze?",
         a: `Es gibt vier Pakete: ${PAKETE.map((p) => `${p.name} ${p.setup}`).join(", ").replace(/, ([^,]*)$/, " und $1")}, jeweils einmalig für die Erstellung. Dazu kommt ein Monatsbeitrag ${MONATSBEITRAEGE} für Hosting, Pflege und kleine Änderungen. Alle Preise inklusive 19\u00A0% Mehrwertsteuer. Den genauen Festpreis nennen wir Ihnen nach Ihrer Anfrage, schriftlich und verbindlich.`,
+        link: { href: "/website-kosten", label: "Was kostet eine Website? Preise im Überblick" },
       },
       {
         q: "Sind die Preise mit oder ohne Mehrwertsteuer?",
@@ -79,15 +81,17 @@ export const FAQ_GROUPS: FaqGroup[] = [
       },
       {
         q: "Bin ich an einen langen Vertrag gebunden?",
-        a: "Die Erstellung zahlen Sie einmal. Der Monatsbeitrag hat eine Mindestlaufzeit von sechs Monaten und ist danach zum Monatsende kündbar. Wenn Sie gehen, übergeben wir Ihnen alles: die Seite, die Inhalte und die Zugangsdaten zu Ihrer Domain, die ohnehin auf Ihren Namen läuft.",
+        a: "Die Erstellung zahlen Sie einmal. Der Monatsbeitrag beginnt erst, wenn Ihre Seite online ist. Er hat eine Mindestlaufzeit von sechs Monaten und ist danach zum Monatsende kündbar. Wenn Sie gehen, übergeben wir Ihnen alles: die Seite, die Inhalte und die Zugangsdaten zu Ihrer Domain, die ohnehin auf Ihren Namen läuft.",
       },
       {
         q: "Was kostet eine spätere Erweiterung?",
         a: `Eine Erweiterung, etwa ein neuer Bereich, eine Online-Buchung oder eine zweite Sprache, berechnen wir nach Stundensatz (${STUNDENSATZ_EUR}\u00A0€ inkl. MwSt.). Den Betrag bekommen Sie vorher als verbindliches Angebot.`,
+        link: { href: "/honorar", label: "Unser Stundensatz, offen vorgerechnet" },
       },
       {
         q: "Meine Seite wurde woanders gebaut. Übernehmen Sie die Pflege?",
-        a: `Ja. Hosting, Updates, Backups und kleine Änderungen übernehmen wir auch für fremde Seiten, auch für Wix und Squarespace. Bei Wix und Squarespace bleibt das Hosting beim Anbieter. Auf der Wartungs-Seite stehen drei Stufen: Basis ab ${WARTUNG_PREISE.basis}, Plus ab ${WARTUNG_PREISE.plus} und Werkbank ab ${WARTUNG_PREISE.werkbank} im Monat, die letzte mit zwei Arbeitsstunden pro Monat. Die Übernahme Ihrer Seite kostet einmalig ab ${WARTUNG_PREISE.uebernahme}. Alle Preise inkl. 19\u00A0% MwSt.`,
+        a: `Ja. Hosting, Updates, Backups und kleine Änderungen übernehmen wir auch für fremde Seiten, auch für Wix und Squarespace. Bei Wix und Squarespace bleibt das Hosting beim Anbieter. Auf der Wartungs-Seite stehen drei Stufen: Basis ab ${WARTUNG_PREISE.basis}, Plus ab ${WARTUNG_PREISE.plus} und Werkbank ab ${WARTUNG_PREISE.werkbank} im Monat, die letzte mit zwei Arbeitsstunden pro Monat. ${UEBERNAHME_SATZ} Alle Preise inkl. 19\u00A0% MwSt.`,
+        link: { href: "/wartung", label: "Website-Wartung: drei Stufen und Preise" },
       },
     ],
   },

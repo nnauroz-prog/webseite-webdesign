@@ -298,7 +298,7 @@ const ZUSAGEN: { titel: string; text: string }[] = [
 ];
 
 const ZUSAGEN_LINKS: { href: string; label: string }[] = [
-  { href: "/atelier", label: "Wer hinter Sitalo steht" },
+  { href: "/atelier", label: "Über Sitalo" },
   { href: "/honorar", label: "Unser Stundensatz, offen vorgerechnet" },
   { href: "/erreichbarkeit", label: "Wann wir erreichbar sind" },
   { href: "/audit", label: "Kostenlose Durchsicht Ihrer jetzigen Seite" },
@@ -458,10 +458,11 @@ export default function WebsiteErstellenLassenPage() {
           titel={`Website erstellen lassen zum Festpreis ${STARTER.setup}`}
           unter={
             <>
-              Sie schicken uns Stichpunkte und Handyfotos, wir schreiben die
-              Texte, gestalten und bauen Ihre Website und halten sie danach
-              aktuell. Eine einzelne Seite kostet {STARTER.setup} einmalig und
-              steht {nachDauer(STARTER.dauer)}, mehrere Seiten {BUSINESS.setup}{" "}
+              Sitalo ist ein kleines Webdesign-Büro in Hamburg. Sie schicken uns
+              Stichpunkte und Handyfotos, wir schreiben die Texte, gestalten und
+              bauen Ihre Website und halten sie danach aktuell. Eine einzelne
+              Seite kostet {STARTER.setup} einmalig und steht{" "}
+              {nachDauer(STARTER.dauer)}, mehrere Seiten {BUSINESS.setup}{" "}
               {nachDauer(BUSINESS.dauer)}, jeweils ab vollständigen Unterlagen.
               Dazu kommt ein Monatsbeitrag {monatlich(STARTER)} für Hosting,
               Updates und kleine Änderungen.

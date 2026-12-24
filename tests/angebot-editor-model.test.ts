@@ -211,6 +211,20 @@ describe("Editor-Modell: Paket wählen", () => {
     assert.doesNotMatch(next.form.hinweise, /5–\u2060?10[\s\u00A0]Werktage|5-10 Werktage/);
     assert.equal(next.kontext.paket, "premium");
   });
+
+  it("Business zu Studio: aus einer Korrekturrunde werden bis zu drei", () => {
+    const s = stateAus(inhalt());
+    assert.ok(s.form.hinweise.includes("Korrekturen: Eine Runde ist im Preis."));
+    const next = aendern(s, (f) => paketWaehlen(f, "studio"));
+    assert.ok(
+      next.form.hinweise.includes(
+        "Korrekturen: Bis zu drei Runden sind im Preis.",
+      ),
+    );
+    assert.ok(!next.form.hinweise.includes("Eine Runde ist im Preis."));
+    // Das ganze Angebot kommt weiter durch die Prüfung beim Speichern.
+    assert.equal(parseAngebotInhalt(payloadAus(next.form)).ok, true);
+  });
 });
 
 describe("Editor-Modell: Standardtexte bleiben passend", () => {

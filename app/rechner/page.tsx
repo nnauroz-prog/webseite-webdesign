@@ -157,6 +157,13 @@ export default function RechnerPage() {
                 rechnet der Rechner jede weitere mit einer halben Stunde zum Stundensatz oder nimmt Premium
                 beziehungsweise Studio, wenn das günstiger ist. Preise der Anbieter ändern sich, prüfen Sie im Zweifel dort nach.
               </p>
+              {/* Eigener Absatz: Der lange darüber wird am Handy auf zwei Zeilen gekürzt (kurztext.tsx), der Link bliebe versteckt. */}
+              <p className="text-muted-foreground mt-2 text-[13px] leading-relaxed">
+                Was Freelancer und Agenturen verlangen, steht unter{" "}
+                <Link href="/website-kosten" className="text-foreground underline underline-offset-4">
+                  Was kostet eine Website?
+                </Link>
+              </p>
             </div>
           </div>
         </section>
