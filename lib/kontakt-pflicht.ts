@@ -93,3 +93,24 @@ export function standZeile(offen: readonly string[]): string {
     ? "Alles da. Bereit zum Senden."
     : `Noch offen: ${offen.join(", ")}`;
 }
+
+/** Hinweis, wenn die eingegebene Web-Adresse nicht brauchbar ist. */
+export const ADRESSE_HINWEIS =
+  "Bitte tragen Sie die Adresse Ihrer Seite ein, etwa cafe-nordlicht.de.";
+
+/**
+ * Ist das eine Web-Adresse, die sich aufrufen lässt? Nur echte
+ * Namensteile und eine Endung aus mindestens zwei Buchstaben, damit
+ * „..de“ oder „test-.de“ nicht erst der Server abweist.
+ */
+export function adresseOk(wert: string | undefined): boolean {
+  const host = (wert ?? "")
+    .trim()
+    .replace(/^https?:\/\//, "")
+    .replace(/\/.*$/, "")
+    .toLowerCase();
+  return (
+    host.length > 3 &&
+    /^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,}$/.test(host)
+  );
+}

@@ -152,15 +152,36 @@ export type DayCell = {
   blockedReason?: string;
 };
 
+/**
+ * Der heutige Kalendertag in Hamburg, als reines Datum (Mitternacht in
+ * der Zeitzone des Geräts).
+ *
+ * Wichtig: Danach wird NICHT mehr umgerechnet. Alles, was aus diesem
+ * Datum entsteht (Wochentag, Tageszahl, Monat, ISO-Datum, Feiertage),
+ * liest dieselben lokalen Felder. Vorher wurde zweimal umgerechnet,
+ * einmal beim Anlegen und noch einmal beim Formatieren mit
+ * `timeZone: "Europe/Berlin"`. Auf Geräten, deren Uhr östlich von
+ * Hamburg steht, stand dann der Vortag an der Kachel: „Mi 24. Dez“
+ * statt „Do 24. Dez“, „Do 01. Dez“ statt „Fr 01. Jan“, dazu Sonntage
+ * in der Liste und fehlende Freitage.
+ */
+function heuteInHamburg(base: Date): Date {
+  const [jahr, monat, tag] = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Europe/Berlin",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  })
+    .format(base)
+    .split("-")
+    .map(Number);
+  return new Date(jahr, monat - 1, tag);
+}
+
 export function nextWorkdays(count: number, fromDate?: Date): DayCell[] {
   const out: DayCell[] = [];
   const base = fromDate ?? new Date();
-  // Auf Europe/Berlin normalisieren — wir wollen den Tag in Hamburg,
-  // nicht in UTC.
-  const berlin = new Date(
-    base.toLocaleString("en-US", { timeZone: "Europe/Berlin" }),
-  );
-  berlin.setHours(0, 0, 0, 0);
+  const berlin = heuteInHamburg(base);
 
   const todayIso = isoDate(berlin);
   const cursor = new Date(berlin);
@@ -196,15 +217,11 @@ export function nextWorkdays(count: number, fromDate?: Date): DayCell[] {
             : undefined;
       out.push({
         iso,
-        weekday: cursor.toLocaleDateString("de-DE", {
-          weekday: "short",
-          timeZone: "Europe/Berlin",
-        }),
+        // Ohne timeZone: `cursor` trägt den Hamburger Kalendertag schon
+        // in seinen lokalen Feldern (siehe heuteInHamburg).
+        weekday: cursor.toLocaleDateString("de-DE", { weekday: "short" }),
         day: String(cursor.getDate()).padStart(2, "0"),
-        month: cursor.toLocaleDateString("de-DE", {
-          month: "short",
-          timeZone: "Europe/Berlin",
-        }),
+        month: cursor.toLocaleDateString("de-DE", { month: "short" }),
         isToday,
         isBlocked: blockedReason !== undefined,
         blockedReason,

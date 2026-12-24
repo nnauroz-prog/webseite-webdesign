@@ -113,7 +113,6 @@ function Briefkopf() {
         <>
           <a
             href="tel:+491607621876"
-            data-wuerfel=""
             aria-label="0160 7621876"
             className="text-foreground hover:text-gold-ink basis-full text-[40px] leading-[48px] font-semibold tracking-[-0.025em] whitespace-nowrap tabular-nums sm:text-[48px] sm:leading-[56px]"
           >

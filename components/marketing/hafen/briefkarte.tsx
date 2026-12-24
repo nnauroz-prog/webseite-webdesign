@@ -119,7 +119,6 @@ export function Briefkarte({
                 <a
                   href="tel:+491607621876"
                   className={b.nummer}
-                  data-wuerfel=""
                   aria-label="0160 7621876"
                 >
                   0160&nbsp;7621876

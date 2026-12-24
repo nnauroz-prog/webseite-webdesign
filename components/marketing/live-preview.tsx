@@ -5,7 +5,11 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
-import { BRANCHE_PRESET, EXTRA_PRESETS, PRESETS, type Preset } from "@/lib/muster-presets";
+import {
+  ALLE_PRESETS,
+  BRANCHE_PRESET,
+  type Preset,
+} from "@/lib/muster-presets";
 
 /**
  * Live-Vorschau im Hero: Besucher tippen den Namen ihres Betriebs ein,
@@ -25,7 +29,19 @@ const SITE_W = 960;
 const SITE_H = 600;
 
 // Füllwörter und Rechtsformen gehören nicht in eine Wunschadresse.
-const DOMAIN_WEGLASSEN = new Set(["und", "gmbh", "mbh", "ug", "ag", "kg", "ohg", "gbr", "ek", "co", "haftungsbeschraenkt"]);
+const DOMAIN_WEGLASSEN = new Set([
+  "und",
+  "gmbh",
+  "mbh",
+  "ug",
+  "ag",
+  "kg",
+  "ohg",
+  "gbr",
+  "ek",
+  "co",
+  "haftungsbeschraenkt",
+]);
 const DOMAIN_MAX = 32;
 
 function domainFor(name: string) {
@@ -55,9 +71,10 @@ function domainFor(name: string) {
 }
 
 export function LivePreview() {
-  const [presetKey, setPresetKey] = useState(PRESETS[0].key);
+  const [presetKey, setPresetKey] = useState(ALLE_PRESETS[0].key);
   const [name, setName] = useState("");
-  const preset = PRESETS.find((p) => p.key === presetKey) ?? PRESETS[0];
+  const preset =
+    ALLE_PRESETS.find((p) => p.key === presetKey) ?? ALLE_PRESETS[0];
   const shownName = name.trim() || preset.defaultName;
 
   const frameRef = useRef<HTMLDivElement>(null);
@@ -77,10 +94,13 @@ export function LivePreview() {
   )}`;
 
   return (
-    <div className="rounded-[18px] bg-white p-3 shadow-karte sm:p-4 lg:rounded-[28px]">
+    <div className="shadow-karte rounded-[18px] bg-white p-3 sm:p-4 lg:rounded-[28px]">
       {/* Steuerung */}
       <div className="px-1 pt-1 pb-3 sm:px-2">
-        <label htmlFor="lp-name" className="text-foreground text-[14px] font-semibold">
+        <label
+          htmlFor="lp-name"
+          className="text-foreground text-[14px] font-semibold"
+        >
           Wie heißt Ihr Betrieb?
         </label>
         <input
@@ -92,8 +112,12 @@ export function LivePreview() {
           autoComplete="organization"
           className="border-input bg-background focus-visible:border-foreground mt-2 h-12 w-full rounded-[12px] border px-4 text-[17px] outline-none focus-visible:ring-2 focus-visible:ring-[var(--gold)]/40"
         />
-        <div role="radiogroup" aria-label="Branche" className="mt-3 flex flex-wrap gap-2">
-          {PRESETS.map((p) => {
+        <div
+          role="radiogroup"
+          aria-label="Branche"
+          className="mt-3 flex flex-wrap gap-2"
+        >
+          {ALLE_PRESETS.map((p) => {
             const active = p.key === presetKey;
             return (
               <button
@@ -118,23 +142,49 @@ export function LivePreview() {
       {/* Browserfenster */}
       <div className="mx-1 overflow-hidden rounded-[12px] ring-1 ring-black/15 sm:mx-2">
         <div className="bg-foreground flex items-center gap-2 px-3 py-2">
-          <svg viewBox="0 0 12 14" className="text-stahl-hell h-3 w-3 shrink-0" aria-hidden="true">
-            <path d="M3 6V4a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" strokeWidth="1.4" />
-            <rect x="1.5" y="6" width="9" height="7" rx="1" fill="currentColor" />
+          <svg
+            viewBox="0 0 12 14"
+            className="text-stahl-hell h-3 w-3 shrink-0"
+            aria-hidden="true"
+          >
+            <path
+              d="M3 6V4a3 3 0 0 1 6 0v2"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.4"
+            />
+            <rect
+              x="1.5"
+              y="6"
+              width="9"
+              height="7"
+              rx="1"
+              fill="currentColor"
+            />
           </svg>
-          <span className="text-background/85 min-w-0 truncate font-mono text-[11.5px]">{domainFor(shownName)}</span>
+          <span className="text-background/85 min-w-0 truncate font-mono text-[11.5px]">
+            {domainFor(shownName)}
+          </span>
         </div>
         <div
           ref={frameRef}
           role="img"
           aria-label={`Vorschau einer Website für ${shownName}, Branche ${preset.chip}`}
           className="relative w-full overflow-hidden bg-white"
-          style={{ height: scale ? SITE_H * scale : undefined, aspectRatio: scale ? undefined : `${SITE_W}/${SITE_H}` }}
+          style={{
+            height: scale ? SITE_H * scale : undefined,
+            aspectRatio: scale ? undefined : `${SITE_W}/${SITE_H}`,
+          }}
         >
           <div
             aria-hidden="true"
             className="absolute top-0 left-0 origin-top-left transition-opacity duration-300"
-            style={{ width: SITE_W, height: SITE_H, transform: `scale(${scale || 0.5})`, opacity: scale ? 1 : 0 }}
+            style={{
+              width: SITE_W,
+              height: SITE_H,
+              transform: `scale(${scale || 0.5})`,
+              opacity: scale ? 1 : 0,
+            }}
           >
             <MiniSite key={preset.key} preset={preset} name={shownName} />
           </div>
@@ -142,7 +192,10 @@ export function LivePreview() {
       </div>
 
       <div className="flex flex-col items-start gap-2 px-1 pt-4 pb-1 sm:flex-row sm:items-center sm:justify-between sm:px-2">
-        <p className="text-muted-foreground text-[12px] leading-[1.33]">Eine Skizze zur Orientierung. Ihre Seite gestalten wir eigens für Ihren Betrieb.</p>
+        <p className="text-muted-foreground text-[12px] leading-[1.33]">
+          Eine Skizze zur Orientierung. Ihre Seite gestalten wir eigens für
+          Ihren Betrieb.
+        </p>
         <Link href={href} className="btn-signal shrink-0">
           Mit dieser Skizze anfragen
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -167,7 +220,7 @@ export function MusterFenster({
   className?: string;
 }) {
   const key = BRANCHE_PRESET[branche] ?? "handwerk";
-  const preset = [...PRESETS, ...EXTRA_PRESETS].find((p) => p.key === key) ?? PRESETS[0];
+  const preset = ALLE_PRESETS.find((p) => p.key === key) ?? ALLE_PRESETS[0];
   const frameRef = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(0);
   useEffect(() => {
@@ -181,12 +234,30 @@ export function MusterFenster({
   }, []);
 
   return (
-    <div className={`overflow-hidden rounded-[12px] bg-white ring-1 ring-black/15 ${className}`}>
+    <div
+      className={`overflow-hidden rounded-[12px] bg-white ring-1 ring-black/15 ${className}`}
+    >
       {rahmen ? (
         <div className="bg-foreground flex items-center gap-2 px-3 py-2">
-          <svg viewBox="0 0 12 14" className="text-stahl-hell h-3 w-3 shrink-0" aria-hidden="true">
-            <path d="M3 6V4a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" strokeWidth="1.4" />
-            <rect x="1.5" y="6" width="9" height="7" rx="1" fill="currentColor" />
+          <svg
+            viewBox="0 0 12 14"
+            className="text-stahl-hell h-3 w-3 shrink-0"
+            aria-hidden="true"
+          >
+            <path
+              d="M3 6V4a3 3 0 0 1 6 0v2"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.4"
+            />
+            <rect
+              x="1.5"
+              y="6"
+              width="9"
+              height="7"
+              rx="1"
+              fill="currentColor"
+            />
           </svg>
           <span className="text-background/85 min-w-0 truncate font-mono text-[11.5px]">
             {domainFor(preset.defaultName)}
@@ -203,7 +274,12 @@ export function MusterFenster({
         <div
           aria-hidden="true"
           className="absolute top-0 left-0 origin-top-left transition-opacity duration-300"
-          style={{ width: SITE_W, height: SITE_H, transform: `scale(${scale || 0.5})`, opacity: scale ? 1 : 0 }}
+          style={{
+            width: SITE_W,
+            height: SITE_H,
+            transform: `scale(${scale || 0.5})`,
+            opacity: scale ? 1 : 0,
+          }}
         >
           <MiniSite preset={preset} name={preset.defaultName} />
         </div>
@@ -216,44 +292,85 @@ export function MusterFenster({
 function MiniSite({ preset, name }: { preset: Preset; name: string }) {
   const { accent, tint } = preset;
   return (
-    <div className="lp-build flex h-full flex-col text-[#1b2333]" style={{ fontFamily: "var(--font-sf)" }}>
+    <div
+      className="lp-build flex h-full flex-col text-[#1b2333]"
+      style={{ fontFamily: "var(--font-sf)" }}
+    >
       {/* Navigation */}
-      <div className="lp-step flex h-16 items-center justify-between border-b border-black/5 px-10" style={{ "--d": 0 } as React.CSSProperties}>
-        <span className="serif max-w-[340px] truncate text-[24px] font-medium tracking-[-0.01em]" style={{ color: accent }}>
+      <div
+        className="lp-step flex h-16 items-center justify-between border-b border-black/5 px-10"
+        style={{ "--d": 0 } as React.CSSProperties}
+      >
+        <span
+          className="serif max-w-[340px] truncate text-[24px] font-medium tracking-[-0.01em]"
+          style={{ color: accent }}
+        >
           {name}
         </span>
         <span className="flex items-center gap-7 text-[14px] text-[#4b5563]">
           {preset.nav.slice(0, 3).map((n) => (
             <span key={n}>{n}</span>
           ))}
-          <span className="rounded-full px-4 py-2 text-[13px] font-medium text-white" style={{ background: accent }}>
+          <span
+            className="rounded-full px-4 py-2 text-[13px] font-medium text-white"
+            style={{ background: accent }}
+          >
             {preset.nav[3]}
           </span>
         </span>
       </div>
 
       {/* Hero */}
-      <div className="grid flex-1 grid-cols-[1.05fr_1fr] gap-10 px-10 pt-10 pb-8" style={{ background: tint }}>
+      <div
+        className="grid flex-1 grid-cols-[1.05fr_1fr] gap-10 px-10 pt-10 pb-8"
+        style={{ background: tint }}
+      >
         <div className="flex flex-col justify-center">
-          <p className="lp-step text-[12px] font-semibold" style={{ color: accent, "--d": 1 } as React.CSSProperties}>
+          <p
+            className="lp-step text-[12px] font-semibold"
+            style={{ color: accent, "--d": 1 } as React.CSSProperties}
+          >
             {name}
           </p>
           {/* Absatz statt h3: die Musterseite ist Bild, keine Gliederung der echten Seite. */}
-          <p className="lp-step mt-3 text-[40px] font-semibold leading-[1.05] tracking-[-0.03em]" style={{ "--d": 2 } as React.CSSProperties}>
+          <p
+            className="lp-step mt-3 text-[40px] leading-[1.05] font-semibold tracking-[-0.03em]"
+            style={{ "--d": 2 } as React.CSSProperties}
+          >
             {preset.headline}
           </p>
-          <p className="lp-step mt-4 text-[16px] leading-relaxed text-[#4b5563]" style={{ "--d": 3 } as React.CSSProperties}>
+          <p
+            className="lp-step mt-4 text-[16px] leading-relaxed text-[#4b5563]"
+            style={{ "--d": 3 } as React.CSSProperties}
+          >
             {preset.sub}
           </p>
-          <div className="lp-step mt-6 flex gap-3" style={{ "--d": 4 } as React.CSSProperties}>
-            <span className="rounded-full px-5 py-2.5 text-[14px] font-medium text-white" style={{ background: accent }}>
+          <div
+            className="lp-step mt-6 flex gap-3"
+            style={{ "--d": 4 } as React.CSSProperties}
+          >
+            <span
+              className="rounded-full px-5 py-2.5 text-[14px] font-medium text-white"
+              style={{ background: accent }}
+            >
               {preset.cta}
             </span>
-            <span className="rounded-full border border-black/15 bg-white px-5 py-2.5 text-[14px] font-medium">Anrufen</span>
+            <span className="rounded-full border border-black/15 bg-white px-5 py-2.5 text-[14px] font-medium">
+              Anrufen
+            </span>
           </div>
         </div>
-        <div className="lp-step relative overflow-hidden rounded-2xl shadow-[0_20px_40px_-20px_rgb(0_0_0/0.35)]" style={{ "--d": 2 } as React.CSSProperties}>
-          <Image src={preset.image} alt="" fill sizes="480px" className="object-cover" />
+        <div
+          className="lp-step relative overflow-hidden rounded-2xl shadow-[0_20px_40px_-20px_rgb(0_0_0/0.35)]"
+          style={{ "--d": 2 } as React.CSSProperties}
+        >
+          <Image
+            src={preset.image}
+            alt=""
+            fill
+            sizes="480px"
+            className="object-cover"
+          />
         </div>
       </div>
 
@@ -265,9 +382,14 @@ function MiniSite({ preset, name }: { preset: Preset; name: string }) {
             className="lp-step rounded-[12px] border border-black/8 p-4"
             style={{ "--d": 5 + i } as React.CSSProperties}
           >
-            <span className="block h-1.5 w-8 rounded-full" style={{ background: accent }} />
+            <span
+              className="block h-1.5 w-8 rounded-full"
+              style={{ background: accent }}
+            />
             <p className="mt-3 text-[17px] font-semibold">{f}</p>
-            <p className="mt-1.5 text-[14px] leading-snug text-[#4b5563]">{preset.details?.[i] ?? preset.sub}</p>
+            <p className="mt-1.5 text-[14px] leading-snug text-[#4b5563]">
+              {preset.details?.[i] ?? preset.sub}
+            </p>
           </div>
         ))}
       </div>
