@@ -33,6 +33,7 @@ const GRUPPEN: FussGruppe[] = [
     titel: "Angebot",
     links: [
       { href: "/website-erstellen-lassen", label: "Website erstellen lassen" },
+      { href: "/website-ueberarbeiten", label: "Website überarbeiten" },
       { href: "/leistungen", label: "Leistungen" },
       { href: "/pakete", label: "Pakete" },
       { href: "/wartung", label: "Wartung" },

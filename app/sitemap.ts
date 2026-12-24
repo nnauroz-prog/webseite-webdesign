@@ -35,6 +35,7 @@ const STATIC_ROUTES: Array<{
   { path: "", priority: 1.0, changeFrequency: "weekly" },
   // Conversion-Hubs
   { path: "/website-erstellen-lassen", priority: 0.9, changeFrequency: "monthly" },
+  { path: "/website-ueberarbeiten", priority: 0.9, changeFrequency: "monthly" },
   { path: "/website-kosten", priority: 0.8, changeFrequency: "monthly" },
   // Ratgeber für Selbstbauer („Webseite erstellen“), führt am Ende auf die Geldseite
   { path: "/webseite-erstellen", priority: 0.8, changeFrequency: "monthly" },

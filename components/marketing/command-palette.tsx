@@ -249,6 +249,13 @@ export function CommandPalette({
       },
       {
         kind: "link",
+        label: "Website überarbeiten",
+        description: "Alte Seite pflegen, umbauen oder neu bauen",
+        href: "/website-ueberarbeiten",
+        icon: Wrench,
+      },
+      {
+        kind: "link",
         label: "Erreichbarkeit",
         description: "Wann wir ans Telefon gehen und Anfragen beantworten",
         href: "/erreichbarkeit",

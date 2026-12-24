@@ -802,6 +802,47 @@ export const SERIEN_AKTUELL: Record<string, StorySerie> = {
       },
     ],
   },
+  "2026-12-24": {
+    titel: "Guter Rat zum Fest",
+    folien: [
+      {
+        rolle: "aufhaenger",
+        kicker: "Mal ehrlich",
+        text: "Den besten Rat geben Sie oft zuletzt. Der Kunde steht schon in der Tür.",
+        betont: "in der Tür",
+        zusatz:
+          "„Kleine Hitze, und vor dem Anschneiden ruhen lassen.“ Er nickt, die Tasche in der Hand.",
+        thema: "eindruck",
+      },
+      {
+        rolle: "problem",
+        kicker: "POV",
+        text: "Abends am Herd: Der Metzger hat doch noch etwas gesagt. Nur was?",
+        betont: "Nur was",
+        zusatz:
+          "Der Laden ist zu. Also sucht man am Handy, und am Ende rettet ein Fremder den Braten.",
+        thema: "handy",
+      },
+      {
+        rolle: "loesung",
+        kicker: "Green Flag",
+        text: "Eine kurze Seite „Für zu Hause“ sagt es gern noch einmal.",
+        betont: "gern noch einmal",
+        zusatz:
+          "Aufwärmen, nachölen, schonen: je eine Zeile. Geholfen haben dann wieder Sie.",
+        thema: "texte",
+      },
+      {
+        rolle: "einladung",
+        kicker: "Kurz gesagt",
+        text: "Schreiben Sie uns, was Sie Kunden an der Tür noch nachrufen.",
+        betont: "noch nachrufen",
+        zusatz:
+          "Zwei, drei solcher Sätze reichen. Wir machen daraus eine Seite zum Nachlesen.",
+        thema: "anfrage",
+      },
+    ],
+  },
 };
 
 /** Die Serie des Tages (yyyy-mm-dd) oder null, wenn es keine gibt. */

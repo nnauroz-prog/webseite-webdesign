@@ -457,6 +457,9 @@ function Anlaesse() {
       id="anlaesse"
       fett="Typische Anlässe."
       grau="Wann eine Übergabe sinnvoll ist."
+      rechts={
+        <MehrLink href="/website-ueberarbeiten">Umbau oder Neubau</MehrLink>
+      }
     >
       <BildRaster>
         <BildKachel
