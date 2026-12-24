@@ -16,6 +16,8 @@ import {
 import { submitLead } from "@/lib/submit-lead";
 import { track } from "@/lib/track";
 
+import { useInsBild } from "./ins-bild";
+
 /**
  * AuditForm — eigene, schlanke Form für die kostenlose Durchsicht (/audit).
  *
@@ -59,6 +61,7 @@ export function AuditForm() {
     honeypot: "",
   });
   const [status, setStatus] = useState<Status>({ kind: "idle" });
+  const dankeKarte = useInsBild<HTMLDivElement>(status.kind === "success");
 
   const normalizedUrl = data.websiteUrl.trim();
   // Strenge Hostname-Validierung: erlaubt nur RFC-konforme Domain-
@@ -124,8 +127,10 @@ export function AuditForm() {
   if (status.kind === "success") {
     return (
       <div
+        ref={dankeKarte}
+        tabIndex={-1}
         role="status"
-        className="bg-card rounded-[18px] lg:rounded-[28px]"
+        className="bg-card rounded-[18px] outline-none lg:rounded-[28px]"
       >
         <div className="flex items-start gap-4 p-6 sm:p-8">
           <span
@@ -309,9 +314,12 @@ export function AuditForm() {
             der{" "}
             <a
               href="/datenschutz"
+              target="_blank"
+              rel="noopener"
               className="text-foreground underline underline-offset-4"
             >
               Datenschutzerklärung
+              <span className="sr-only"> (öffnet ein neues Fenster)</span>
             </a>
             .
           </span>

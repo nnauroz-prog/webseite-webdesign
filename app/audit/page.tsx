@@ -7,6 +7,7 @@ import { AuditForm } from "@/components/marketing/audit-form";
 import { MarketingFooter } from "@/components/marketing/marketing-footer";
 import { PageHero } from "@/components/marketing/page-hero";
 import { MarketingHeader } from "@/components/marketing/marketing-header";
+import { TELEFON_ANZEIGE, TELEFON_HREF } from "@/lib/erreichbarkeit";
 import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -225,8 +226,8 @@ export default function AuditPage() {
                 body="Sie wissen schon, dass eine neue Seite her soll. Antwort meist am selben Werktag."
               />
               <WegZeile
-                href="tel:+491607621876"
-                title="0160\u00A07621876"
+                href={TELEFON_HREF}
+                title={TELEFON_ANZEIGE}
                 body="Für alle, die lieber gleich sprechen. Ans Telefon gehen wir selbst."
                 external
               />

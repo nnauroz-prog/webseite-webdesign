@@ -18,6 +18,7 @@ import {
   type InquiryPackage,
 } from "@/lib/validations/inquiries";
 
+import { useInsBild } from "./ins-bild";
 import f from "./inquiry-form.module.css";
 
 /**
@@ -470,7 +471,11 @@ export function InquiryForm({
         <label htmlFor="inq-consent" className={f.einwilligungText}>
           Ich bin einverstanden, dass Sitalo meine Angaben nur zur
           Beantwortung dieser Anfrage verarbeitet. Mehr in der{" "}
-          <Link href="/datenschutz">Datenschutzerklärung</Link>.
+          <Link href="/datenschutz" target="_blank" rel="noopener">
+            Datenschutzerklärung
+            <span className="sr-only"> (öffnet ein neues Fenster)</span>
+          </Link>
+          .
         </label>
       </div>
       {hConsent ? (
@@ -539,8 +544,14 @@ function Feld({
 /* ---------- Success-Screen ---------- */
 
 function SuccessScreen() {
+  const karte = useInsBild<HTMLDivElement>(true);
   return (
-    <div className={f.karte} role="status">
+    <div
+      ref={karte}
+      tabIndex={-1}
+      className={`${f.karte} outline-none`}
+      role="status"
+    >
       <span className={f.erfolgZeichen}>
         <Check className="h-7 w-7" aria-hidden="true" />
       </span>
