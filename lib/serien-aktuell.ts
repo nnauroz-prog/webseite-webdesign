@@ -884,6 +884,47 @@ export const SERIEN_AKTUELL: Record<string, StorySerie> = {
       },
     ],
   },
+  "2026-12-26": {
+    titel: "Der Wechsel",
+    folien: [
+      {
+        rolle: "aufhaenger",
+        kicker: "Hand aufs Herz",
+        text: "Unzufrieden seit Monaten. Und trotzdem bleibt man.",
+        betont: "bleibt man",
+        zusatz:
+          "Wechseln heißt, jemanden zu verlassen. Das fällt oft schwerer, als neu zu wählen.",
+        thema: "vertrauen",
+      },
+      {
+        rolle: "problem",
+        kicker: "Red Flag",
+        text: "Ihre Seite sagt, warum man kommen soll. Nicht, wie man wechselt.",
+        betont: "wie man wechselt",
+        zusatz:
+          "Unterlagen, Kündigung, schlechtes Gewissen: Daran scheitert es leise.",
+        thema: "texte",
+      },
+      {
+        rolle: "loesung",
+        kicker: "Green Flag",
+        text: "Eine Überschrift „Sie wechseln zu uns?“ nimmt die Hürde.",
+        betont: "nimmt die Hürde",
+        zusatz:
+          "Was man mitbringt, was Sie übernehmen, und dass niemand sich erklären muss.",
+        thema: "eindruck",
+      },
+      {
+        rolle: "einladung",
+        kicker: "Kurz gesagt",
+        text: "Erzählen Sie uns, was ein Wechsel zu Ihnen bedeutet.",
+        betont: "ein Wechsel",
+        zusatz:
+          "Zwei, drei Sätze. Daraus wird der Absatz für alle, die noch zögern.",
+        thema: "anfrage",
+      },
+    ],
+  },
 };
 
 /** Die Serie des Tages (yyyy-mm-dd) oder null, wenn es keine gibt. */

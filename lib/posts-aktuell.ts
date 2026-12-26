@@ -697,4 +697,33 @@ export const POSTS_AKTUELL: Record<string, AktuellerPost[]> = {
       anlass: "Freitag",
     },
   ],
+  "2026-12-26": [
+    {
+      kicker: "Unpopular Opinion",
+      text: "„Das brauchen Sie nicht“ ist vor Ort Ihr bester Verkaufssatz.",
+      betont: "bester Verkaufssatz",
+      zusatz:
+        "Weil er gegen die eigene Kasse geht. Hat Ihre Website schon einmal abgeraten?",
+      thema: "vertrauen",
+      anlass: "Zweiter Weihnachtstag",
+    },
+    {
+      kicker: "Website-Wahrheit",
+      text: "Ihre Website entsteht am Schreibtisch. Gelesen wird sie im Treppenhaus.",
+      betont: "im Treppenhaus",
+      zusatz:
+        "Eine Hand voll Einkäufe, ein Balken Empfang. Dort zeigt sich, ob sie taugt.",
+      thema: "tempo",
+      anlass: "Samstag",
+    },
+    {
+      kicker: "Real Talk",
+      text: "Wer an einem Feiertag schreibt, hat sich meist schon entschieden.",
+      betont: "schon entschieden",
+      zusatz:
+        "Er will nur wissen, ob Sie passen. Wie schnell die Antwort kommt, merkt er sich.",
+      thema: "anfrage",
+      anlass: "Montag geht es weiter",
+    },
+  ],
 };
