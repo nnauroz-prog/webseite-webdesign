@@ -1,7 +1,8 @@
 # Profiltexte zum Kopieren
 
-Für Google-Unternehmensprofil, Bing Places, Apple Business Connect,
-LinkedIn und Verzeichnisse. **Überall dieselben Angaben** verwenden:
+Für Google-Unternehmensprofil, Bing Places, Verzeichnisse und LinkedIn.
+Auch für Apple Business Connect, aber nur, wenn die Anschrift öffentlich
+sein darf. **Überall dieselben Angaben** verwenden:
 Suchmaschinen und KI-Assistenten vertrauen einer Firma mehr, wenn Name,
 Ort, Telefon und Beschreibung an vielen Stellen gleich lauten.
 
@@ -17,11 +18,15 @@ Preise und Dauer entsprechen lib/pakete-data.ts (Stand: 7. November
 | Name | Sitalo Webdesign |
 | Kategorie | Webdesigner (weitere: Website-Entwickler, Internetmarketing-Service) |
 | Ort | Hamburg |
-| Einzugsgebiet | Hamburg und ganz Deutschland |
+| Einzugsgebiet | Hamburg, Norderstedt, Ahrensburg, Pinneberg, Reinbek, Buchholz, Buxtehude, Stade, Lüneburg, Lübeck |
 | Telefon | 0160 7621876 |
 | Website | https://www.sitalo.de |
 | Anfrage | https://www.sitalo.de/anfrage |
 | Termin buchen | https://www.sitalo.de/termin |
+
+Beim Einzugsgebiet nicht „Deutschland“ und keine Bundesländer: Google
+lässt nur Gebiete bis etwa zwei Autostunden zu, höchstens zwanzig.
+„Ganz Deutschland“ gehört nur in die Beschreibung.
 
 Keine Zusätze im Namen („Beste Websites Hamburg“ o. ä.): Google
 verbietet das und kann das Profil sperren.
@@ -132,3 +137,23 @@ Bewertungen tauschen. Jede Bewertung kurz beantworten, zum Beispiel:
 
 verlinkt auf https://www.sitalo.de. Solche echten Verweise helfen bei
 Google und bei KI-Assistenten besonders.
+
+---
+
+## Später, nach dem ersten gezeigten Projekt
+
+Nachricht an die Redaktion von Dr. Web (drweb.de, Vergleich „Webdesign
+Agentur Hamburg“). Erst schicken, wenn auf der Website ein echtes
+Projekt zu sehen ist:
+
+> Guten Tag,
+>
+> in Ihrem Vergleich „Webdesign Agentur Hamburg“ fehlt ein kleines Büro
+> mit festen, offenen Preisen: Sitalo Webdesign, Hamburg. Websites für
+> kleine Betriebe ab 599 € inkl. MwSt., dazu ein Monatsbeitrag ab 59 €,
+> Texte inklusive, Test-Link vor der Freischaltung. Alle Preise stehen
+> auf https://www.sitalo.de/pakete, die Stunden je Paket auf
+> https://www.sitalo.de/honorar. Vielleicht passt das in Ihre
+> unabhängige Liste. Einen bezahlten Platz möchte ich nicht.
+>
+> Viele Grüße

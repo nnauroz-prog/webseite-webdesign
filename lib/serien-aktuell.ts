@@ -843,6 +843,88 @@ export const SERIEN_AKTUELL: Record<string, StorySerie> = {
       },
     ],
   },
+  "2026-12-25": {
+    titel: "Wer sich bewirbt",
+    folien: [
+      {
+        rolle: "aufhaenger",
+        kicker: "POV",
+        text: "Jemand mag seinen Job nicht mehr. Gesucht wird nicht am Montag, sondern heute.",
+        betont: "sondern heute",
+        zusatz:
+          "In den freien Tagen ist Zeit zum Nachdenken. Und das Handy liegt daneben.",
+        thema: "eindruck",
+      },
+      {
+        rolle: "problem",
+        kicker: "Red Flag",
+        text: "Ihre Seite spricht nur mit Kunden. Für Bewerber steht dort nichts.",
+        betont: "steht dort nichts",
+        zusatz:
+          "Wer nicht sieht, wie es bei Ihnen zugeht, bewirbt sich dort, wo er es sieht.",
+        thema: "texte",
+      },
+      {
+        rolle: "loesung",
+        kicker: "Green Flag",
+        text: "Eine Seite „Arbeiten bei uns“ ist schnell geschrieben.",
+        betont: "schnell geschrieben",
+        zusatz:
+          "Wer im Team ist, wie der Tag abläuft, an wen man schreibt. Mehr braucht es nicht.",
+        thema: "vertrauen",
+      },
+      {
+        rolle: "einladung",
+        kicker: "Kurz gesagt",
+        text: "Erzählen Sie uns, wen Sie gerade suchen.",
+        betont: "gerade suchen",
+        zusatz:
+          "Daraus wird die Seite, auf die Sie beim nächsten Gespräch verweisen können.",
+        thema: "anfrage",
+      },
+    ],
+  },
+  "2026-12-26": {
+    titel: "Der Wechsel",
+    folien: [
+      {
+        rolle: "aufhaenger",
+        kicker: "Hand aufs Herz",
+        text: "Unzufrieden seit Monaten. Und trotzdem bleibt man.",
+        betont: "bleibt man",
+        zusatz:
+          "Wechseln heißt, jemanden zu verlassen. Das fällt oft schwerer, als neu zu wählen.",
+        thema: "vertrauen",
+      },
+      {
+        rolle: "problem",
+        kicker: "Red Flag",
+        text: "Ihre Seite sagt, warum man kommen soll. Nicht, wie man wechselt.",
+        betont: "wie man wechselt",
+        zusatz:
+          "Unterlagen, Kündigung, schlechtes Gewissen: Daran scheitert es leise.",
+        thema: "texte",
+      },
+      {
+        rolle: "loesung",
+        kicker: "Green Flag",
+        text: "Eine Überschrift „Sie wechseln zu uns?“ nimmt die Hürde.",
+        betont: "nimmt die Hürde",
+        zusatz:
+          "Was man mitbringt, was Sie übernehmen, und dass niemand sich erklären muss.",
+        thema: "eindruck",
+      },
+      {
+        rolle: "einladung",
+        kicker: "Kurz gesagt",
+        text: "Erzählen Sie uns, was ein Wechsel zu Ihnen bedeutet.",
+        betont: "ein Wechsel",
+        zusatz:
+          "Zwei, drei Sätze. Daraus wird der Absatz für alle, die noch zögern.",
+        thema: "anfrage",
+      },
+    ],
+  },
 };
 
 /** Die Serie des Tages (yyyy-mm-dd) oder null, wenn es keine gibt. */

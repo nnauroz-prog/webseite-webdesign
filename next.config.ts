@@ -28,6 +28,18 @@ const nextConfig: NextConfig = {
     minimumCacheTTL: 60 * 60 * 24 * 31,
   },
 
+  // Geratene oder alte Adressen aufs Journal leiten, statt 404 zu
+  // zeigen: „Blog" und „Ratgeber" tippt man von Hand, die Inhalte
+  // liegen bei uns unter /journal.
+  async redirects() {
+    return [
+      { source: "/blog", destination: "/journal", permanent: true },
+      { source: "/blog/:pfad*", destination: "/journal", permanent: true },
+      { source: "/ratgeber", destination: "/journal", permanent: true },
+      { source: "/ratgeber/:pfad*", destination: "/journal", permanent: true },
+    ];
+  },
+
   // X-Powered-By: Next.js raus — kleines Security-Detail, weniger
   // Information über die Stack-Wahl in den Response-Headers.
   poweredByHeader: false,

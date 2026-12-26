@@ -31,8 +31,7 @@ import {
   getPaketBySlug,
   MONATSBEITRAEGE,
   PAKETE,
-  PREIS_HINWEIS,
-  WARTUNG_PREISE,
+  PREIS_HINWEIS_KURZ,
   type Paket,
 } from "@/lib/pakete-data";
 
@@ -47,7 +46,8 @@ export const metadata: Metadata = {
   // Die Startseite führt Marke und „Webdesign Hamburg“. „Website erstellen
   // lassen“ steht im Titel der Geldseite /website-erstellen-lassen, damit
   // sich beide Seiten bei Google keine Konkurrenz machen; die H1 im Hero
-  // nennt den Begriff weiterhin, Preise() verlinkt auf die Geldseite.
+  // nennt den Begriff weiterhin, verlinkt wird die Geldseite in der
+  // Fragen-Spalte (Fragen()).
   title: {
     absolute: `Webdesign Hamburg · Websites zum Festpreis ${PAKETE[0].setup} | Sitalo`,
   },
@@ -250,7 +250,11 @@ export default function HomePage() {
 }
 
 /* ------------------------------------------------------------------
- * 2. Die Pakete: vier Pakete und die Wartung.
+ * 2. Die Pakete: vier Pakete und der Weg für Betriebe, die schon eine
+ * Website haben. Die fünfte Karte nennt keinen Preis: Ob Pflege, Umbau
+ * oder Neubau, zeigt erst die Durchsicht. Die Notiz sagt, was der
+ * Monatsbeitrag enthält und wie lange er läuft, weil er auf jeder
+ * Paketkarte steht.
  * ---------------------------------------------------------------- */
 function Pakete() {
   return (
@@ -260,7 +264,7 @@ function Pakete() {
       fett="Was Ihre Website kostet."
       grau="Den Preis bekommen Sie schriftlich, bevor wir anfangen."
       link={{ href: "/pakete#vergleich", label: "Pakete vergleichen" }}
-      notiz={PREIS_HINWEIS}
+      notiz={`Im Monatsbeitrag: Hosting, Updates, Backups und kleine Änderungen. Sechs Monate Mindestlaufzeit, danach zum Monatsende kündbar. ${PREIS_HINWEIS_KURZ}`}
     >
       <KarteGross
         eyebrow="Eine Seite"
@@ -329,11 +333,10 @@ function Pakete() {
       />
       <KarteGross
         eyebrow="Schon eine Website?"
-        titel="Wartung"
-        zeile="Updates, Backups und kleine Änderungen."
-        preis={`ab ${WARTUNG_PREISE.basis}`}
-        monat="im Monat"
-        href="/wartung"
+        titel="Überarbeiten"
+        zeile="Wir sagen Ihnen kostenlos, ob sich Pflege, Umbau oder Neubau lohnt."
+        preis="Durchsicht kostenlos"
+        href="/website-ueberarbeiten"
         bildBeschrieben
         bild={
           <LadenFoto
@@ -517,6 +520,9 @@ function VorherNachher() {
               Rechts stehen dieselben Angaben, geordnet nach dem, was Kunden
               zuerst wissen wollen. Die Tischlerei ist frei erfunden.
             </p>
+            <MehrLink href="/website-ueberarbeiten">
+              Alte Website überarbeiten lassen
+            </MehrLink>
             <p className={`notiz-mono ${s.vnHinweis}`}>
               Ziehen Sie den Regler.
             </p>
@@ -691,7 +697,8 @@ function Journal() {
 }
 
 /* ------------------------------------------------------------------
- * 10. Fragen: eine weiße Karte, sechs Fragen zum Aufklappen.
+ * 10. Fragen: eine weiße Karte, sechs Fragen zum Aufklappen. Daneben die
+ * Wege zu allen Fragen und zu den beiden Seiten über Preise und Kosten.
  * ---------------------------------------------------------------- */
 function Fragen() {
   return (
@@ -715,11 +722,18 @@ function Fragen() {
               Alle Fragen
             </MehrLink>
             <MehrLink
-              href="/webseite-erstellen"
+              href="/website-erstellen-lassen"
               frei={false}
               className={s.fragenLink}
             >
-              Selbst bauen: in sieben Schritten
+              Website erstellen lassen: Preise und Ablauf
+            </MehrLink>
+            <MehrLink
+              href="/website-kosten"
+              frei={false}
+              className={s.fragenLink}
+            >
+              Was kostet eine Website?
             </MehrLink>
           </div>
           <div className={s.fragen}>
@@ -743,20 +757,24 @@ function Fragen() {
  * 11. Abschluss: die Briefkarte in der dunklen Fassung, rechts das
  * Speicherstadt-Foto als letzter Fotomoment. Bewusst ohne E-Mail-Link:
  * Schriftliche Anfragen kommen über das Formular.
+ * data-kein-kurz: Auf schmalen Handys würde der Absatz sonst nach zwei
+ * Zeilen gekürzt (kurztext.tsx) und „kostet Sie das nichts“ verschwände.
  * ---------------------------------------------------------------- */
 function Kontakt() {
   return (
-    <Briefkarte
-      ton="dunkel"
-      title="Am schnellsten geht es am Telefon."
-      foto={{
-        src: "/images/hamburg-speicherstadt.webp",
-        alt: "Speicherstadt in Hamburg in der Abendsonne, im Hintergrund die Elbphilharmonie",
-      }}
-    >
-      Eine Viertelstunde reicht meistens. Danach kennen Sie den Festpreis und
-      den Termin. Die Antwort auf Anrufe und Anfragen kommt meist am selben
-      Werktag.
-    </Briefkarte>
+    <div data-kein-kurz="">
+      <Briefkarte
+        ton="dunkel"
+        title="Am schnellsten geht es am Telefon."
+        foto={{
+          src: "/images/hamburg-speicherstadt.webp",
+          alt: "Speicherstadt in Hamburg in der Abendsonne, im Hintergrund die Elbphilharmonie",
+        }}
+      >
+        Eine Viertelstunde reicht meistens. Danach kennen Sie Festpreis und
+        Termin. Bis Sie ein Angebot annehmen, kostet Sie das nichts. Lieber
+        schriftlich? Zwei Sätze genügen.
+      </Briefkarte>
+    </div>
   );
 }

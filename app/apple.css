@@ -846,6 +846,35 @@
   backdrop-filter: var(--glas-filter);
   box-shadow: inset 0 1px 0 var(--haarlinie);
 }
+/* Hörer neben der Pille: 44 px wie sie, aber grau und ohne Orange, damit
+   je Ansicht ein Hauptknopf bleibt (mobile-cta-bar.tsx). */
+.cta-leiste .cta-hoerer {
+  display: inline-flex;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background-color: var(--hell-2);
+  color: var(--foreground);
+}
+.cta-leiste .cta-hoerer svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.cta-leiste .cta-hoerer:active {
+  transform: scale(0.96);
+}
+.cta-leiste .cta-hoerer:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
 .nach-oben {
   overflow: visible;
   border: 0;

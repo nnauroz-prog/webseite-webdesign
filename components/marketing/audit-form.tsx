@@ -8,15 +8,21 @@ import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { TELEFON_ANZEIGE, TELEFON_HREF } from "@/lib/erreichbarkeit";
 import {
-  TELEFON_HINWEIS,
+  hinweisEmail,
+  hinweisHaekchen,
+  hinweisName,
+  hinweisTelefon,
+  hinweisWebsite,
+  standZeile,
   TELEFON_PLATZHALTER,
-  telefonGueltig,
 } from "@/lib/kontakt-pflicht";
 import { submitLead } from "@/lib/submit-lead";
 import { track } from "@/lib/track";
 
 import { useInsBild } from "./ins-bild";
+import f from "./inquiry-form.module.css";
 
 /**
  * AuditForm — eigene, schlanke Form für die kostenlose Durchsicht (/audit).
@@ -25,6 +31,11 @@ import { useInsBild } from "./ins-bild";
  * (optional) + Consent. Bewusst kürzer als das Haupt-
  * Anfrageformular, weil hier nur ein einzelner Mehrwert versprochen
  * wird (Durchsicht, meist in zwei Werktagen), nicht ein ganzes Projekt.
+ *
+ * Fehlt beim Absenden etwas, sagt das Formular es, genau wie auf
+ * /anfrage: Hinweise unter den offenen Feldern, Sprung ins erste davon
+ * und die Zeile „Noch offen: …“ beim Knopf. Regeln und Wortlaut stehen
+ * in lib/kontakt-pflicht.ts.
  *
  * Versand über /api/anfrage (siehe lib/lead-mail.ts), eigener
  * Betreff „Audit-Anfrage …" zum Filtern im Postfach.
@@ -47,7 +58,15 @@ type Status =
   | { kind: "success" }
   | { kind: "error"; message: string };
 
-const FIELD = "mt-2.5 h-12 rounded-[12px] text-[16px] shadow-none";
+type PflichtFeld =
+  | "audit-url"
+  | "audit-name"
+  | "audit-email"
+  | "audit-phone"
+  | "audit-consent";
+
+const FIELD =
+  "mt-2.5 h-12 rounded-[12px] text-[16px] shadow-none aria-invalid:border-[#c4302b]";
 const LABEL = "text-foreground text-[15px] font-semibold";
 
 export function AuditForm() {
@@ -63,44 +82,57 @@ export function AuditForm() {
   const [status, setStatus] = useState<Status>({ kind: "idle" });
   const dankeKarte = useInsBild<HTMLDivElement>(status.kind === "success");
 
-  const normalizedUrl = data.websiteUrl.trim();
-  // Strenge Hostname-Validierung: erlaubt nur RFC-konforme Domain-
-  // Komponenten (Buchstabe oder Ziffer am Anfang/Ende, Bindestriche
-  // dazwischen) und verlangt eine echte TLD ≥ 2 Buchstaben. Verhindert
-  // Müll-Submits wie „..de", „test-.de" oder „.test.de".
-  const hostnamePart = normalizedUrl
-    .replace(/^https?:\/\//, "")
-    .replace(/\/.*$/, "")
-    .toLowerCase();
-  const urlOk =
-    hostnamePart.length > 3 &&
-    /^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,}$/.test(hostnamePart);
-  const emailOk = /\S+@\S+\.\S+/.test(data.email);
-  const nameOk = data.name.trim().length >= 2;
-  const telefonOk = telefonGueltig(data.phone);
-  // Hinweis erst, wenn das Feld verlassen wurde, nicht schon beim Tippen.
-  const [telefonVerlassen, setTelefonVerlassen] = useState(false);
-  const telefonHinweis =
-    telefonVerlassen && data.phone.trim() !== "" && !telefonOk;
-  const canSubmit =
-    urlOk &&
-    emailOk &&
-    telefonOk &&
-    nameOk &&
-    data.consent &&
-    status.kind !== "submitting";
+  // Hinweise erst zeigen, wenn ein Feld verlassen wurde oder jemand
+  // absenden wollte, nicht schon beim ersten Tippen.
+  const [beruehrt, setBeruehrt] = useState<
+    Partial<Record<PflichtFeld, boolean>>
+  >({});
+  const [versucht, setVersucht] = useState(false);
+
+  // Was noch fehlt, in Formular-Reihenfolge.
+  const pruefung: { feld: PflichtFeld; label: string; hinweis?: string }[] = [
+    {
+      feld: "audit-url",
+      label: "Website",
+      hinweis: hinweisWebsite(data.websiteUrl),
+    },
+    { feld: "audit-name", label: "Name", hinweis: hinweisName(data.name) },
+    { feld: "audit-email", label: "E-Mail", hinweis: hinweisEmail(data.email) },
+    {
+      feld: "audit-phone",
+      label: "Telefon",
+      hinweis: hinweisTelefon(data.phone),
+    },
+    {
+      feld: "audit-consent",
+      label: "Häkchen",
+      hinweis: hinweisHaekchen(data.consent),
+    },
+  ];
+  const fehlt = pruefung.filter((x) => x.hinweis);
+
+  const hinweis = (feld: PflichtFeld) =>
+    versucht || beruehrt[feld]
+      ? fehlt.find((x) => x.feld === feld)?.hinweis
+      : undefined;
+  const verlassen = (feld: PflichtFeld, wert: string) => {
+    if (wert.trim() !== "") setBeruehrt((b) => ({ ...b, [feld]: true }));
+  };
 
   async function submit(event: React.FormEvent) {
     event.preventDefault();
     // Doppel-Submit-Schutz analog zu InquiryForm.
     if (status.kind === "submitting" || status.kind === "success") return;
-    if (!canSubmit) return;
+    if (fehlt.length > 0) {
+      setVersucht(true);
+      document.getElementById(fehlt[0].feld)?.focus();
+      return;
+    }
 
     setStatus({ kind: "submitting" });
 
-    const cleanedUrl = normalizedUrl.startsWith("http")
-      ? normalizedUrl
-      : `https://${normalizedUrl}`;
+    const url = data.websiteUrl.trim();
+    const cleanedUrl = /^https?:\/\//i.test(url) ? url : `https://${url}`;
 
     const result = await submitLead({
       kind: "audit",
@@ -140,10 +172,10 @@ export function AuditForm() {
             <Check className="h-5 w-5" />
           </span>
           <div className="min-w-0">
-            <p className="serif text-foreground text-balance text-[1.6rem] leading-[1.1] tracking-[-0.02em] sm:text-[2rem]">
+            <p className="serif text-foreground text-[1.6rem] leading-[1.1] tracking-[-0.02em] text-balance sm:text-[2rem]">
               Die Adresse ist bei uns angekommen.
             </p>
-            <p className="text-muted-foreground mt-4 max-w-xl text-pretty text-[15px] leading-relaxed">
+            <p className="text-muted-foreground mt-4 max-w-xl text-[15px] leading-relaxed text-pretty">
               Meist innerhalb von zwei Werktagen bekommen Sie von uns drei bis
               fünf Punkte: was an Ihrer Seite funktioniert und was wir zuerst
               ändern würden. Wann wir erreichbar sind, steht unter{" "}
@@ -155,10 +187,13 @@ export function AuditForm() {
               </Link>
               .
             </p>
+            <a href={TELEFON_HREF} className={f.eilt}>
+              Wenn es eilt: <span>{TELEFON_ANZEIGE}</span>
+            </a>
           </div>
         </div>
         <div className="border-border border-t px-6 py-6 sm:px-8">
-          <p className="text-foreground/85 max-w-xl text-pretty text-[14.5px] leading-relaxed">
+          <p className="text-foreground/85 max-w-xl text-[14.5px] leading-relaxed text-pretty">
             Wenn Sie vorher sprechen möchten, buchen Sie ein Erstgespräch. Wie
             unsere Preise zustande kommen, steht auf der Honorar-Seite.
           </p>
@@ -179,6 +214,12 @@ export function AuditForm() {
     );
   }
 
+  const hUrl = hinweis("audit-url");
+  const hName = hinweis("audit-name");
+  const hEmail = hinweis("audit-email");
+  const hPhone = hinweis("audit-phone");
+  const hConsent = hinweis("audit-consent");
+
   return (
     <form
       onSubmit={submit}
@@ -195,13 +236,28 @@ export function AuditForm() {
             type="text"
             inputMode="url"
             autoComplete="url"
+            autoCapitalize="off"
+            spellCheck={false}
             placeholder="z. B. cafe-nordlicht.de"
             value={data.websiteUrl}
             onChange={(e) => setData({ ...data, websiteUrl: e.target.value })}
+            onBlur={(e) => verlassen("audit-url", e.target.value)}
+            aria-invalid={hUrl ? true : undefined}
+            aria-describedby={
+              hUrl ? "audit-url-hinweis audit-url-hilfe" : "audit-url-hilfe"
+            }
             className={FIELD}
             required
           />
-          <p className="text-muted-foreground mt-2 text-[13px]">
+          {hUrl ? (
+            <p id="audit-url-hinweis" className={f.fehler}>
+              {hUrl}
+            </p>
+          ) : null}
+          <p
+            id="audit-url-hilfe"
+            className="text-muted-foreground mt-2 text-[13px]"
+          >
             Mit oder ohne https://, beides geht.
           </p>
         </div>
@@ -218,9 +274,17 @@ export function AuditForm() {
               placeholder="Vor- und Nachname"
               value={data.name}
               onChange={(e) => setData({ ...data, name: e.target.value })}
+              onBlur={(e) => verlassen("audit-name", e.target.value)}
+              aria-invalid={hName ? true : undefined}
+              aria-describedby={hName ? "audit-name-hinweis" : undefined}
               className={FIELD}
               required
             />
+            {hName ? (
+              <p id="audit-name-hinweis" className={f.fehler}>
+                {hName}
+              </p>
+            ) : null}
           </div>
           <div className="min-w-0">
             <Label htmlFor="audit-email" className={LABEL}>
@@ -233,9 +297,17 @@ export function AuditForm() {
               placeholder="ihre@adresse.de"
               value={data.email}
               onChange={(e) => setData({ ...data, email: e.target.value })}
+              onBlur={(e) => verlassen("audit-email", e.target.value)}
+              aria-invalid={hEmail ? true : undefined}
+              aria-describedby={hEmail ? "audit-email-hinweis" : undefined}
               className={FIELD}
               required
             />
+            {hEmail ? (
+              <p id="audit-email-hinweis" className={f.fehler}>
+                {hEmail}
+              </p>
+            ) : null}
           </div>
         </div>
 
@@ -251,18 +323,15 @@ export function AuditForm() {
             placeholder={TELEFON_PLATZHALTER}
             value={data.phone}
             onChange={(e) => setData({ ...data, phone: e.target.value })}
-            onBlur={() => setTelefonVerlassen(true)}
-            aria-invalid={telefonHinweis ? true : undefined}
-            aria-describedby={telefonHinweis ? "audit-phone-hinweis" : undefined}
+            onBlur={(e) => verlassen("audit-phone", e.target.value)}
+            aria-invalid={hPhone ? true : undefined}
+            aria-describedby={hPhone ? "audit-phone-hinweis" : undefined}
             className={FIELD}
             required
           />
-          {telefonHinweis ? (
-            <p
-              id="audit-phone-hinweis"
-              className="text-destructive mt-2 text-[13px]"
-            >
-              {TELEFON_HINWEIS}
+          {hPhone ? (
+            <p id="audit-phone-hinweis" className={f.fehler}>
+              {hPhone}
             </p>
           ) : null}
         </div>
@@ -270,7 +339,9 @@ export function AuditForm() {
         <div>
           <Label htmlFor="audit-note" className={LABEL}>
             Worauf sollen wir achten?{" "}
-            <span className="text-muted-foreground font-normal">(optional)</span>
+            <span className="text-muted-foreground font-normal">
+              (optional)
+            </span>
           </Label>
           <Textarea
             id="audit-note"
@@ -300,30 +371,40 @@ export function AuditForm() {
           />
         </div>
 
-        <label className="flex items-start gap-3 text-[13.5px] leading-relaxed">
-          <input
-            type="checkbox"
-            checked={data.consent}
-            onChange={(e) => setData({ ...data, consent: e.target.checked })}
-            className="border-border accent-foreground mt-1 h-4 w-4 shrink-0 rounded-[5px] border"
-            required
-          />
-          <span className="text-foreground/80">
-            Ich bin damit einverstanden, dass meine Angaben für die
-            Bearbeitung der Anfrage zur Durchsicht gespeichert werden. Details in
-            der{" "}
-            <a
-              href="/datenschutz"
-              target="_blank"
-              rel="noopener"
-              className="text-foreground underline underline-offset-4"
-            >
-              Datenschutzerklärung
-              <span className="sr-only"> (öffnet ein neues Fenster)</span>
-            </a>
-            .
-          </span>
-        </label>
+        <div>
+          <label className="flex min-h-11 cursor-pointer items-start gap-3 text-[13.5px] leading-relaxed">
+            <input
+              id="audit-consent"
+              type="checkbox"
+              checked={data.consent}
+              onChange={(e) => setData({ ...data, consent: e.target.checked })}
+              aria-invalid={hConsent ? true : undefined}
+              aria-describedby={hConsent ? "audit-consent-hinweis" : undefined}
+              className={f.haken}
+              required
+            />
+            <span className="text-foreground/80">
+              Ich bin damit einverstanden, dass meine Angaben für die
+              Bearbeitung der Anfrage zur Durchsicht gespeichert werden. Details
+              in der{" "}
+              <a
+                href="/datenschutz"
+                target="_blank"
+                rel="noopener"
+                className="text-foreground underline underline-offset-4"
+              >
+                Datenschutzerklärung
+                <span className="sr-only"> (öffnet ein neues Fenster)</span>
+              </a>
+              .
+            </span>
+          </label>
+          {hConsent ? (
+            <p id="audit-consent-hinweis" className={f.fehler}>
+              {hConsent}
+            </p>
+          ) : null}
+        </div>
 
         {status.kind === "error" && (
           <Alert variant="destructive" className="rounded-[12px]">
@@ -331,10 +412,10 @@ export function AuditForm() {
               <p>{status.message}</p>
               <p className="mt-1">
                 <a
-                  href="tel:+491607621876"
+                  href={TELEFON_HREF}
                   className="font-semibold underline underline-offset-4"
                 >
-                  Lieber anrufen: 0160&nbsp;7621876 ›
+                  Lieber anrufen: {TELEFON_ANZEIGE} ›
                 </a>
               </p>
             </AlertDescription>
@@ -342,18 +423,26 @@ export function AuditForm() {
         )}
       </div>
 
-      <div className="border-border flex flex-col items-stretch gap-3 border-t px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-8">
+      {/* Am Handy untereinander, am Rechner steht der Knopf rechts neben
+          den beiden Zeilen. */}
+      <div className="border-border grid gap-3 border-t px-5 py-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-x-6 sm:gap-y-1 sm:px-8">
         <p className="text-muted-foreground text-[13.5px]">
           Kostenlos. Wir sehen uns Ihre Seite selbst an.
         </p>
         <button
           type="submit"
-          disabled={!canSubmit}
-          className="btn-signal h-12 shrink-0 text-[15px]"
+          disabled={status.kind === "submitting"}
+          aria-describedby="audit-stand"
+          className="btn-signal h-12 text-[15px] sm:col-start-2 sm:row-span-2 sm:row-start-1"
         >
-          {status.kind === "submitting" ? "Wird gesendet…" : "Durchsicht anfordern"}
+          {status.kind === "submitting"
+            ? "Wird gesendet…"
+            : "Durchsicht anfordern"}
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </button>
+        <p id="audit-stand" className="notiz-mono" aria-live="polite">
+          {standZeile(fehlt.map((x) => x.label))}
+        </p>
       </div>
     </form>
   );

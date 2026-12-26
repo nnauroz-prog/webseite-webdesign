@@ -1199,16 +1199,17 @@ export const JOURNAL_CTAS: Record<string, JournalCta> = {
     secondaryLabel: "Kostenlose Durchsicht Ihrer Seite",
   },
   "pflegedienst-google-maps-hamburg": {
-    primaryHref: "/branchen/pflege",
-    primaryLabel: "Websites für Pflegedienste",
+    // „… erstellen lassen" für Pflegedienste führt /pflege (lib/branchen-seo.ts).
+    primaryHref: "/pflege",
+    primaryLabel: "Website für Pflegedienste erstellen lassen",
     secondaryHref: "/audit",
     secondaryLabel: "Kostenlose Durchsicht Ihrer Seite",
   },
   "was-wir-an-wix-migrationen-lernen": {
     primaryHref: "/anfrage",
     primaryLabel: "Umzug anfragen",
-    secondaryHref: "/vergleich",
-    secondaryLabel: "Baukasten und Sitalo im Vergleich",
+    secondaryHref: "/website-ueberarbeiten",
+    secondaryLabel: "Website überarbeiten: Umbau oder Neubau",
   },
 };
 

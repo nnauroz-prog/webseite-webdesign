@@ -8,7 +8,8 @@
  *
  * Pflege:
  *   - `BLOCKED_DATES` füllen, wenn ganze Tage rausfallen sollen
- *     (z. B. Urlaub, Feiertage). ISO-Datum (yyyy-mm-dd).
+ *     (z. B. Urlaub). ISO-Datum (yyyy-mm-dd). Feiertage, Heiligabend
+ *     und Silvester sind schon berücksichtigt.
  *   - Slots-Konfiguration anpassen, wenn die Arbeitszeit sich
  *     verschiebt.
  *
@@ -70,6 +71,18 @@ export function hamburgHolidays(year: number): Map<string, string> {
     [`${year}-12-25`, "1. Weihnachtstag"],
     [`${year}-12-26`, "2. Weihnachtstag"],
   ]);
+}
+
+/**
+ * Heiligabend und Silvester: keine gesetzlichen Feiertage, trotzdem
+ * bieten wir da keine Termine an. Bewusst nicht in hamburgHolidays(),
+ * denn mit der Liste rechnet auch der Mitgliederbereich seine Werktage
+ * (lib/admin/berlin-time.ts).
+ */
+function geschlossenerTag(iso: string): string | undefined {
+  if (iso.endsWith("-12-24")) return "Heiligabend";
+  if (iso.endsWith("-12-31")) return "Silvester";
+  return undefined;
 }
 
 /** Ostersonntag nach der anonymen gregorianischen Osterformel. */
@@ -139,15 +152,36 @@ export type DayCell = {
   blockedReason?: string;
 };
 
+/**
+ * Der heutige Kalendertag in Hamburg, als reines Datum (Mitternacht in
+ * der Zeitzone des Geräts).
+ *
+ * Wichtig: Danach wird NICHT mehr umgerechnet. Alles, was aus diesem
+ * Datum entsteht (Wochentag, Tageszahl, Monat, ISO-Datum, Feiertage),
+ * liest dieselben lokalen Felder. Vorher wurde zweimal umgerechnet,
+ * einmal beim Anlegen und noch einmal beim Formatieren mit
+ * `timeZone: "Europe/Berlin"`. Auf Geräten, deren Uhr östlich von
+ * Hamburg steht, stand dann der Vortag an der Kachel: „Mi 24. Dez“
+ * statt „Do 24. Dez“, „Do 01. Dez“ statt „Fr 01. Jan“, dazu Sonntage
+ * in der Liste und fehlende Freitage.
+ */
+function heuteInHamburg(base: Date): Date {
+  const [jahr, monat, tag] = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Europe/Berlin",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  })
+    .format(base)
+    .split("-")
+    .map(Number);
+  return new Date(jahr, monat - 1, tag);
+}
+
 export function nextWorkdays(count: number, fromDate?: Date): DayCell[] {
   const out: DayCell[] = [];
   const base = fromDate ?? new Date();
-  // Auf Europe/Berlin normalisieren — wir wollen den Tag in Hamburg,
-  // nicht in UTC.
-  const berlin = new Date(
-    base.toLocaleString("en-US", { timeZone: "Europe/Berlin" }),
-  );
-  berlin.setHours(0, 0, 0, 0);
+  const berlin = heuteInHamburg(base);
 
   const todayIso = isoDate(berlin);
   const cursor = new Date(berlin);
@@ -169,7 +203,7 @@ export function nextWorkdays(count: number, fromDate?: Date): DayCell[] {
     if (d !== 0 && d !== 6) {
       const iso = isoDate(cursor);
       const isToday = iso === todayIso;
-      const holiday = holidayName(cursor, iso);
+      const holiday = holidayName(cursor, iso) ?? geschlossenerTag(iso);
       // Heute ist nur buchbar, solange noch ein Slot mit genug
       // Vorlauf übrig ist.
       const todayExhausted =
@@ -183,15 +217,11 @@ export function nextWorkdays(count: number, fromDate?: Date): DayCell[] {
             : undefined;
       out.push({
         iso,
-        weekday: cursor.toLocaleDateString("de-DE", {
-          weekday: "short",
-          timeZone: "Europe/Berlin",
-        }),
+        // Ohne timeZone: `cursor` trägt den Hamburger Kalendertag schon
+        // in seinen lokalen Feldern (siehe heuteInHamburg).
+        weekday: cursor.toLocaleDateString("de-DE", { weekday: "short" }),
         day: String(cursor.getDate()).padStart(2, "0"),
-        month: cursor.toLocaleDateString("de-DE", {
-          month: "short",
-          timeZone: "Europe/Berlin",
-        }),
+        month: cursor.toLocaleDateString("de-DE", { month: "short" }),
         isToday,
         isBlocked: blockedReason !== undefined,
         blockedReason,

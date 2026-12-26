@@ -20,9 +20,27 @@ in docs/profiltexte.md.
 
 Die Website ist dafür technisch fertig (siehe unten). Den größten
 Hebel haben jetzt die Schritte, die nur der Inhaber selbst machen
-kann. Reihenfolge nach Wirkung, alles geht am Handy.
+kann. Zuerst Punkt 0, danach nach Wirkung geordnet. Alles geht am Handy.
 
 ---
+
+## 0 · Zuerst: Anschrift ins Impressum
+
+Im Impressum und in der Datenschutzerklärung steht noch „folgt in
+Kürze“. Das kommt vor allem anderen:
+
+- Ohne ladungsfähige Anschrift (eine Adresse, an die Post vom Gericht
+  zugestellt werden kann) kann die Seite abgemahnt werden.
+- Gelbe Seiten, hamburg.de und Bing verlangen die Anschrift für einen
+  Eintrag.
+
+So geht es:
+
+1. Eine Anschrift festlegen. Kein Postfach und keine reine
+   Weiterleitungsadresse.
+2. Bei Zweifeln kurz bei der Handelskammer Hamburg nachfragen.
+3. Die Anschrift im Impressum und in der Datenschutzerklärung eintragen
+   lassen. Sie ist danach für alle sichtbar.
 
 ## 1 · Bing Webmaster Tools (10 Min.) – wichtig für ChatGPT und Copilot
 
@@ -53,7 +71,7 @@ dort. Anleitung Schritt für Schritt: docs/google-einrichtung.md, Teil 2.
   Klick übernehmen. Daraus speisen sich Copilot und teils ChatGPT bei
   lokalen Fragen.
 - **Apple Business Connect** (businessconnect.apple.com): für Apple
-  Karten und Siri.
+  Karten und Siri. Nur, wenn die Anschrift öffentlich sein darf.
 
 Überall exakt dieselben Angaben verwenden:
 
@@ -74,26 +92,49 @@ immer Firmen mit echten Bewertungen.
 
 - Nach jedem fertigen Projekt um eine **Google-Bewertung** bitten (Link
   aus dem Unternehmensprofil, „Bewertungen einholen“).
-- Wer möchte, zusätzlich auf **ProvenExpert** oder **Trustpilot**.
+- Wer möchte, später zusätzlich auf **ProvenExpert** (siehe Punkt 5).
 - Jede Bewertung kurz und freundlich beantworten.
 - Nie Bewertungen kaufen oder tauschen.
 
 ## 5 · Einträge auf anderen Seiten (je 5–10 Min.)
 
-Jeder Eintrag mit denselben Angaben wie oben und Link auf
-https://www.sitalo.de. Erst die großen, dann die Branchenverzeichnisse:
+**Nichts am Telefon zusagen und kein Formular per Post unterschreiben.
+Kostenlos heißt: kein Preis und keine Laufzeit im Formular.**
 
-- Gelbe Seiten, Das Örtliche, 11880, Cylex, GoLocal, Yelp
-- werkenntdenBESTEN, ProvenExpert
-- Agentur-Verzeichnisse für Webdesign: Sortlist, DesignRush, Clutch,
-  agenturfinder.de (Profil „Webdesign Hamburg“)
-- **LinkedIn-Unternehmensseite** „Sitalo Webdesign“ mit derselben
-  Kurzbeschreibung; ab und zu einen Journal-Artikel teilen
-- Handwerkskammer, IHK oder Gründernetzwerke, falls Mitglied
+Überall dieselben Angaben wie in Punkt 3 und der Link auf
+https://www.sitalo.de.
+
+**Jetzt, in dieser Reihenfolge:**
+
+1. **Google-Unternehmensprofil** (siehe Punkt 2)
+2. **Bing Places** (siehe Punkt 3)
+3. **Branchenbuch von hamburg.de**:
+   https://www.hamburg.de/branchenbuch/hamburg/mail/
+   Nur der kostenlose Grundeintrag, keine Zusatzpakete.
+4. **Gelbe Seiten**: https://www.gelbeseiten.de/eintragsservice/
+   Nur der kostenlose **GRUNDEINTRAG**, nicht der „Starteintrag“: Der
+   geht nach drei Monaten automatisch in ein Jahresabo über. Vor dem
+   Absenden auf der Seite nach „Jahres-Abo“ suchen. Gehört es zum
+   gewählten Eintrag, nicht absenden.
+
+**Später, mit dem ersten gezeigten Projekt:**
+
+1. **TechBehemoths**
+2. **Trustlocal**, nur das Basisprofil
+3. **ProvenExpert**
+4. **Dr. Web** (drweb.de): Die fertige Nachricht an die Redaktion steht
+   in docs/profiltexte.md, ganz unten.
 
 Wenn Kunden einverstanden sind: im Fuß ihrer Website „Website: Sitalo
-Webdesign“ mit Link. Solche echten Verweise zählen für Google und für
-KI-Modelle besonders.
+Webdesign“ mit Link. Solche echten Verweise zählen besonders.
+
+**Instagram:** Im Profil den Namen „Sitalo Webdesign“, den Ort Hamburg
+und den Link auf https://www.sitalo.de/anfrage prüfen. Danach die Adresse
+des Profils in Vercel bei `BUSINESS_PROFILE_URLS` eintragen (siehe
+Punkt 6).
+
+**Freiwillig:** eine LinkedIn-Unternehmensseite „Sitalo Webdesign“ mit
+derselben Kurzbeschreibung.
 
 ## 6 · In Vercel einmal prüfen (2 Min.)
 
@@ -104,8 +145,9 @@ stehen. „Off“ oder „Log“ ist richtig. Sonst können ChatGPT, Claude und
 Perplexity die Seite nicht lesen.
 
 Danach `BUSINESS_PROFILE_URLS` in Vercel mit den Links zu Google-Profil,
-Bing Places, LinkedIn usw. füllen (mit Komma getrennt). So verbindet die
-Website diese Profile in ihren strukturierten Daten mit Sitalo.
+Instagram, Bing Places usw. füllen (mit Komma getrennt, jeder Link
+beginnt mit `https://`) und neu bereitstellen. So verbindet die Website
+diese Profile in ihren strukturierten Daten mit Sitalo.
 
 ## 7 · Einmal im Monat testen (5 Min.)
 

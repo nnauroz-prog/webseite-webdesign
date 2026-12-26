@@ -4,12 +4,16 @@ import Link from "next/link";
 import { useState, type ReactNode } from "react";
 import { ArrowRight, Check, ChevronDown } from "lucide-react";
 
-import { PAKETE } from "@/lib/pakete-data";
+import { TELEFON_ANZEIGE, TELEFON_HREF } from "@/lib/erreichbarkeit";
 import {
-  TELEFON_HINWEIS,
+  hinweisEmail,
+  hinweisHaekchen,
+  hinweisName,
+  hinweisTelefon,
+  standZeile,
   TELEFON_PLATZHALTER,
-  telefonGueltig,
 } from "@/lib/kontakt-pflicht";
+import { PAKETE } from "@/lib/pakete-data";
 import { submitLead } from "@/lib/submit-lead";
 import { track } from "@/lib/track";
 import {
@@ -31,8 +35,9 @@ import f from "./inquiry-form.module.css";
  *
  * Gestaltung: große runde Felder (17 px, kein Zoom am iPhone), Hinweise
  * erscheinen freundlich direkt unter dem Feld, sobald jemand das Feld
- * verlässt oder auf „Anfrage senden“ tippt. Die Prüfregeln selbst sind
- * dieselben wie zuvor (siehe `fehlt`), der Server prüft ohnehin erneut.
+ * verlässt oder auf „Anfrage senden“ tippt. Regeln und Wortlaut teilen
+ * sich alle drei Formulare (lib/kontakt-pflicht.ts), der Server prüft
+ * ohnehin erneut.
  */
 
 const INDUSTRY_OPTIONS = [
@@ -133,60 +138,21 @@ export function InquiryForm({
 
   // Was noch fehlt, in Formular-Reihenfolge (Hinweis unter dem Knopf,
   // wird beim Ausfüllen kürzer; ein Klick springt ins erste Feld).
-  const emailLeer = data.email.trim() === "";
-  const fehlt: { feld: PflichtFeld; label: string; hinweis: string }[] = [
-    ...(data.name.trim().length >= 2
-      ? []
-      : [
-          {
-            feld: "inq-name" as const,
-            label: "Name",
-            hinweis: "Wie dürfen wir Sie ansprechen? Bitte mindestens zwei Buchstaben.",
-          },
-        ]),
-    ...(/\S+@\S+\.\S+/.test(data.email)
-      ? []
-      : [
-          {
-            feld: "inq-email" as const,
-            label: "E-Mail",
-            hinweis: emailLeer
-              ? "Bitte tragen Sie Ihre E-Mail-Adresse ein."
-              : "Die Adresse sieht noch nicht vollständig aus, etwa name@betrieb.de.",
-          },
-        ]),
-    ...(telefonGueltig(data.phone)
-      ? []
-      : [
-          {
-            feld: "inq-phone" as const,
-            label: "Telefon",
-            hinweis:
-              data.phone.trim() === ""
-                ? "Unter welcher Nummer erreichen wir Sie?"
-                : TELEFON_HINWEIS,
-          },
-        ]),
-    ...(data.message.trim().length >= 5
-      ? []
-      : [
-          {
-            feld: "inq-message" as const,
-            label: "Nachricht",
-            hinweis: "Ein, zwei Sätze genügen. Worum geht es ungefähr?",
-          },
-        ]),
-    ...(data.consent
-      ? []
-      : [
-          {
-            feld: "inq-consent" as const,
-            label: "Häkchen",
-            hinweis: "Bitte noch das Häkchen setzen, damit wir Ihnen antworten dürfen.",
-          },
-        ]),
+  const pruefung: { feld: PflichtFeld; label: string; hinweis?: string }[] = [
+    { feld: "inq-name", label: "Name", hinweis: hinweisName(data.name) },
+    { feld: "inq-email", label: "E-Mail", hinweis: hinweisEmail(data.email) },
+    { feld: "inq-phone", label: "Telefon", hinweis: hinweisTelefon(data.phone) },
+    {
+      feld: "inq-message",
+      label: "Nachricht",
+      hinweis:
+        data.message.trim().length >= 5
+          ? undefined
+          : "Ein, zwei Sätze genügen. Worum geht es ungefähr?",
+    },
+    { feld: "inq-consent", label: "Häkchen", hinweis: hinweisHaekchen(data.consent) },
   ];
-  const canSubmit = fehlt.length === 0;
+  const fehlt = pruefung.filter((x) => x.hinweis);
 
   const hinweis = (feld: PflichtFeld) =>
     versucht || beruehrt[feld] ? fehlt.find((x) => x.feld === feld)?.hinweis : undefined;
@@ -199,7 +165,7 @@ export function InquiryForm({
     // Doppel-Submit-Schutz: Status-Race verhindern, wenn Enter
     // mehrfach gedrückt oder Button gleichzeitig geklickt wird.
     if (status.kind === "submitting" || status.kind === "success") return;
-    if (!canSubmit) {
+    if (fehlt.length > 0) {
       setVersucht(true);
       document.getElementById(fehlt[0].feld)?.focus();
       return;
@@ -299,7 +265,7 @@ export function InquiryForm({
         <div role="alert" className={f.meldung}>
           <p>{status.message}</p>
           <p>
-            <a href="tel:+491607621876">Lieber anrufen: 0160&nbsp;7621876 ›</a>
+            <a href={TELEFON_HREF}>Lieber anrufen: {TELEFON_ANZEIGE} ›</a>
           </p>
         </div>
       )}
@@ -496,15 +462,15 @@ export function InquiryForm({
             <ArrowRight className="ml-1 h-4 w-4" aria-hidden="true" />
           )}
         </button>
-        <p className={f.oder}>
-          Oder kurz anrufen:{" "}
-          <a href="tel:+491607621876">0160&nbsp;7621876</a>
-        </p>
+        <div className={f.neben}>
+          <p>Kostenlos und unverbindlich.</p>
+          <p>
+            Oder kurz anrufen: <a href={TELEFON_HREF}>{TELEFON_ANZEIGE}</a>
+          </p>
+        </div>
       </div>
       <p id="inq-stand" className={`notiz-mono ${f.stand}`} aria-live="polite">
-        {canSubmit
-          ? "Alles da. Bereit zum Senden."
-          : `Noch offen: ${fehlt.map((x) => x.label).join(", ")}`}
+        {standZeile(fehlt.map((x) => x.label))}
       </p>
     </form>
   );
@@ -562,6 +528,9 @@ function SuccessScreen() {
         nächsten Werktag.{" "}
         <Link href="/erreichbarkeit">Mehr zu unseren Antwortzeiten</Link>.
       </p>
+      <a href={TELEFON_HREF} className={f.eilt}>
+        Wenn es eilt: <span>{TELEFON_ANZEIGE}</span>
+      </a>
       <div className={f.erfolgFuss}>
         <p className="kennzeile-mono">Während Sie warten</p>
         <p className={f.erfolgSatz}>

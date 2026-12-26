@@ -1439,6 +1439,36 @@
     inset 0 0 0 1px rgb(0 0 0 / 0.06),
     0 6px 18px -8px rgb(16 32 48 / 0.18);
 }
+/* Unter 360 px etwas kleiner, damit auch die längste Marke
+   („Ein Ansprechpartner in Hamburg“) in einer Zeile bleibt. */
+@media (max-width: 359px) {
+  .fakten li {
+    gap: 6px;
+    padding: 6px 12px 6px 8px;
+    font-size: 13px;
+  }
+}
+/* Link in einer Marke: feine Linie statt Orange, damit die Pille darunter
+   die einzige kräftige Stelle bleibt. Das Polster vergrößert nur die
+   Tippfläche, die Marke wächst nicht mit. */
+.faktLink {
+  padding-block: 12px;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: rgb(29 29 31 / 0.35);
+  text-underline-offset: 3px;
+}
+@media (hover: hover) {
+  .faktLink:hover {
+    text-decoration-color: currentColor;
+  }
+}
+.faktLink:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
 .fakten svg {
   flex: none;
   width: 18px;

@@ -14,7 +14,7 @@ import {
 import { MarketingFooter } from "@/components/marketing/marketing-footer";
 import { MarketingHeader } from "@/components/marketing/marketing-header";
 import { formatDate, getPost, JOURNAL_BY_STANDORT } from "@/lib/journal-data";
-import { getPaketBySlug } from "@/lib/pakete-data";
+import { getPaketBySlug, type Paket } from "@/lib/pakete-data";
 import { ogFor } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
 import {
@@ -23,6 +23,9 @@ import {
   getStandortBySlug,
   type Standort,
 } from "@/lib/standorte-data";
+
+const STARTER = getPaketBySlug("starter") as Paket;
+const BUSINESS = getPaketBySlug("business") as Paket;
 
 const ZAHLWORT: Record<number, string> = {
   1: "Eine",
@@ -46,7 +49,7 @@ export async function generateMetadata({
   if (!standort) return {};
 
   const title = `Webdesign ${standort.name}: Website erstellen lassen`;
-  const description = `Webdesign in Hamburg-${standort.name}: ${standort.metaHint}, Festpreis ${getPaketBySlug("starter")?.setup ?? "ab 599\u00A0€"}. Jetzt anfragen.`;
+  const description = `Webdesign in Hamburg-${standort.name}: ${standort.metaHint}, Festpreis ${STARTER.setup}. Jetzt anfragen.`;
   return {
     title,
     description,
@@ -139,6 +142,16 @@ export default async function StandortPage({
               <MehrLink href="/website-erstellen-lassen" groesse="unter">
                 Festpreis und Ablauf
               </MehrLink>
+            </>
+          }
+          // Die Google-Beschreibung nennt einen Preis, also steht er auch
+          // hier im Kopf: Einmalpreis nie ohne den Monatsbeitrag.
+          meta={
+            <>
+              Eine Seite {STARTER.setup}, mehrere Unterseiten {BUSINESS.setup},
+              dazu ein Monatsbeitrag{" "}
+              {STARTER.monthly.replace(/\s*\/\s*Monat$/, "")}. Alles inkl.
+              19&nbsp;%&nbsp;MwSt.
             </>
           }
           bild={

@@ -101,8 +101,7 @@ const ZEILEN: VergleichZeile[] = [
       business:
         "Team mit Fotos, Leistungen, Galerie, Formular für Bewerbung oder Terminanfrage",
       premium: "Formulare für Kontakt, Bewerbung und Online-Buchung",
-      studio:
-        "Neues Erscheinungsbild: Schrift, Farben und Bildsprache, bis zu drei Korrekturrunden",
+      studio: "Neues Erscheinungsbild: Schrift, Farben und Bildsprache",
     },
   },
   {
@@ -157,6 +156,30 @@ const ZEILEN: VergleichZeile[] = [
   },
 ];
 
+/**
+ * Oben in der Gruppe „Umfang“: wer die Texte schreibt und was vor dem
+ * Start passiert. Das fragen die meisten zuerst, und es gilt in jedem Paket.
+ */
+const TEXTE_ZEILE: VergleichZeile = {
+  label: "Texte",
+  art: "text",
+  werte: Object.fromEntries(
+    PAKETE.map((p) => [p.slug, "Schreiben wir aus Ihren Stichpunkten"]),
+  ) as Record<Slug, string>,
+};
+const VOR_DEM_START_ZEILE: VergleichZeile = {
+  label: "Vor dem Start",
+  art: "text",
+  werte: Object.fromEntries(
+    PAKETE.map((p) => [
+      p.slug,
+      p.slug === "studio"
+        ? "Test-Link und bis zu drei Korrekturrunden"
+        : "Test-Link und eine Korrekturrunde",
+    ]),
+  ) as Record<Slug, string>,
+};
+
 const zeile = (label: string) => ZEILEN.find((z) => z.label === label)!;
 
 /** Zeilen gruppiert wie im Apple-Vergleich: Preis, Umfang, Nach dem Start. */
@@ -183,6 +206,8 @@ const GRUPPEN: VergleichGruppe[] = [
   {
     titel: "Umfang",
     zeilen: [
+      TEXTE_ZEILE,
+      VOR_DEM_START_ZEILE,
       zeile("Umfang"),
       zeile("Typisch dabei"),
       {
@@ -519,6 +544,8 @@ function Monatsbeitrag() {
       id="monatsbeitrag"
       fett="Jeden Monat dabei."
       grau={`Monatsbeitrag ${STARTER_MONTHLY}.`}
+      // Über den Kacheln, nicht darin: Dort klappt langer Text hinter „Mehr“.
+      unter="Der Monatsbeitrag beginnt erst, wenn Ihre Seite online ist."
       rechts={<MehrLink href="/wartung">Mehr zu Wartung und Pflege</MehrLink>}
     >
       <BildRaster>

@@ -145,7 +145,7 @@ const LOCAL_BUSINESS_LD = {
       "@type": "Offer",
       url: `${SITE_URL}/pakete/${p.slug}`,
       priceCurrency: "EUR",
-      price: p.setup.replace(/\D/g, ""),
+      // „ab“-Preise, deshalb nur der Mindestpreis und kein festes „price“.
       priceSpecification: {
         "@type": "PriceSpecification",
         minPrice: Number(p.setup.replace(/\D/g, "")),

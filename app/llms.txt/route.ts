@@ -41,7 +41,7 @@ Lokale Betriebe in Deutschland, viele davon in Hamburg und Umgebung. Eigene Bran
 
 ${paketZeilen}
 
-Starter ist eine einzelne Seite mit Kontaktformular. Business hat mehrere Unterseiten mit Team, Leistungen und Galerie. Premium enthält Bereiche, die Kunden selbst pflegen, etwa eine Speisekarte. Sitalo Studio entwirft das Erscheinungsbild neu (Schrift, Farben, Bildsprache), mit Treffen vor Ort und bis zu drei Korrekturrunden. Dauer bis online, jeweils ab vollständigen Unterlagen: Starter oft 1–2 Werktage, Business meist 5–10 Werktage, Premium meist 2–3 Wochen, Studio meist 3–5 Wochen. Alle Pakete: Hosting in der EU.
+Starter ist eine einzelne Seite mit Kontaktformular. Business hat mehrere Unterseiten mit Team, Leistungen und Galerie. Premium enthält Bereiche, die Kunden selbst pflegen, etwa eine Speisekarte. Sitalo Studio entwirft das Erscheinungsbild neu (Schrift, Farben, Bildsprache), mit Treffen vor Ort und bis zu drei Korrekturrunden. Dauer bis online, jeweils ab vollständigen Unterlagen: Starter oft 1–2 Werktage, Business meist 5–10 Werktage, Premium meist 2–3 Wochen, Studio meist 3–5 Wochen. Alle Pakete: Hosting in der EU. Der Monatsbeitrag beginnt, wenn die Seite online ist, läuft mindestens 6 Monate und ist danach monatlich kündbar. Website, Inhalte und Quellcode gehören dem Kunden und werden beim Wechsel übergeben. Nicht Teil der Pakete: Online-Shops und eigene Apps (im Einzelfall besprochen) und neue Logos.
 
 ## Wichtige Seiten
 

@@ -7,6 +7,7 @@ import { ArrowRight, Loader2, Monitor, Smartphone } from "lucide-react";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { ADRESSE_HINWEIS, adresseOk } from "@/lib/kontakt-pflicht";
 import { cn } from "@/lib/utils";
 
 /**
@@ -66,7 +67,10 @@ export function SpeedCheck() {
     // Doppel-Submit-Schutz: solange „loading", kein zweiter Lauf.
     if (status.kind === "loading") return;
     const trimmed = url.trim();
-    if (trimmed.length < 4) return;
+    if (!adresseOk(trimmed)) {
+      setStatus({ kind: "error", message: ADRESSE_HINWEIS });
+      return;
+    }
 
     setStatus({ kind: "loading", url: trimmed });
     // 60-Sekunden-Client-Timeout, leicht über dem Server-maxDuration
@@ -89,7 +93,11 @@ export function SpeedCheck() {
         });
         return;
       }
-      setStatus(data.mode === "basic" ? { kind: "basic", data } : { kind: "success", data });
+      setStatus(
+        data.mode === "basic"
+          ? { kind: "basic", data }
+          : { kind: "success", data },
+      );
     } catch (err) {
       const isAbort =
         err instanceof Error &&
@@ -109,10 +117,16 @@ export function SpeedCheck() {
 
   return (
     <div className="space-y-6">
-      <form onSubmit={check} className="bg-card rounded-[18px] lg:rounded-[28px]">
+      <form
+        onSubmit={check}
+        className="bg-card rounded-[18px] lg:rounded-[28px]"
+      >
         <div className="grid gap-7 p-5 sm:p-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-start lg:gap-10">
           <div className="min-w-0">
-            <Label htmlFor="check-url" className="text-foreground text-[15px] font-semibold">
+            <Label
+              htmlFor="check-url"
+              className="text-foreground text-[15px] font-semibold"
+            >
               Adresse der Website
             </Label>
             <Input
@@ -159,7 +173,7 @@ export function SpeedCheck() {
           </p>
           <button
             type="submit"
-            disabled={status.kind === "loading" || url.trim().length < 4}
+            disabled={status.kind === "loading"}
             className="btn-signal h-12 shrink-0 text-[15px]"
           >
             {status.kind === "loading" ? (
@@ -225,9 +239,12 @@ function LoadingPanel({ url }: { url: string }) {
     <div
       role="status"
       aria-live="polite"
-      className="bg-card animate-fade-up flex items-start gap-4 rounded-[18px] lg:rounded-[28px] p-5 sm:p-8"
+      className="bg-card animate-fade-up flex items-start gap-4 rounded-[18px] p-5 sm:p-8 lg:rounded-[28px]"
     >
-      <Loader2 className="text-gold mt-1 h-5 w-5 shrink-0 animate-spin" aria-hidden="true" />
+      <Loader2
+        className="text-gold mt-1 h-5 w-5 shrink-0 animate-spin"
+        aria-hidden="true"
+      />
       <div className="min-w-0">
         <p className="text-foreground text-[17px] font-semibold break-words">
           Google lädt {url} gerade.
@@ -255,8 +272,8 @@ function BasicPanel({ data }: { data: BasicData }) {
           </p>
         </div>
         <p className="text-muted-foreground px-5 pt-5 text-[14px] leading-relaxed sm:px-8">
-          Google PageSpeed ist gerade ausgelastet. Diese Werte haben wir
-          selbst gemessen.
+          Google PageSpeed ist gerade ausgelastet. Diese Werte haben wir selbst
+          gemessen.
         </p>
         <ul className="divide-border mt-3 divide-y px-5 pb-2 sm:px-8">
           {data.items.map((item) => (
@@ -271,9 +288,15 @@ function BasicPanel({ data }: { data: BasicData }) {
                 {item.ok ? "✓" : "!"}
               </span>
               <span className="min-w-0">
-                <span className="sr-only">{item.ok ? "In Ordnung: " : "Problem: "}</span>
-                <span className="text-foreground block text-[15px] font-semibold">{item.label}</span>
-                <span className="text-muted-foreground block text-[13.5px] break-words">{item.detail}</span>
+                <span className="sr-only">
+                  {item.ok ? "In Ordnung: " : "Problem: "}
+                </span>
+                <span className="text-foreground block text-[15px] font-semibold">
+                  {item.label}
+                </span>
+                <span className="text-muted-foreground block text-[13.5px] break-words">
+                  {item.detail}
+                </span>
               </span>
             </li>
           ))}
@@ -287,9 +310,17 @@ function BasicPanel({ data }: { data: BasicData }) {
   );
 }
 
-const SCORE_LABELS: { key: keyof ScoreData["scores"]; label: string; original: string }[] = [
+const SCORE_LABELS: {
+  key: keyof ScoreData["scores"];
+  label: string;
+  original: string;
+}[] = [
   { key: "performance", label: "Ladezeit", original: "Performance" },
-  { key: "accessibility", label: "Barrierefreiheit", original: "Accessibility" },
+  {
+    key: "accessibility",
+    label: "Barrierefreiheit",
+    original: "Accessibility",
+  },
   { key: "bestPractices", label: "Technik", original: "Best Practices" },
   { key: "seo", label: "Google-Grundlagen", original: "SEO" },
 ];
@@ -297,7 +328,7 @@ const SCORE_LABELS: { key: keyof ScoreData["scores"]; label: string; original: s
 function ResultPanel({ data }: { data: ScoreData }) {
   const { scores, metrics, analyzedUrl, strategy } = data;
   const worst = Math.min(
-    ...(Object.values(scores).filter((s): s is number => s != null)),
+    ...Object.values(scores).filter((s): s is number => s != null),
   );
   const veryBad = worst < 50;
   const okay = worst >= 50 && worst < 80;
@@ -307,7 +338,9 @@ function ResultPanel({ data }: { data: ScoreData }) {
     { code: "LCP", text: "Größter Inhalt sichtbar nach", value: metrics.lcp },
     { code: "CLS", text: "Verschieben beim Laden", value: metrics.cls },
     { code: "INP", text: "Reaktion auf Klick oder Tippen", value: metrics.inp },
-  ].filter((v): v is { code: string; text: string; value: string } => v.value != null);
+  ].filter(
+    (v): v is { code: string; text: string; value: string } => v.value != null,
+  );
 
   return (
     <div className="animate-fade-up space-y-6">
@@ -358,16 +391,23 @@ function ResultPanel({ data }: { data: ScoreData }) {
       </div>
 
       {veryBad && (
-        <div className="bg-foreground text-background rounded-[18px] lg:rounded-[28px] p-6 sm:p-8">
+        <div className="bg-foreground text-background rounded-[18px] p-6 sm:p-8 lg:rounded-[28px]">
           <p className="label-mono text-stahl-hell">Was das heißt</p>
-          <p className="serif mt-3 max-w-2xl text-balance text-[1.5rem] leading-[1.15] tracking-[-0.02em] sm:text-[1.85rem]">
+          <p className="serif mt-3 max-w-2xl text-[1.5rem] leading-[1.15] tracking-[-0.02em] text-balance sm:text-[1.85rem]">
             Mindestens ein Wert liegt unter 50. Google stuft das als schlecht
             ein.
           </p>
           <p className="text-stahl-hell mt-4 max-w-2xl text-[15px] leading-relaxed">
             Woran es liegt, sagen wir Ihnen in der Durchsicht. Beheben lässt es
-            sich mit einer neuen Seite oder an Ihrer bestehenden über unsere
-            Wartung, auch wenn wir die Seite nicht gebaut haben.
+            sich mit einer{" "}
+            <Link
+              href="/website-ueberarbeiten"
+              className="text-background underline underline-offset-4"
+            >
+              überarbeiteten oder neuen Website
+            </Link>{" "}
+            oder an Ihrer bestehenden über unsere Wartung, auch wenn wir die
+            Seite nicht gebaut haben.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link href="/audit" className="btn-signal h-12 text-[15px]">
@@ -382,9 +422,9 @@ function ResultPanel({ data }: { data: ScoreData }) {
       )}
 
       {okay && (
-        <div className="rounded-[18px] lg:rounded-[28px] p-6 sm:p-8">
+        <div className="rounded-[18px] p-6 sm:p-8 lg:rounded-[28px]">
           <p className="label-mono text-muted-foreground">Was das heißt</p>
-          <p className="serif text-foreground mt-3 max-w-2xl text-balance text-[1.5rem] leading-[1.15] tracking-[-0.02em] sm:text-[1.85rem]">
+          <p className="serif text-foreground mt-3 max-w-2xl text-[1.5rem] leading-[1.15] tracking-[-0.02em] text-balance sm:text-[1.85rem]">
             Der schwächste Wert liegt zwischen 50 und 79.
           </p>
           <p className="text-muted-foreground mt-4 max-w-2xl text-[15px] leading-relaxed">
@@ -399,9 +439,9 @@ function ResultPanel({ data }: { data: ScoreData }) {
       )}
 
       {great && (
-        <div className="rounded-[18px] lg:rounded-[28px] p-6 sm:p-8">
+        <div className="rounded-[18px] p-6 sm:p-8 lg:rounded-[28px]">
           <p className="label-mono text-muted-foreground">Was das heißt</p>
-          <p className="serif text-foreground mt-3 max-w-2xl text-balance text-[1.5rem] leading-[1.15] tracking-[-0.02em] sm:text-[1.85rem]">
+          <p className="serif text-foreground mt-3 max-w-2xl text-[1.5rem] leading-[1.15] tracking-[-0.02em] text-balance sm:text-[1.85rem]">
             Alle gemessenen Werte liegen bei 80 oder darüber.
           </p>
           <p className="text-muted-foreground mt-4 max-w-2xl text-[15px] leading-relaxed">
@@ -423,7 +463,8 @@ function ResultPanel({ data }: { data: ScoreData }) {
 }
 
 function rating(score: number) {
-  if (score >= 90) return { word: "gut", text: "text-ink-petrol", bar: "bg-ink-petrol" };
+  if (score >= 90)
+    return { word: "gut", text: "text-ink-petrol", bar: "bg-ink-petrol" };
   if (score >= 50) return { word: "mittel", text: "text-gold", bar: "bg-gold" };
   return { word: "schwach", text: "text-ink-olive", bar: "bg-ink-olive" };
 }
@@ -458,7 +499,9 @@ function ScoreCell({
           {score ?? "–"}
         </span>
         {r ? (
-          <span className="text-muted-foreground font-mono text-[12px]">/ 100</span>
+          <span className="text-muted-foreground font-mono text-[12px]">
+            / 100
+          </span>
         ) : null}
       </dd>
       <dd className="text-muted-foreground mt-2 font-mono text-[12px]">
@@ -467,7 +510,10 @@ function ScoreCell({
       <dd aria-hidden="true" className="bg-border mt-2.5 h-1.5">
         {r && score != null ? (
           <span
-            className={cn("block h-full transition-[width] duration-700 ease-out", r.bar)}
+            className={cn(
+              "block h-full transition-[width] duration-700 ease-out",
+              r.bar,
+            )}
             style={{ width: `${Math.max(2, Math.min(100, score))}%` }}
           />
         ) : null}

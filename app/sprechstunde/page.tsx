@@ -40,39 +40,21 @@ export const metadata: Metadata = {
 export default function SprechstundePage() {
   const termine = nextSprechstunden(3);
 
-  // Event-Schema pro Sprechstunde-Termin (kommende drei) + Breadcrumb.
-  // Der erste Donnerstag liegt von April bis Oktober immer in der
-  // Sommerzeit (+02:00), sonst in der Winterzeit (+01:00).
-  const eventLds = termine.map((t) => {
-    const offset = berlinOffset(t.iso);
-    return {
-      "@context": "https://schema.org",
-      "@type": "Event",
-      name: "Offene Telefon-Sprechstunde bei Sitalo Webdesign",
-      description:
-        "Anderthalb Stunden offene Telefon-Sprechstunde, auch für Nicht-Kunden und ohne Anmeldung. Wir beantworten Fragen zu Webdesign, Hosting, lokaler Sichtbarkeit und Ihrem eigenen Website-Projekt. Telefon: 0160 7621876.",
-      startDate: `${t.iso}T${SPRECHSTUNDE_BEGINN_HHMM}:00${offset}`,
-      endDate: `${t.iso}T${SPRECHSTUNDE_ENDE_HHMM}:00${offset}`,
-      eventAttendanceMode: "https://schema.org/OnlineEventAttendanceMode",
-      eventStatus: "https://schema.org/EventScheduled",
-      location: {
-        "@type": "VirtualLocation",
-        // Google erwartet für Online-Termine eine http(s)-Adresse; die
-        // Telefonnummer steht in der description.
-        url: `${SITE_URL}/sprechstunde`,
-      },
-      organizer: { "@id": `${SITE_URL}/#business` },
-      isAccessibleForFree: true,
-      offers: {
-        "@type": "Offer",
-        url: `${SITE_URL}/sprechstunde`,
-        price: "0",
-        priceCurrency: "EUR",
-        availability: "https://schema.org/InStock",
-        validFrom: t.iso,
-      },
-    };
-  });
+  // Ein Service statt einzelner Veranstaltungen: Eine Telefon-Sprechstunde
+  // hat keinen Ort, den Google für Veranstaltungen verlangt. Die Termine
+  // stehen sichtbar auf der Seite und in der Kalenderdatei.
+  const serviceLd = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: "Offene Telefon-Sprechstunde",
+    serviceType: "Beratung",
+    description:
+      "Anderthalb Stunden offene Telefon-Sprechstunde, auch für Nicht-Kunden und ohne Anmeldung. Wir beantworten Fragen zu Webdesign, Hosting, lokaler Sichtbarkeit und Ihrem eigenen Website-Projekt. Telefon: 0160 7621876.",
+    provider: { "@id": `${SITE_URL}/#business` },
+    areaServed: { "@type": "Country", name: "Deutschland" },
+    url: `${SITE_URL}/sprechstunde`,
+    offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
+  };
 
   const breadcrumbLd = {
     "@context": "https://schema.org",
@@ -88,7 +70,7 @@ export default function SprechstundePage() {
     ],
   };
 
-  const jsonLd = [...eventLds, breadcrumbLd];
+  const jsonLd = [serviceLd, breadcrumbLd];
 
   return (
     <div className="bg-background flex min-h-screen flex-col">
@@ -114,13 +96,6 @@ export default function SprechstundePage() {
       />
     </div>
   );
-}
-
-/** Zeitzonen-Versatz für Europe/Berlin am ersten Donnerstag eines
- *  Monats: April bis Oktober Sommerzeit, sonst Winterzeit. */
-function berlinOffset(iso: string): string {
-  const month = Number(iso.slice(5, 7));
-  return month >= 4 && month <= 10 ? "+02:00" : "+01:00";
 }
 
 /* ------------------------------------------------------------------

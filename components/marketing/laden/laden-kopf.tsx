@@ -2,19 +2,28 @@ import type { CSSProperties } from "react";
 import Link from "next/link";
 
 import { HamburgZeile } from "@/components/marketing/hafen/hamburg-zeile";
+import { TELEFON_ANZEIGE, TELEFON_HREF } from "@/lib/erreichbarkeit";
+import { PAKETE } from "@/lib/pakete-data";
 
 import { KranBanner } from "./kran-banner";
 import s from "./laden.module.css";
 
 const BOTSCHAFT = ["Wir", "bauen", "Websites", "für", "Betriebe."];
 
+/** Einstiegspreise, „Ab 599 €“ (Satzanfang) und „ab 59 €“. */
+const AB_EINMALIG = PAKETE[0].setup.replace(/^ab/, "Ab");
+const AB_MONATLICH = PAKETE[0].monthly.replace(/\s*\/\s*Monat$/, "");
+
 /**
  * Kopf der Startseite in der Kran-Karte (KranBanner). Die H1 trägt den
  * Suchbegriff (für Google) als kleine Mono-Kennzeile mit orangem Punkt,
  * der große Satz darunter ist die Botschaft (für Menschen); seine Wörter
  * steigen einzeln aus einer Maske (nur CSS, nur ohne reduzierte
- * Bewegung). Danach der persönliche Absatz, genau eine Pille, die
- * Telefonnummer als Mono-Textlink und der Gruß nach Tageszeit.
+ * Bewegung). Danach der Absatz: was der Betrieb beisteuert, was wir
+ * daraus machen und was es kostet, einmalig und im Monat, damit niemand
+ * dafür scrollen muss. Drei Marken mit den Zusagen (die dritte führt über
+ * „Hamburg“ zu den Standorten), genau eine Pille, die Telefonnummer als
+ * Mono-Textlink und der Gruß nach Tageszeit.
  */
 export function LadenKopf() {
   return (
@@ -58,11 +67,8 @@ export function LadenKopf() {
         ))}
       </p>
       <p className={s.absatz}>
-        Ein kleines Büro in{" "}
-        <Link href="/standorte" className="underline-offset-4 hover:underline">
-          Hamburg
-        </Link>
-        , das bundesweit arbeitet.
+        Sie schicken Stichpunkte und Handyfotos, wir schreiben die Texte und
+        bauen Ihre Website. {AB_EINMALIG}, dazu {AB_MONATLICH} im Monat.
       </p>
       {/* Die Zusagen als kleine Marken statt als Fließtext. */}
       <ul role="list" className={s.fakten}>
@@ -84,16 +90,23 @@ export function LadenKopf() {
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
             <path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.500 5.500a2 2 0 0 1 2-2z" />
           </svg>
-          Sie sprechen mit uns selbst
+          {/* Ein Kind für den Flex-Behälter, sonst ginge das Leerzeichen
+              vor dem Link verloren. */}
+          <span>
+            Ein Ansprechpartner in{" "}
+            <Link href="/standorte" className={s.faktLink}>
+              Hamburg
+            </Link>
+          </span>
         </li>
       </ul>
       <div className={s.aktionen}>
         <Link href="/anfrage" className="btn-signal">
           Anfrage schreiben
         </Link>
-        <a href="tel:+491607621876" className={s.telLink}>
+        <a href={TELEFON_HREF} className={s.telLink}>
           <span className={s.telLabel}>oder anrufen</span>
-          <span className={s.telNummer}>0160&nbsp;7621876</span>
+          <span className={s.telNummer}>{TELEFON_ANZEIGE}</span>
         </a>
       </div>
       <HamburgZeile className={`notiz-mono ${s.gruss}`} />

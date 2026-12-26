@@ -25,6 +25,7 @@ import {
   PAKETE,
   PREIS_HINWEIS,
   STUNDENSATZ_EUR,
+  UEBERNAHME_SATZ,
   WARTUNG_PREISE,
 } from "@/lib/pakete-data";
 import { SEITEN_STAND, STAND_UEBRIGE_SEITEN } from "@/lib/seiten-stand";
@@ -72,7 +73,7 @@ function paketAbschnitt(p: (typeof PAKETE)[number]): string {
     "Enthalten:",
     liste(p.contents),
     "",
-    "Nicht enthalten (erst im größeren Paket):",
+    "Nicht enthalten:",
     liste(p.limits.length ? p.limits : ["–"]),
     "",
     `Details: ${SITE_URL}/pakete/${p.slug}`,
@@ -158,7 +159,7 @@ ${paketText}
 
 ## Wartung für bestehende Websites
 
-Auch für Websites, die Sitalo nicht gebaut hat: Basis ab ${WARTUNG_PREISE.basis}, Plus ab ${WARTUNG_PREISE.plus}, Werkbank ab ${WARTUNG_PREISE.werkbank} im Monat; Übernahme einmalig ab ${WARTUNG_PREISE.uebernahme}. Alle Preise inkl. 19 % MwSt. Details: ${SITE_URL}/wartung
+Auch für Websites, die Sitalo nicht gebaut hat: Basis ab ${WARTUNG_PREISE.basis}, Plus ab ${WARTUNG_PREISE.plus}, Werkbank ab ${WARTUNG_PREISE.werkbank} im Monat. ${UEBERNAHME_SATZ} Alle Preise inkl. 19 % MwSt. Details: ${SITE_URL}/wartung
 
 ## Alte Website überarbeiten
 

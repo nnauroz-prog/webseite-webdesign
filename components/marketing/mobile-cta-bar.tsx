@@ -4,6 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
+import { TELEFON_ANZEIGE, TELEFON_HREF } from "@/lib/erreichbarkeit";
+
 /**
  * Feste CTA-Leiste am unteren Rand auf dem Handy (md:hidden).
  *
@@ -13,12 +15,19 @@ import { useEffect, useState } from "react";
  * - Sie geht, sobald #kontakt oder der Fuß den unteren Bildrand
  *   berühren (dort gibt es eigene Wege zur Anfrage).
  * Kein setState pro Scroll-Ereignis. Gestalt: Leiste aus Milchglas
- * (Glas, .cta-leiste in app/apple.css) mit Haarlinie oben, links der Einstiegspreis, rechts der
- * ruhige Knopf. Bewegung nur über transform (app/globals.css,
- * .cta-leiste), bei reduzierter Bewegung nur eine kurze Blende.
+ * (Glas, .cta-leiste in app/apple.css) mit Haarlinie oben, links der
+ * Einstiegspreis, rechts ein runder Hörer zum Anrufen (neutral, damit
+ * die Pille der einzige orange Knopf bleibt) und die Pille. Unter 360 px
+ * Breite entfällt der Preis, nicht der Hörer: Der Preis steht auch auf
+ * der Seite. Bewegung nur über transform (app/globals.css, .cta-leiste),
+ * bei reduzierter Bewegung nur eine kurze Blende.
  *
- * Versteckt auf /anfrage, /impressum, /datenschutz, im Admin und auf
- * den Angeboten für Kunden (/angebot/<token>).
+ * Auf /website-ueberarbeiten führt die Pille zur kostenlosen Durchsicht
+ * (/audit) statt zur Anfrage: Dort geht es zuerst um die alte Seite.
+ *
+ * Versteckt auf /anfrage, /audit und /termin (dort steht das eigene
+ * Formular), /impressum, /datenschutz, im Admin und auf den Angeboten
+ * für Kunden (/angebot/<token>).
  *
  * Beachtet env(safe-area-inset-bottom) für iPhones mit Home-Indicator.
  */
@@ -69,6 +78,8 @@ export function MobileCtaBar({ festpreis }: { festpreis: string }) {
 
   if (
     pathname?.startsWith("/anfrage") ||
+    pathname?.startsWith("/audit") ||
+    pathname?.startsWith("/termin") ||
     pathname?.startsWith("/impressum") ||
     pathname?.startsWith("/datenschutz") ||
     pathname?.startsWith("/admin") ||
@@ -82,6 +93,10 @@ export function MobileCtaBar({ festpreis }: { festpreis: string }) {
   }
 
   const visible = kopfWeg && !amEnde;
+  const ziel =
+    pathname === "/website-ueberarbeiten"
+      ? { href: "/audit", label: "Seite prüfen lassen" }
+      : { href: "/anfrage", label: "Anfrage schreiben" };
 
   return (
     <div
@@ -93,20 +108,36 @@ export function MobileCtaBar({ festpreis }: { festpreis: string }) {
       }`}
     >
       <div
-        className="mx-auto flex max-w-md items-center justify-between gap-4 px-5 pt-2.5"
+        className="mx-auto flex max-w-md items-center justify-between gap-3 px-5 pt-2.5 max-[375px]:px-4"
         style={{ paddingBottom: "max(env(safe-area-inset-bottom, 0px), 10px)" }}
       >
-        <p className="leading-tight">
+        <p className="leading-tight whitespace-nowrap max-[360px]:hidden">
           <span className="text-muted-foreground block text-[12px] leading-[1.33]">
             Festpreis
           </span>
           <span className="block text-[17px] font-semibold tracking-[-0.022em]">
-            {pathname?.startsWith("/pakete/") ? "schriftlich vorab" : festpreis}
+            {/* Auf den Paketseiten steht der Preis im Kopf. Kurz halten: neben
+                Hörer und Pille bleiben bei 360 px nur rund 80 px. */}
+            {pathname?.startsWith("/pakete/") ? "vorab" : festpreis}
           </span>
         </p>
-        <Link href="/anfrage" className="btn-signal">
-          Anfrage schreiben
-        </Link>
+        <div className="flex items-center gap-2 max-[360px]:w-full">
+          <a
+            href={TELEFON_HREF}
+            aria-label={`Anrufen: ${TELEFON_ANZEIGE}`}
+            className="cta-hoerer"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5.5a2 2 0 0 1 2-2z" />
+            </svg>
+          </a>
+          <Link
+            href={ziel.href}
+            className="btn-signal max-[375px]:px-[18px] max-[360px]:flex-1"
+          >
+            {ziel.label}
+          </Link>
+        </div>
       </div>
     </div>
   );

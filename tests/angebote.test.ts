@@ -182,6 +182,29 @@ describe("Pakete", () => {
     assert.equal(centAusPreistext("ab 59\u00A0€ / Monat"), 5900);
   });
 
+  it("jede Leistung des Pakets steht ungekürzt im Angebot, laufende nur im Monatsbeitrag", () => {
+    for (const p of PAKETE) {
+      const [einmalig, monatlich] = paketPositionen(p.slug);
+      const einmal = einmalig.beschreibung.split(" · ");
+      const laufend = monatlich.beschreibung.split(" · ");
+      for (const c of p.contents) {
+        // Das Hosting steht im Monatsbeitrag mit eigenem Wortlaut.
+        if (/^Hosting/.test(c)) {
+          assert.ok(!einmal.includes(c), `${p.slug}: ${c}`);
+          continue;
+        }
+        const imMonat = /pro Monat|bevorzugt|regelmäßig/i.test(c);
+        assert.equal(einmal.includes(c), !imMonat, `${p.slug}: ${c}`);
+        assert.equal(laufend.includes(c), imMonat, `${p.slug}: ${c}`);
+      }
+      assert.equal(new Set([...einmal, ...laufend]).size, einmal.length + laufend.length);
+      assert.equal(einmal[0], "Texte: Sie schicken Stichpunkte, wir formulieren");
+      // Beide passen durch die Prüfung beim Speichern, auch die längste Liste.
+      for (const b of [einmalig.beschreibung, monatlich.beschreibung])
+        assert.ok(b.length <= ANGEBOT_GRENZEN.positionBeschreibung, `${p.slug}: ${b.length}`);
+    }
+  });
+
   it("Paketwechsel ersetzt nur die Paket-Positionen an ihrer Stelle", () => {
     const eigene = pos({
       id: "p-eigen",
@@ -233,6 +256,8 @@ describe("angebotAusAnfrage", () => {
       "Festpreise",
       "Test-Link",
       "meist 2–\u20603\u00A0Wochen ab vollständigen Unterlagen",
+      "Korrekturen: Eine Runde ist im Preis. Sie schicken uns Ihre Änderungswünsche gesammelt.",
+      "Eigentum: Die Domain läuft auf Ihren Namen. Inhalte und Quellcode (alle Dateien der Seite) gehören Ihnen. Wechseln Sie den Anbieter, übergeben wir Ihnen alles.",
       "Der Monatsbeitrag beginnt mit dem Livegang",
       "Mindestlaufzeit 6 Monate, danach monatlich kündbar",
       "Alle Preise inkl. 19\u00A0% USt.",
@@ -335,6 +360,85 @@ describe("Hinweise synchron halten", () => {
     const text = syncHinweise(alt, k, { ...k, paket: "starter" });
     assert.ok(text.includes("oft 1–\u20602\u00A0Werktage"));
     assert.ok(!text.includes("2–3 Wochen"));
+  });
+
+  it("Absätze in fester Reihenfolge, die Korrekturrunde nur mit Paket", () => {
+    const koepfe = (text: string) =>
+      text.split("\n\n").map((s) => s.split(" ")[0]);
+    assert.deepEqual(koepfe(standardHinweise(k)), [
+      "Alle",
+      "Ablauf:",
+      "Korrekturen:",
+      "Eigentum:",
+      "Der",
+      "Alle",
+      "Dieses",
+    ]);
+    const ohne = standardHinweise({ ...k, paket: null });
+    assert.ok(!ohne.includes("Korrekturen:"));
+    assert.ok(ohne.includes("Eigentum:"));
+    for (const p of PAKETE)
+      assert.ok(
+        standardHinweise({ ...k, paket: p.slug }).includes(
+          p.slug === "studio"
+            ? "Korrekturen: Bis zu drei Runden sind im Preis."
+            : "Korrekturen: Eine Runde ist im Preis.",
+        ),
+        p.slug,
+      );
+  });
+
+  it("Wechsel Business zu Studio ändert die Korrekturrunde und zurück", () => {
+    const business = { ...k, paket: "business" as const };
+    const studio = { ...k, paket: "studio" as const };
+    const start = standardHinweise(business);
+    const next = syncHinweise(start, business, studio);
+    assert.equal(next, standardHinweise(studio));
+    assert.ok(!next.includes("Eine Runde ist im Preis."));
+    assert.equal(syncHinweise(next, studio, business), start);
+    // Ohne Paket entfällt der Absatz, mit Paket kommt er an seine Stelle.
+    const ohne = syncHinweise(start, business, { ...k, paket: null });
+    assert.equal(ohne, standardHinweise({ ...k, paket: null }));
+    assert.equal(syncHinweise(ohne, { ...k, paket: null }, business), start);
+  });
+
+  it("zweiter Abgleich in der Server Action verdoppelt keinen eingefügten Absatz", () => {
+    const vorher = { ...k, paket: null, monatlich: false };
+    const imEditor = syncHinweise(standardHinweise(vorher), vorher, k);
+    assert.equal(imEditor, a.hinweise);
+    assert.equal(syncHinweise(imEditor, vorher, k), a.hinweise);
+  });
+
+  it("Entwurf mit dem alten Standardtext bleibt heil und bekommt keine neuen Absätze", () => {
+    // So stand der Standardtext in Entwürfen vor „Korrekturen“ und „Eigentum“.
+    const alterText = (kontext: typeof k) =>
+      standardHinweise(kontext)
+        .split("\n\n")
+        .filter((s) => !/^(Korrekturen|Eigentum):/.test(s))
+        .join("\n\n");
+    const alt = alterText(k);
+    assert.equal(alt.split("\n\n").length, 5);
+    assert.equal(syncHinweise(alt, k, k), alt);
+    const studio = {
+      ...k,
+      paket: "studio" as const,
+      gueltig_bis: "2026-12-24",
+    };
+    assert.equal(syncHinweise(alt, k, studio), alterText(studio));
+    const ohneMonat = { ...k, monatlich: false };
+    const ohne = syncHinweise(alt, k, ohneMonat);
+    assert.equal(ohne, alterText(ohneMonat));
+    assert.equal(syncHinweise(ohne, ohneMonat, k), alt);
+  });
+
+  it("umformulierte Korrekturrunde bleibt beim Paketwechsel stehen", () => {
+    const eigen = a.hinweise.replace(
+      "Eine Runde ist im Preis.",
+      "Zwei Runden sind im Preis.",
+    );
+    const text = syncHinweise(eigen, k, { ...k, paket: "studio" });
+    assert.ok(text.includes("Korrekturen: Zwei Runden sind im Preis."));
+    assert.ok(!text.includes("Bis zu drei Runden"));
   });
 
   it("lässt eigenen Text in Ruhe", () => {

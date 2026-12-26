@@ -668,4 +668,62 @@ export const POSTS_AKTUELL: Record<string, AktuellerPost[]> = {
       anlass: "Heiligabend",
     },
   ],
+  "2026-12-25": [
+    {
+      kicker: "Mal ehrlich",
+      text: "An Werktagen wird Ihre Seite überflogen. Heute wird sie gelesen.",
+      betont: "wird sie gelesen",
+      zusatz:
+        "Lesen Sie Ihre Seite heute selbst einmal ganz. In Ruhe klingt mancher Satz anders.",
+      thema: "texte",
+      anlass: "Erster Weihnachtstag",
+    },
+    {
+      kicker: "Merken",
+      text: "Das beste Kundenlob fängt mit einem Zweifel an.",
+      betont: "mit einem Zweifel",
+      zusatz:
+        "„Ich war erst skeptisch“: Darin erkennt sich, wer zögert. Jubel überzeugt vor allem Überzeugte.",
+      thema: "vertrauen",
+      anlass: "Langes Wochenende",
+    },
+    {
+      kicker: "Kurz gesagt",
+      text: "Je besser Ihre Arbeit hält, desto gründlicher vergisst man Ihren Namen.",
+      betont: "Ihren Namen",
+      zusatz:
+        "Wo nichts tropft, ruft keiner an. Jahre später sucht der alte Kunde Sie wie ein Fremder.",
+      thema: "google",
+      anlass: "Freitag",
+    },
+  ],
+  "2026-12-26": [
+    {
+      kicker: "Unpopular Opinion",
+      text: "„Das brauchen Sie nicht“ ist vor Ort Ihr bester Verkaufssatz.",
+      betont: "bester Verkaufssatz",
+      zusatz:
+        "Weil er gegen die eigene Kasse geht. Hat Ihre Website schon einmal abgeraten?",
+      thema: "vertrauen",
+      anlass: "Zweiter Weihnachtstag",
+    },
+    {
+      kicker: "Website-Wahrheit",
+      text: "Ihre Website entsteht am Schreibtisch. Gelesen wird sie im Treppenhaus.",
+      betont: "im Treppenhaus",
+      zusatz:
+        "Eine Hand voll Einkäufe, ein Balken Empfang. Dort zeigt sich, ob sie taugt.",
+      thema: "tempo",
+      anlass: "Samstag",
+    },
+    {
+      kicker: "Real Talk",
+      text: "Wer an einem Feiertag schreibt, hat sich meist schon entschieden.",
+      betont: "schon entschieden",
+      zusatz:
+        "Er will nur wissen, ob Sie passen. Wie schnell die Antwort kommt, merkt er sich.",
+      thema: "anfrage",
+      anlass: "Montag geht es weiter",
+    },
+  ],
 };

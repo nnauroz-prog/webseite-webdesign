@@ -23,9 +23,14 @@ export type Branche = {
   slug: string;
   /** Anzeigename, z. B. "Pflegedienste". */
   label: string;
-  /** Kurze Beschreibung (2 Sätze) für Übersicht, Kopf der Detailseite und
+  /** Kurze Beschreibung (2 Sätze) für Übersicht, JSON-LD, Suche und
    *  Meta-Description (dort nur der erste Satz). */
   shortBody: string;
+  /** Text im Kopf der Detailseite: was auf die Seite kommt und was der
+   *  Betrieb davon hat, nicht, wie seine Kundschaft tickt. Endet immer mit
+   *  „Stichpunkte und Handyfotos genügen, die Texte schreiben wir.“ Nur
+   *  nennen, was das empfohlene Paket enthält; höchstens 200 Zeichen. */
+  kopfText: string;
   /** Stichpunkte, was wir für die Branche bauen (Assistent). */
   bullets: string[];
   /** Vorgeschlagener ?branche=... Wert im Anfrageformular. */
@@ -68,6 +73,8 @@ export const BRANCHEN: Branche[] = [
     },
     shortBody:
       "Angehörige wollen schnell wissen, was Sie leisten und ob Sie bis zu ihnen nach Hause fahren. Pflegekräfte suchen auf derselben Seite den Weg zur Bewerbung.",
+    kopfText:
+      "Ihre Leistungen, Ihr Einsatzgebiet und eine Nummer zum Antippen, dazu ein kurzes Formular, über das Pflegekräfte sich bewerben. Stichpunkte und Handyfotos genügen, die Texte schreiben wir.",
     bullets: [
       "Leistungen getrennt erklärt: Grundpflege, Behandlungspflege, Verhinderungspflege",
       "Einsatzgebiet als Karte oder Liste der Orte",
@@ -140,6 +147,8 @@ export const BRANCHEN: Branche[] = [
     },
     shortBody:
       "Vor dem ersten Termin suchen Patientinnen und Patienten nach Sprechzeiten, Anfahrt und Behandlungen. Ihre Seite zeigt das ohne Suchen und nimmt Terminanfragen an.",
+    kopfText:
+      "Ihre Sprechzeiten, Behandlungen und Ihr Team, alles auf einen Blick. Terminanfragen kommen per Formular in Ihr Postfach. Stichpunkte und Handyfotos genügen, die Texte schreiben wir.",
     bullets: [
       "Sprechzeiten, Notdienst und Anfahrt oben auf jeder Seite",
       "Behandlungen in Alltagssprache",
@@ -212,6 +221,8 @@ export const BRANCHEN: Branche[] = [
     },
     shortBody:
       "Wer einen neuen Salon sucht, schaut zuerst auf die Bilder und dann auf die Preise. Danach soll der Termin mit einem Tipp angefragt sein.",
+    kopfText:
+      "Ihre Arbeiten in großen Bildern, Ihre Preise und eine Nummer zum Antippen. Termine fragt die Kundschaft per Formular an. Stichpunkte und Handyfotos genügen, die Texte schreiben wir.",
     bullets: [
       "Galerie mit Ihren Arbeiten",
       "Leistungen mit Preisen",
@@ -284,6 +295,8 @@ export const BRANCHEN: Branche[] = [
     },
     shortBody:
       "Gäste schauen vor dem Besuch nach Karte, Öffnungszeiten und Anfahrt. Auf Ihrer Seite steht das ganz oben und lässt sich ohne Umweg ändern.",
+    kopfText:
+      "Ihre Karte, Ihre Öffnungszeiten und die Anfahrt, alles ganz oben. Mittagstisch und Wochenangebot ändern Sie selbst. Stichpunkte und Handyfotos genügen, die Texte schreiben wir.",
     bullets: [
       "Speisekarte als Text statt als PDF",
       "Mittagstisch oder Wochenangebot änderbar",
@@ -356,6 +369,8 @@ export const BRANCHEN: Branche[] = [
     },
     shortBody:
       "Im Handwerk entscheidet sich vieles, bevor jemand anruft. Die Kundschaft sieht sich Ihre Leistungen und fertige Arbeiten an und sucht dann die Nummer.",
+    kopfText:
+      "Ihre fertigen Arbeiten, Ihr Einsatzgebiet und eine Nummer zum Antippen, alles auf einen Blick. Stichpunkte und Handyfotos genügen, die Texte schreiben wir.",
     bullets: [
       "Leistungen und Einsatzgebiet",
       "Galerie mit fertigen Projekten",
@@ -444,6 +459,8 @@ export const BRANCHEN: Branche[] = [
     },
     shortBody:
       "Reinigung wird in Leistungspaketen verkauft. Die Seite stellt Ihre Pakete nebeneinander und zeigt, warum man Ihrem Team den Schlüssel geben kann.",
+    kopfText:
+      "Ihre Leistungspakete nebeneinander und Ihr Einsatzgebiet. In jeder Anfrage stehen Objektart, Fläche und Turnus. Stichpunkte und Handyfotos genügen, die Texte schreiben wir.",
     bullets: [
       "Leistungspakete im Vergleich",
       "Anfrageformular mit Objektart, Fläche und Turnus",
@@ -516,6 +533,8 @@ export const BRANCHEN: Branche[] = [
     },
     shortBody:
       "Mandantinnen und Mandanten suchen nach einem Rechtsgebiet und einem Ort. Die Seite nennt Ihre Schwerpunkte klar und bietet einen diskreten Weg zur ersten Anfrage.",
+    kopfText:
+      "Ihre Rechtsgebiete auf eigenen Seiten, Ihre Anwältinnen und Anwälte und ein diskreter Weg zur Mandatsanfrage. Stichpunkte und Handyfotos genügen, die Texte schreiben wir.",
     bullets: [
       "Rechtsgebiete auf eigenen Seiten",
       "Anwältinnen und Anwälte mit Schwerpunkten",
@@ -587,6 +606,8 @@ export const BRANCHEN: Branche[] = [
     },
     shortBody:
       "Ein Studio gewinnt Mitglieder über das Probetraining. Auf Ihrer Seite sind Probetraining und Kursplan deshalb ohne Suchen zu finden.",
+    kopfText:
+      "Ihr Kursplan, Ihr Trainerteam und Bilder aus dem Studio. Das Probetraining ist mit einem kurzen Formular angefragt. Stichpunkte und Handyfotos genügen, die Texte schreiben wir.",
     bullets: [
       "Kursplan und Trainerteam",
       "Probetraining mit einem kurzen Formular",
@@ -655,6 +676,8 @@ export const BRANCHEN: Branche[] = [
     },
     shortBody:
       "Die Kundschaft wählt ein Kosmetikstudio nach dem, was sie sieht. Die Seite zeigt Ihre Räume und Behandlungen und führt direkt zur Terminanfrage.",
+    kopfText:
+      "Ihre Behandlungen mit Dauer und Preis, Bilder aus Ihren Räumen und ein kurzes Formular für Terminanfragen. Stichpunkte und Handyfotos genügen, die Texte schreiben wir.",
     bullets: [
       "Behandlungen mit Dauer und Preis",
       "Vorher-Nachher-Galerie mit Einwilligung",
@@ -723,6 +746,8 @@ export const BRANCHEN: Branche[] = [
     },
     shortBody:
       "Gäste sehen sich vor der Buchung die Website des Hauses an. Wer Zimmer und Preise sieht und direkt anfragen kann, bucht eher bei Ihnen als über ein Portal.",
+    kopfText:
+      "Ihre Zimmer in großen Bildern, die Anfahrt und die Umgebung. Gäste fragen direkt bei Ihnen an, ohne Umweg über ein Portal. Stichpunkte und Handyfotos genügen, die Texte schreiben wir.",
     bullets: [
       "Zimmer in großen Bildern",
       "Buchungsanfrage direkt beim Haus",

@@ -221,6 +221,11 @@ export default function AuditPage() {
                 body="Nur die Technik messen. Ergebnis nach 15 bis 30 Sekunden, ohne Kontaktdaten."
               />
               <WegZeile
+                href="/website-ueberarbeiten"
+                title="Website überarbeiten lassen"
+                body="Wann Pflege reicht, wann sich Umbau oder Neubau lohnt und was das kostet."
+              />
+              <WegZeile
                 href="/anfrage"
                 title="Website anfragen"
                 body="Sie wissen schon, dass eine neue Seite her soll. Antwort meist am selben Werktag."

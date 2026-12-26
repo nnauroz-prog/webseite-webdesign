@@ -23,7 +23,7 @@ import {
 } from "@/lib/branchen-data";
 import { BRANCHEN_SEO } from "@/lib/branchen-seo";
 import { getPost, JOURNAL_BY_BRANCHE } from "@/lib/journal-data";
-import { getPaketBySlug, nachDauer } from "@/lib/pakete-data";
+import { getPaketBySlug, nachDauer, type Paket } from "@/lib/pakete-data";
 import { getStandorteForBranche } from "@/lib/standorte-data";
 import { SITE_URL } from "@/lib/site";
 import { ogFor } from "@/lib/seo";
@@ -127,6 +127,8 @@ const BILDER: Record<
   },
 };
 
+const STARTER = getPaketBySlug("starter") as Paket;
+
 /**
  * Pre-render every branche page statically. Adding a new branche to
  * `lib/branchen-data.ts` automatically creates a new static page.
@@ -155,7 +157,7 @@ export async function generateMetadata({
       : branche.shortBody;
   const description =
     seo?.description ??
-    `${lead} Website zum Festpreis ${getPaketBySlug("starter")?.setup ?? "ab 599\u00A0€"}. Jetzt anfragen.`;
+    `${lead} Website zum Festpreis ${STARTER.setup}. Jetzt anfragen.`;
   return {
     title,
     description,
@@ -273,7 +275,9 @@ export default async function BranchePage({
 }
 
 /* ------------------------------------------------------------------
- * Kopf: links Überschrift und Einordnung, rechts die Musterseite.
+ * Kopf: Überschrift, Angebot in zwei Sätzen, Knopf und Preis, darunter
+ * die Musterseite. Preis und Monatsbeitrag stehen nur in der Zeile unter
+ * dem Knopf; die Bildunterschrift nennt Paket, Dauer und Link.
  * ---------------------------------------------------------------- */
 function Hero({
   branche,
@@ -303,7 +307,7 @@ function Hero({
           Website für {branche.label}
         </span>
       }
-      unter={branche.shortBody}
+      unter={branche.kopfText}
       aktionen={
         <>
           <Link href={inquiryHref} className="btn-signal btn-gross">
@@ -313,6 +317,20 @@ function Hero({
             Festpreis und Ablauf
           </MehrLink>
         </>
+      }
+      meta={
+        paket ? (
+          <>
+            {paket.name} {paket.setup}, dazu{" "}
+            {paket.monthly.replace(/\s*\/\s*Monat$/, "")} im Monat.{" "}
+            {/* Der Einmalpreis steht nie ohne den Monatsbeitrag, sonst
+                wirkt eine einzelne Seite günstiger, als sie läuft. */}
+            {paket.slug !== STARTER.slug
+              ? `Eine einzelne Seite gibt es ${STARTER.setup} plus ${STARTER.monthly.replace(/\s*\/\s*Monat$/, "")} im Monat. `
+              : null}
+            Inkl. 19&nbsp;%&nbsp;MwSt.
+          </>
+        ) : null
       }
       bild={
         bild ? (
@@ -344,12 +362,7 @@ function Hero({
               <Link href={`/pakete#${paket.slug}`} className={zweitlink}>
                 {paket.name}
               </Link>
-              , <span className="tabular-nums">{paket.setup}</span> einmalig und{" "}
-              <span className="tabular-nums">
-                {paket.monthly.replace(/\s*\/\s*Monat$/, "")}
-              </span>{" "}
-              im Monat, inkl. MwSt. Online {nachDauer(paket.dauer)} ab
-              vollständigen Unterlagen.{" "}
+              , online {nachDauer(paket.dauer)} ab vollständigen Unterlagen.{" "}
               {landing ? (
                 <Link href={landing.href} className={zweitlink}>
                   {landing.label}

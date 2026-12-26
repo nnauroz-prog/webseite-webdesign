@@ -589,6 +589,11 @@ function TableSummary() {
           </MehrLink>
         </li>
         <li>
+          <MehrLink href="/website-kosten">
+            Was kostet eine Website? Baukasten, Freelancer, Agentur
+          </MehrLink>
+        </li>
+        <li>
           <MehrLink href="/pakete">Unsere Pakete und Preise</MehrLink>
         </li>
       </ul>

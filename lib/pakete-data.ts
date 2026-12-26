@@ -36,7 +36,12 @@ export type Paket = {
   description: string;
   /** Für wen ist das Paket — länger formuliert. */
   whoFor: string;
-  /** Was enthalten ist. */
+  /**
+   * Was enthalten ist. Oben steht, was jeder Kunde zuerst wissen will:
+   * wer die Texte schreibt und was vor dem Start passiert. Die Liste geht
+   * auch ins Angebot (lib/admin/angebote.ts); laufende Leistungen erkennt
+   * LAUFEND_RE dort am Wortlaut.
+   */
   contents: string[];
   /** Typische Beispiele. */
   examples: string[];
@@ -69,6 +74,8 @@ export const PAKETE: Paket[] = [
     whoFor:
       "Für Selbstständige und kleine Betriebe, die schnell eine Website brauchen und mit einer Seite auskommen.",
     contents: [
+      "Texte: Sie schicken Stichpunkte, wir formulieren",
+      "Test-Link und eine Korrekturrunde vor dem Start",
       "Onepage-Website: alles auf einer Seite",
       "Fürs Handy gebaut, am Rechner genauso lesbar",
       "Kontaktformular mit Spam-Schutz",
@@ -132,13 +139,15 @@ export const PAKETE: Paket[] = [
     whoFor:
       "Für lokale Betriebe mit mehreren Leistungen und einem Team, das sich vorstellen soll.",
     contents: [
+      "Texte: Sie schicken Stichpunkte, wir formulieren",
+      "Test-Link und eine Korrekturrunde vor dem Start",
       "Website mit mehreren Seiten",
       "Bis zu 5 Unterseiten",
       "Team-Bereich mit Fotos",
       "Leistungen mit ausführlicher Beschreibung",
       "Bildergalerie, Fotos lassen sich groß ansehen",
       "Formular für Bewerbung oder Terminanfrage",
-      "Grundlagen für Google: eigene Titel je Unterseite, Sitemap, strukturierte Daten",
+      "Für Google vorbereitet: jede Unterseite mit eigenem Titel und eigener Beschreibung",
       "Google-Unternehmensprofil einrichten oder überarbeiten",
       "Bilderaufbereitung inklusive",
       "Bis zu 3 kleine Änderungen pro Monat",
@@ -195,16 +204,18 @@ export const PAKETE: Paket[] = [
     monthly: "ab\u00A0219\u00A0€ / Monat",
     dauer: "meist 2–\u20603\u00A0Wochen",
     description:
-      "Eine Struktur, die wir für Ihren Betrieb anlegen, mit Bereichen, die Sie selbst pflegen, etwa Speisekarte, Wochenangebot oder Termine.",
+      "Speisekarte, Wochenangebot oder Termine ändern Sie selbst, wann Sie wollen. Den Aufbau der Seite legen wir für Ihren Betrieb an.",
     whoFor:
       "Für Betriebe, deren Inhalte sich oft ändern, etwa Gastronomie, Studios oder Beratungen mit Online-Buchung.",
     contents: [
+      "Texte: Sie schicken Stichpunkte, wir formulieren",
+      "Test-Link und eine Korrekturrunde vor dem Start",
       "Gestaltung für Ihren Betrieb",
       "Aufbau der Seite nach Ihrem Bedarf",
       "Bereiche, die Sie selbst ändern können",
       "Speisekarte oder Wochenangebot selbst änderbar",
       "Formulare für Kontakt, Bewerbung und Online-Buchung",
-      "Mehr Arbeit an den Suchbegriffen",
+      "Mehr Zeit für die Suchbegriffe, über die man Sie finden soll",
       "Google-Unternehmensprofil einrichten oder überarbeiten",
       "Regelmäßige Prüfung von Formularen und Ladezeit",
       "Bis zu 6 kleine Änderungen pro Monat",
@@ -267,6 +278,8 @@ export const PAKETE: Paket[] = [
     whoFor:
       "Für Betriebe, die sich in der Gestaltung deutlich von anderen ihrer Branche abheben wollen, etwa Privatpraxen, Architekturbüros, Beratungen oder Restaurants mit eigenem Konzept.",
     contents: [
+      "Texte: Sie schicken Stichpunkte, wir formulieren",
+      "Test-Link vor dem Start",
       "Erscheinungsbild von Grund auf: Schrift, Farben und Bildsprache entwerfen wir neu",
       "Ein Treffen vor dem Entwurf, in Hamburg oder bei Ihnen",
       "Bis zu 3 Korrekturrunden",
@@ -352,9 +365,19 @@ export const WARTUNG_PREISE = {
   basis: "59\u00A0€",
   plus: "119\u00A0€",
   werkbank: "359\u00A0€",
-  /** Einmalig für die Übernahme einer fremden Seite. */
+  /**
+   * Einmalig für die Übernahme einer fremden Seite. Entfällt beim Umzug auf
+   * unser Hosting, deshalb im Text immer über UEBERNAHME_SATZ nennen.
+   */
   uebernahme: "239\u00A0€",
 } as const;
+
+/**
+ * Was die Übernahme einer fremden Seite kostet, mit der Ausnahme beim
+ * Umzug. Ein Wortlaut für /wartung, /faq, /website-ueberarbeiten und
+ * llms-full.txt, damit der Betrag nirgends ohne die Ausnahme steht.
+ */
+export const UEBERNAHME_SATZ = `Ziehen Sie auf unser Hosting um, kostet die Übernahme nichts extra. Bleibt die Seite bei Ihrem Anbieter, etwa bei Wix oder Squarespace, kostet die Übernahme einmalig ab ${WARTUNG_PREISE.uebernahme}.`;
 
 /** „oft 1–2 Werktage" → „oft nach 1–2 Werktagen" (für „steht … online"). */
 export function nachDauer(dauer: string): string {

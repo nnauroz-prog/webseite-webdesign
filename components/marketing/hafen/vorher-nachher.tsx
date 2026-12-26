@@ -324,14 +324,16 @@ function Nachher() {
             className="font-mono text-[12px] tracking-[0.12em] uppercase"
             style={{ color: gruen }}
           >
-            Tischlerei in Hamburg · seit 1987
+            Tischlerei in Hamburg
           </p>
-          <h3
-            className="mt-3 text-[40px] leading-[1.02] tracking-[-0.035em]"
+          {/* Absatz statt h3: Die Beispielseite ist Bild, keine Gliederung der
+              echten Seite. Sperrung wie bei h3 in app/globals.css. */}
+          <p
+            className="mt-3 text-[40px] leading-[1.02] tracking-[-0.015em]"
             style={{ fontStretch: "112%", fontWeight: 740 }}
           >
             Möbel, Treppen und Innenausbau aus eigener Werkstatt.
-          </h3>
+          </p>
           <p
             className="mt-4 text-[16px] leading-relaxed"
             style={{ color: neben }}

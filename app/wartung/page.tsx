@@ -16,7 +16,7 @@ import {
 import { MarketingFooter } from "@/components/marketing/marketing-footer";
 import { MarketingHeader } from "@/components/marketing/marketing-header";
 import { Produktleiste } from "@/components/marketing/produktleiste";
-import { WARTUNG_PREISE } from "@/lib/pakete-data";
+import { UEBERNAHME_SATZ, WARTUNG_PREISE } from "@/lib/pakete-data";
 import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -293,10 +293,8 @@ function Plans() {
       grau="Für die laufende Pflege."
       unter={
         <>
-          Preise inkl. 19&nbsp;% MwSt. Die Übernahme Ihrer Seite (Zugänge
-          prüfen, Bestand sichern) kostet einmalig ab{" "}
-          {WARTUNG_PREISE.uebernahme} und entfällt, wenn Sie auf unser Hosting
-          umziehen.
+          Preise inkl. 19&nbsp;% MwSt. Bei der Übernahme Ihrer Seite prüfen wir
+          die Zugänge und sichern den Bestand. {UEBERNAHME_SATZ}
         </>
       }
     >

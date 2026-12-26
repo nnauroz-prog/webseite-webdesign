@@ -16,15 +16,21 @@ import {
   SLOT_DURATION_MIN,
   SLOT_TIMES,
 } from "@/lib/calendar-availability";
+import { TELEFON_ANZEIGE, TELEFON_HREF } from "@/lib/erreichbarkeit";
 import {
-  TELEFON_HINWEIS,
+  hinweisEmail,
+  hinweisHaekchen,
+  hinweisName,
+  hinweisTelefon,
+  standZeile,
   TELEFON_PLATZHALTER,
-  telefonGueltig,
 } from "@/lib/kontakt-pflicht";
 import { submitLead } from "@/lib/submit-lead";
+import { track } from "@/lib/track";
 import { cn } from "@/lib/utils";
 
 import { useInsBild } from "./ins-bild";
+import f from "./inquiry-form.module.css";
 
 /**
  * Termin-Buchung mit Tages- und Slot-Picker.
@@ -33,6 +39,12 @@ import { useInsBild } from "./ins-bild";
  *   1. Tag wählen (nächste 14 Werktage als Karten)
  *   2. Slot wählen (30-Min-Raster, 10–17 Uhr ohne Mittag)
  *   3. Kontakt + Notiz + Absenden
+ *
+ * Die Reihenfolge ist ein Vorschlag, keine Sperre: Wer zuerst seinen
+ * Namen einträgt, darf das. Nur die Uhrzeiten warten auf den Tag. Fehlt
+ * beim Absenden etwas, sagt das Formular es wie auf /anfrage: Hinweise
+ * an den offenen Stellen, Sprung zur ersten und die Zeile „Noch offen: …“
+ * beim Knopf. Regeln und Wortlaut stehen in lib/kontakt-pflicht.ts.
  *
  * Versand über /api/anfrage (siehe lib/lead-mail.ts), wie InquiryForm + AuditForm.
  * Eigenes `_subject: "Terminbuchung von X für Y"` damit beim
@@ -43,11 +55,37 @@ import { useInsBild } from "./ins-bild";
  * Klein gehalten passt's für die Atelier-Kadenz.
  */
 
+const FIELD = "mt-2 aria-invalid:border-[#c4302b]";
+
 type Status =
   | { kind: "idle" }
   | { kind: "submitting" }
   | { kind: "success"; slot: string; iso: string }
   | { kind: "error"; message: string };
+
+/** Die Punkte des Formulars; die Namen sind zugleich die ids der Elemente. */
+type Punkt =
+  | "termin-tag"
+  | "termin-uhrzeit"
+  | "termin-name"
+  | "termin-email"
+  | "termin-phone"
+  | "termin-consent";
+
+/**
+ * Springt zu einem offenen Punkt. Ein Schritt mit Knöpfen (Tag, Uhrzeit)
+ * kommt mit seiner Überschrift ins Bild, und der Fokus geht auf den
+ * ersten wählbaren Knopf; sonst geht der Fokus direkt ins Feld.
+ */
+function springeZu(punkt: Punkt) {
+  const ziel = document.getElementById(punkt);
+  if (ziel instanceof HTMLFieldSetElement) {
+    ziel.querySelector<HTMLButtonElement>("button:not(:disabled)")?.focus();
+    ziel.scrollIntoView({ block: "start" });
+  } else {
+    ziel?.focus();
+  }
+}
 
 export function TerminBooking() {
   const [days, setDays] = useState<DayCell[]>(() => nextWorkdays(14));
@@ -70,27 +108,55 @@ export function TerminBooking() {
   const [status, setStatus] = useState<Status>({ kind: "idle" });
   const dankeKarte = useInsBild<HTMLDivElement>(status.kind === "success");
 
-  const nameOk = name.trim().length >= 2;
-  const emailOk = /\S+@\S+\.\S+/.test(email);
-  const telefonOk = telefonGueltig(phone);
-  // Hinweis erst, wenn das Feld verlassen wurde, nicht schon beim Tippen.
-  const [telefonVerlassen, setTelefonVerlassen] = useState(false);
-  const telefonHinweis = telefonVerlassen && phone.trim() !== "" && !telefonOk;
-  const canSubmit =
-    selectedDate != null &&
-    selectedSlot != null &&
-    !(selectedDay && isSlotTooSoon(selectedDay, selectedSlot)) &&
-    nameOk &&
-    emailOk &&
-    telefonOk &&
-    consent &&
-    status.kind !== "submitting";
+  // Hinweise erst zeigen, wenn ein Feld verlassen wurde oder jemand
+  // absenden wollte, nicht schon beim ersten Tippen.
+  const [beruehrt, setBeruehrt] = useState<Partial<Record<Punkt, boolean>>>({});
+  const [versucht, setVersucht] = useState(false);
+
+  // Wer die Seite lange offen hat, dem kann der heutige Tag oder die
+  // gewählte Uhrzeit inzwischen zu knapp geworden sein; beides zählt dann
+  // wieder als offen.
+  const tagOk =
+    selectedDay !== undefined &&
+    !selectedDay.isBlocked &&
+    SLOT_TIMES.some((slot) => !isSlotTooSoon(selectedDay, slot));
+  const uhrzeitOk =
+    tagOk && selectedSlot !== null && !isSlotTooSoon(selectedDay, selectedSlot);
+
+  // Was noch fehlt, in Formular-Reihenfolge.
+  const pruefung: { feld: Punkt; label: string; hinweis?: string }[] = [
+    {
+      feld: "termin-tag",
+      label: "Tag",
+      hinweis: tagOk ? undefined : "Bitte wählen Sie oben einen Tag.",
+    },
+    {
+      feld: "termin-uhrzeit",
+      label: "Uhrzeit",
+      hinweis: uhrzeitOk ? undefined : "Bitte wählen Sie eine Uhrzeit.",
+    },
+    { feld: "termin-name", label: "Name", hinweis: hinweisName(name) },
+    { feld: "termin-email", label: "E-Mail", hinweis: hinweisEmail(email) },
+    { feld: "termin-phone", label: "Telefon", hinweis: hinweisTelefon(phone) },
+    { feld: "termin-consent", label: "Häkchen", hinweis: hinweisHaekchen(consent) },
+  ];
+  const fehlt = pruefung.filter((x) => x.hinweis);
+
+  const hinweis = (feld: Punkt) =>
+    versucht || beruehrt[feld] ? fehlt.find((x) => x.feld === feld)?.hinweis : undefined;
+  const verlassen = (feld: Punkt, wert: string) => {
+    if (wert.trim() !== "") setBeruehrt((b) => ({ ...b, [feld]: true }));
+  };
 
   async function submit(event: React.FormEvent) {
     event.preventDefault();
     // Doppel-Submit-Schutz.
     if (status.kind === "submitting" || status.kind === "success") return;
-    if (!canSubmit || !selectedDate || !selectedSlot) return;
+    if (fehlt.length > 0 || !selectedDate || !selectedSlot) {
+      setVersucht(true);
+      if (fehlt[0]) springeZu(fehlt[0].feld);
+      return;
+    }
 
     setStatus({ kind: "submitting" });
 
@@ -112,6 +178,7 @@ export function TerminBooking() {
 
     if (result.ok) {
       setStatus({ kind: "success", slot: selectedSlot, iso: selectedDate });
+      track("Termin");
     } else {
       setStatus({ kind: "error", message: result.error });
     }
@@ -136,15 +203,28 @@ export function TerminBooking() {
         </p>
         <p className="text-muted-foreground mx-auto mt-3 max-w-md text-pretty text-[14.5px] leading-relaxed">
           {formatDateLong(status.iso)} um {status.slot} Uhr. Sie hören meist
-          am selben Werktag von uns. Falls der Termin schon vergeben sein
-          sollte, schlagen wir Ihnen zwei andere vor.
+          am selben Werktag von uns. Was abends oder am Wochenende kommt,
+          bestätigen wir am nächsten Werktag. Falls der Termin schon
+          vergeben sein sollte, schlagen wir Ihnen zwei andere vor.
         </p>
-        <p className="text-muted-foreground mt-6 text-[13px]">
+        <a href={TELEFON_HREF} className={f.eilt}>
+          Wenn es eilt: <span>{TELEFON_ANZEIGE}</span>
+        </a>
+        <p className="text-muted-foreground mt-4 text-[13px]">
           Wir bestätigen jeden Termin persönlich.
         </p>
       </div>
     );
   }
+
+  const hTag = hinweis("termin-tag");
+  // Ohne Tag lässt sich keine Uhrzeit wählen; dann genügt der Satz über
+  // den Uhrzeiten, der Hinweis darunter kommt, sobald ein Tag gewählt ist.
+  const hUhrzeit = tagOk ? hinweis("termin-uhrzeit") : undefined;
+  const hName = hinweis("termin-name");
+  const hEmail = hinweis("termin-email");
+  const hPhone = hinweis("termin-phone");
+  const hConsent = hinweis("termin-consent");
 
   return (
     <form
@@ -152,7 +232,11 @@ export function TerminBooking() {
       noValidate
       className="border-border/60 bg-card/60 ring-foreground/5 space-y-8 rounded-2xl border p-6 ring-1 sm:p-8"
     >
-      <fieldset className="min-w-0">
+      <fieldset
+        id="termin-tag"
+        aria-describedby={hTag ? "termin-tag-hinweis" : undefined}
+        className="min-w-0"
+      >
         <legend className="text-muted-foreground flex items-center gap-2 text-[13px]">
           <Calendar className="h-3 w-3" aria-hidden="true" />
           Schritt 1 — Tag
@@ -173,17 +257,28 @@ export function TerminBooking() {
             />
           ))}
         </div>
+        {hTag ? (
+          <p id="termin-tag-hinweis" className={f.fehler}>
+            {hTag}
+          </p>
+        ) : null}
       </fieldset>
 
-      <fieldset disabled={!selectedDate} className="min-w-0 disabled:opacity-50">
+      <fieldset
+        id="termin-uhrzeit"
+        aria-describedby={
+          hUhrzeit ? "termin-uhrzeit-frage termin-uhrzeit-hinweis" : "termin-uhrzeit-frage"
+        }
+        className="min-w-0"
+      >
         <legend className="text-muted-foreground flex items-center gap-2 text-[13px]">
           <Clock className="h-3 w-3" aria-hidden="true" />
           Schritt 2 — Uhrzeit
         </legend>
-        <p className="text-foreground mt-2 text-[15px]">
+        <p id="termin-uhrzeit-frage" className="text-foreground mt-2 text-[15px]">
           {selectedDate
             ? `Welche Uhrzeit am ${formatDateLong(selectedDate)}?`
-            : "Erst Tag oben wählen."}
+            : "Bitte zuerst oben einen Tag wählen."}
         </p>
         <div className="mt-4 grid grid-cols-3 gap-2 sm:grid-cols-5">
           {SLOT_TIMES.map((slot) => {
@@ -193,14 +288,15 @@ export function TerminBooking() {
                 key={slot}
                 type="button"
                 onClick={() => setSelectedSlot(slot)}
-                disabled={tooSoon}
+                disabled={!selectedDay || tooSoon}
                 aria-pressed={selectedSlot === slot}
                 className={cn(
                   "h-11 rounded-full border text-[14px] font-medium tracking-tight transition-all",
                   selectedSlot === slot
                     ? "border-foreground bg-foreground text-background"
                     : "border-border/70 text-foreground/85 hover:border-foreground/40",
-                  tooSoon && "border-dashed opacity-40 hover:border-border/70",
+                  (!selectedDay || tooSoon) && "opacity-40 hover:border-border/70",
+                  tooSoon && "border-dashed",
                 )}
               >
                 {slot}
@@ -208,12 +304,14 @@ export function TerminBooking() {
             );
           })}
         </div>
+        {hUhrzeit ? (
+          <p id="termin-uhrzeit-hinweis" className={f.fehler}>
+            {hUhrzeit}
+          </p>
+        ) : null}
       </fieldset>
 
-      <fieldset
-        disabled={!selectedDate || !selectedSlot}
-        className="min-w-0 disabled:opacity-50"
-      >
+      <fieldset className="min-w-0">
         <legend className="text-muted-foreground flex items-center gap-2 text-[13px]">
           <ArrowRight className="h-3 w-3" aria-hidden="true" />
           Schritt 3 — Sie
@@ -229,9 +327,17 @@ export function TerminBooking() {
               autoComplete="name"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="mt-2"
+              onBlur={(e) => verlassen("termin-name", e.target.value)}
+              aria-invalid={hName ? true : undefined}
+              aria-describedby={hName ? "termin-name-hinweis" : undefined}
+              className={FIELD}
               required
             />
+            {hName ? (
+              <p id="termin-name-hinweis" className={f.fehler}>
+                {hName}
+              </p>
+            ) : null}
           </div>
           <div>
             <Label htmlFor="termin-email" className="text-foreground text-sm">
@@ -243,9 +349,17 @@ export function TerminBooking() {
               autoComplete="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="mt-2"
+              onBlur={(e) => verlassen("termin-email", e.target.value)}
+              aria-invalid={hEmail ? true : undefined}
+              aria-describedby={hEmail ? "termin-email-hinweis" : undefined}
+              className={FIELD}
               required
             />
+            {hEmail ? (
+              <p id="termin-email-hinweis" className={f.fehler}>
+                {hEmail}
+              </p>
+            ) : null}
           </div>
         </div>
         <div className="mt-4">
@@ -260,18 +374,15 @@ export function TerminBooking() {
             placeholder={TELEFON_PLATZHALTER}
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
-            onBlur={() => setTelefonVerlassen(true)}
-            aria-invalid={telefonHinweis ? true : undefined}
-            aria-describedby={telefonHinweis ? "termin-phone-hinweis" : undefined}
-            className="mt-2"
+            onBlur={(e) => verlassen("termin-phone", e.target.value)}
+            aria-invalid={hPhone ? true : undefined}
+            aria-describedby={hPhone ? "termin-phone-hinweis" : undefined}
+            className={FIELD}
             required
           />
-          {telefonHinweis ? (
-            <p
-              id="termin-phone-hinweis"
-              className="text-destructive mt-2 text-[13px]"
-            >
-              {TELEFON_HINWEIS}
+          {hPhone ? (
+            <p id="termin-phone-hinweis" className={f.fehler}>
+              {hPhone}
             </p>
           ) : null}
         </div>
@@ -305,12 +416,15 @@ export function TerminBooking() {
           />
         </div>
 
-        <label className="mt-5 flex items-start gap-3 text-[13.5px] leading-relaxed">
+        <label className="mt-5 flex min-h-11 cursor-pointer items-start gap-3 text-[13.5px] leading-relaxed">
           <input
+            id="termin-consent"
             type="checkbox"
             checked={consent}
             onChange={(e) => setConsent(e.target.checked)}
-            className="border-border accent-foreground mt-1 h-4 w-4 rounded border"
+            aria-invalid={hConsent ? true : undefined}
+            aria-describedby={hConsent ? "termin-consent-hinweis" : undefined}
+            className={f.haken}
             required
           />
           <span className="text-foreground/80">
@@ -328,6 +442,11 @@ export function TerminBooking() {
             .
           </span>
         </label>
+        {hConsent ? (
+          <p id="termin-consent-hinweis" className={f.fehler}>
+            {hConsent}
+          </p>
+        ) : null}
       </fieldset>
 
       {status.kind === "error" && (
@@ -336,39 +455,49 @@ export function TerminBooking() {
             <p>{status.message}</p>
             <p className="mt-1">
               <a
-                href="tel:+491607621876"
+                href={TELEFON_HREF}
                 className="font-semibold underline underline-offset-4"
               >
-                Lieber anrufen: 0160&nbsp;7621876 ›
+                Lieber anrufen: {TELEFON_ANZEIGE} ›
               </a>
             </p>
           </AlertDescription>
         </Alert>
       )}
 
-      <div className="border-border/40 flex flex-col items-stretch gap-3 border-t pt-6 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-muted-foreground text-[12.5px]">
-          {selectedDate && selectedSlot ? (
-            <>
+      {/* Am Handy untereinander, am Rechner links der Stand, rechts Knopf
+          und Zusage. */}
+      <div className="border-border/40 flex flex-col gap-3 border-t pt-6 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
+        <div className="order-last min-w-0 space-y-2 sm:order-none sm:pt-3.5">
+          {uhrzeitOk && selectedDate ? (
+            <p className="text-muted-foreground text-[12.5px]">
               Gewählt:{" "}
               <span className="text-foreground font-medium">
                 {formatDateLong(selectedDate)} · {selectedSlot} Uhr
               </span>
-            </>
-          ) : (
-            "Tag und Uhrzeit oben wählen, dann ausfüllen."
-          )}
-        </p>
-        <Button
-          type="submit"
-          disabled={!canSubmit}
-          className="bg-foreground text-background hover:bg-foreground/90 group h-12 rounded-full px-6 text-[15px] font-medium tracking-tight"
-        >
-          {status.kind === "submitting"
-            ? "Wird gesendet…"
-            : "Termin verbindlich anfragen"}
-          <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-        </Button>
+            </p>
+          ) : null}
+          <p id="termin-stand" className="notiz-mono" aria-live="polite">
+            {standZeile(fehlt.map((x) => x.label))}
+          </p>
+        </div>
+        <div className="flex shrink-0 flex-col gap-3 sm:items-end">
+          <Button
+            type="submit"
+            disabled={status.kind === "submitting"}
+            aria-describedby="termin-stand"
+            className="bg-foreground text-background hover:bg-foreground/90 group h-12 rounded-full px-6 text-[15px] font-medium tracking-tight"
+          >
+            {status.kind === "submitting" ? "Wird gesendet…" : "Termin anfragen"}
+            <ArrowRight
+              className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-0.5"
+              aria-hidden="true"
+            />
+          </Button>
+          <p className="text-muted-foreground text-[13px]">
+            Kostenlos. Wir bestätigen den Termin persönlich.
+          </p>
+        </div>
       </div>
     </form>
   );

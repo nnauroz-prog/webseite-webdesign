@@ -174,16 +174,15 @@ export default async function PaketDetailPage({
     // Das Unternehmen selbst beschreibt das Root-Layout (ProfessionalService).
     provider: { "@id": `${SITE_URL}/#business` },
     // Einmalpreis und Monatsbeitrag getrennt, damit der Monatsbeitrag
-    // nicht als Preis des Pakets gelesen wird.
+    // nicht als Preis des Pakets gelesen wird. minPrice statt price, weil
+    // beides „ab“-Preise sind.
     offers: [
       {
         "@type": "Offer",
         name: "Einmalpreis",
-        price: setup,
-        priceCurrency: "EUR",
         priceSpecification: {
           "@type": "PriceSpecification",
-          price: setup,
+          minPrice: setup,
           priceCurrency: "EUR",
           valueAddedTaxIncluded: true,
         },
@@ -193,7 +192,7 @@ export default async function PaketDetailPage({
         name: "Monatsbeitrag",
         priceSpecification: {
           "@type": "UnitPriceSpecification",
-          price: monthly,
+          minPrice: monthly,
           priceCurrency: "EUR",
           unitCode: "MON",
           referenceQuantity: {
@@ -585,7 +584,7 @@ export default async function PaketDetailPage({
               titel={other.name}
               zeile={LEAD[other.slug].split(". ")[0].replace(/\.$/, "") + "."}
               preis={other.setup}
-              monat={`${betrag(other.monthly)} im Monat`}
+              monat={`ab\u00A0${betrag(other.monthly)} im Monat`}
               href={`/pakete/${other.slug}`}
               bildBeschrieben
               bild={
