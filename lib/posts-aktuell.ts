@@ -726,4 +726,33 @@ export const POSTS_AKTUELL: Record<string, AktuellerPost[]> = {
       anlass: "Montag geht es weiter",
     },
   ],
+  "2026-12-27": [
+    {
+      kicker: "Hand aufs Herz",
+      text: "Ihr Website-Text hat noch nie ein fragendes Gesicht gesehen.",
+      betont: "fragendes Gesicht",
+      zusatz:
+        "Am Tresen merken Sie das und sagen es anders. Online bleibt der Satz einfach stehen.",
+      thema: "texte",
+      anlass: "Sonntag",
+    },
+    {
+      kicker: "Kurz gesagt",
+      text: "Websites werden selten zu klein. Sie werden zu voll.",
+      betont: "zu voll",
+      zusatz:
+        "Jedes Jahr kommt etwas dazu, nie etwas weg. Was ist seit Jahren niemandem mehr aufgefallen?",
+      thema: "eindruck",
+      anlass: "Letzter Sonntag im Jahr",
+    },
+    {
+      kicker: "Red Flag",
+      text: "„Bis Montag geschlossen“: Ist Montag nun offen oder nicht?",
+      betont: "offen oder nicht",
+      zusatz:
+        "Nennen Sie den ersten Tag, an dem wieder offen ist. Ein Wort mehr, ein Anruf weniger.",
+      thema: "pflege",
+      anlass: "Zwischen den Jahren",
+    },
+  ],
 };
