@@ -925,6 +925,47 @@ export const SERIEN_AKTUELL: Record<string, StorySerie> = {
       },
     ],
   },
+  "2026-12-27": {
+    titel: "Wer hat die Schlüssel",
+    folien: [
+      {
+        rolle: "aufhaenger",
+        kicker: "Hand aufs Herz",
+        text: "Ihren Laden schließen Sie selbst auf. Ihre Website nicht.",
+        betont: "Ihre Website nicht",
+        zusatz:
+          "Adresse, Server, Postfach, Profil: Wissen Sie, bei wem die Zugänge liegen?",
+        thema: "vertrauen",
+      },
+      {
+        rolle: "problem",
+        kicker: "Red Flag",
+        text: "Die Zugänge liegen bei jemandem, der nicht mehr antwortet.",
+        betont: "nicht mehr antwortet",
+        zusatz:
+          "Dann steht die Seite still, und niemand kann auch nur die Öffnungszeiten ändern.",
+        thema: "pflege",
+      },
+      {
+        rolle: "loesung",
+        kicker: "Green Flag",
+        text: "Eine Liste auf einem Blatt beendet das Rätselraten.",
+        betont: "beendet das Rätselraten",
+        zusatz:
+          "Adresse, Hosting, Postfach, Profil: wo es liegt, auf wessen Namen, wer zahlt.",
+        thema: "pflege",
+      },
+      {
+        rolle: "einladung",
+        kicker: "Kurz gesagt",
+        text: "Schicken Sie uns, was Sie haben. Wir sagen, was fehlt.",
+        betont: "was fehlt",
+        zusatz:
+          "Oft genügt eine alte Rechnung, um zu finden, wo Ihre Website wirklich liegt.",
+        thema: "anfrage",
+      },
+    ],
+  },
 };
 
 /** Die Serie des Tages (yyyy-mm-dd) oder null, wenn es keine gibt. */
