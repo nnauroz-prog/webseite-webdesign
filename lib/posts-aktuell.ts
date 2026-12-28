@@ -755,4 +755,33 @@ export const POSTS_AKTUELL: Record<string, AktuellerPost[]> = {
       anlass: "Zwischen den Jahren",
     },
   ],
+  "2026-12-28": [
+    {
+      kicker: "Merken",
+      text: "Fotos alter Aufträge zeigen weniger, was war, als was kommt.",
+      betont: "als was kommt",
+      zusatz:
+        "Wer Dachrinnen zeigt, wird nach Dachrinnen gefragt. Welche Arbeit hätten Sie gern öfter?",
+      thema: "eindruck",
+      anlass: "Jahreswechsel",
+    },
+    {
+      kicker: "Real Talk",
+      text: "Wer vier Tage auf Antwort wartet, hat längst zweimal gefragt.",
+      betont: "zweimal gefragt",
+      zusatz:
+        "Liegt die Anfrage von Donnerstag heute auch schon bei einem anderen auf dem Tisch?",
+      thema: "anfrage",
+      anlass: "Nach den Feiertagen",
+    },
+    {
+      kicker: "Website-Wahrheit",
+      text: "Mancher ruft nicht an, weil er erst den Keller aufräumen müsste.",
+      betont: "den Keller aufräumen",
+      zusatz:
+        "Sie haben schon ganz andere Keller gesehen. Nur weiß das niemand außer Ihnen.",
+      thema: "vertrauen",
+      anlass: "Zwischen den Jahren",
+    },
+  ],
 };
