@@ -966,6 +966,47 @@ export const SERIEN_AKTUELL: Record<string, StorySerie> = {
       },
     ],
   },
+  "2026-12-28": {
+    titel: "Nach getaner Arbeit",
+    folien: [
+      {
+        rolle: "aufhaenger",
+        kicker: "POV",
+        text: "Der Kunde ist zufrieden und sagt es. Dann steigt er ins Auto.",
+        betont: "ins Auto",
+        zusatz:
+          "Der schönste Satz des Tages, und er steht nirgends. Nur Sie haben ihn gehört.",
+        thema: "vertrauen",
+      },
+      {
+        rolle: "problem",
+        kicker: "Red Flag",
+        text: "Später fragt jemand nach einer Empfehlung. Der Satz ist weg.",
+        betont: "ist weg",
+        zusatz:
+          "Zufriedenheit verfällt leise. Aufgeschrieben hätte sie noch Jahre gewirkt.",
+        thema: "eindruck",
+      },
+      {
+        rolle: "loesung",
+        kicker: "Green Flag",
+        text: "Die beste Zeit für die Bitte um ein paar Zeilen ist sofort.",
+        betont: "ist sofort",
+        zusatz:
+          "Eine Seite „Was Kunden sagen“, ein Link auf der Rechnung. Mehr braucht es nicht.",
+        thema: "pflege",
+      },
+      {
+        rolle: "einladung",
+        kicker: "Kurz gesagt",
+        text: "Erzählen Sie uns, was Kunden Ihnen zum Abschied sagen.",
+        betont: "zum Abschied sagen",
+        zusatz:
+          "Daraus bauen wir die Stelle, an der künftig andere es lesen können.",
+        thema: "anfrage",
+      },
+    ],
+  },
 };
 
 /** Die Serie des Tages (yyyy-mm-dd) oder null, wenn es keine gibt. */
