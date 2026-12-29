@@ -1007,6 +1007,46 @@ export const SERIEN_AKTUELL: Record<string, StorySerie> = {
       },
     ],
   },
+  "2026-12-29": {
+    titel: "Was es kostet",
+    folien: [
+      {
+        rolle: "aufhaenger",
+        kicker: "POV",
+        text: "Schöne Bilder, gute Texte. Und dann die Suche nach dem Preis.",
+        betont: "nach dem Preis",
+        zusatz: "Er scrollt zweimal durch, findet nichts und schließt den Tab.",
+        thema: "eindruck",
+      },
+      {
+        rolle: "problem",
+        kicker: "Red Flag",
+        text: "Wo kein Preis steht, denkt sich jeder seinen eigenen.",
+        betont: "seinen eigenen",
+        zusatz:
+          "Meist einen zu hohen. Wer glaubt, es nicht zahlen zu können, fragt gar nicht erst.",
+        thema: "vertrauen",
+      },
+      {
+        rolle: "loesung",
+        kicker: "Green Flag",
+        text: "Eine Spanne reicht. Ab wann, bis ungefähr, wovon es abhängt.",
+        betont: "wovon es abhängt",
+        zusatz:
+          "Das ist kein Angebot, nur eine Orientierung. Sie sortiert, wer überhaupt anruft.",
+        thema: "texte",
+      },
+      {
+        rolle: "einladung",
+        kicker: "Kurz gesagt",
+        text: "Sagen Sie uns, was Ihre häufigste Arbeit ungefähr kostet.",
+        betont: "ungefähr kostet",
+        zusatz:
+          "Wir machen daraus eine Zeile, die Zweifel nimmt und trotzdem Luft lässt.",
+        thema: "anfrage",
+      },
+    ],
+  },
 };
 
 /** Die Serie des Tages (yyyy-mm-dd) oder null, wenn es keine gibt. */

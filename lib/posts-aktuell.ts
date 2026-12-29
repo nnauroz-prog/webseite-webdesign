@@ -784,4 +784,32 @@ export const POSTS_AKTUELL: Record<string, AktuellerPost[]> = {
       anlass: "Zwischen den Jahren",
     },
   ],
+  "2026-12-29": [
+    {
+      kicker: "Hot Take",
+      text: "Ihr schönstes Projekt verschreckt manchmal den kleinen Auftrag.",
+      betont: "den kleinen Auftrag",
+      zusatz:
+        "Wer das Traumbad sieht, traut sich mit dem tropfenden Hahn nicht mehr zu fragen.",
+      thema: "eindruck",
+      anlass: "Dienstag",
+    },
+    {
+      kicker: "Hand aufs Herz",
+      text: "Kann man Ihre Internetadresse weitersagen, ohne sie zu buchstabieren?",
+      betont: "zu buchstabieren",
+      zusatz:
+        "Weitergegeben wird sie am Telefon und über den Tresen, nicht als Lesezeichen.",
+      thema: "google",
+      anlass: "Übermorgen Silvester",
+    },
+    {
+      kicker: "Kurz gesagt",
+      text: "Am Telefon sind Sie oft zu dritt: Sie, der Kunde und Ihre Seite.",
+      betont: "und Ihre Seite",
+      zusatz: "Er hat sie offen, während Sie reden. Was dort steht, redet mit.",
+      thema: "anfrage",
+      anlass: "Jahresende",
+    },
+  ],
 };
