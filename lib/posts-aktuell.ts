@@ -812,4 +812,33 @@ export const POSTS_AKTUELL: Record<string, AktuellerPost[]> = {
       anlass: "Jahresende",
     },
   ],
+  "2026-12-31": [
+    {
+      kicker: "Unpopular Opinion",
+      text: "Zum neuen Jahr verspricht jeder Veränderung. Kunden wollen das Gegenteil.",
+      betont: "das Gegenteil",
+      zusatz:
+        "Dieselbe Nummer, dieselben Gesichter, dieselbe Arbeit. Das darf ruhig dastehen.",
+      thema: "vertrauen",
+      anlass: "Silvester",
+    },
+    {
+      kicker: "Merken",
+      text: "Das Letzte vor dem Abschließen: der Tag, an dem Sie wieder da sind.",
+      betont: "wieder da sind",
+      zusatz:
+        "Bis Montag ist in vielen Betrieben niemand da. So lange steht Ihre Seite für Sie.",
+      thema: "pflege",
+      anlass: "Letzter Tag des Jahres",
+    },
+    {
+      kicker: "Real Talk",
+      text: "Heute wird abgehakt, was das ganze Jahr liegen geblieben ist.",
+      betont: "liegen geblieben ist",
+      zusatz:
+        "Was heute Abend ankommt, ist ein Vorsatz. Am Montag ist er schon kleiner.",
+      thema: "anfrage",
+      anlass: "Morgen Neujahr",
+    },
+  ],
 };
