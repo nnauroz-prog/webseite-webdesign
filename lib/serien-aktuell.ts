@@ -1047,6 +1047,47 @@ export const SERIEN_AKTUELL: Record<string, StorySerie> = {
       },
     ],
   },
+  "2026-12-31": {
+    titel: "Jede Seite ein Eingang",
+    folien: [
+      {
+        rolle: "aufhaenger",
+        kicker: "POV",
+        text: "Er kommt nicht über die Startseite herein, sondern mitten hinein.",
+        betont: "mitten hinein",
+        zusatz:
+          "Gesucht wurde eine Leistung, gefunden eine Unterseite. Die Startseite sieht er nie.",
+        thema: "eindruck",
+      },
+      {
+        rolle: "problem",
+        kicker: "Red Flag",
+        text: "Auf der Unterseite steht nicht, wer Sie sind und wo Sie arbeiten.",
+        betont: "wo Sie arbeiten",
+        zusatz:
+          "Er weiß nach dem Lesen, was Sie können, aber nicht, ob Sie zu ihm fahren.",
+        thema: "texte",
+      },
+      {
+        rolle: "loesung",
+        kicker: "Green Flag",
+        text: "Jede Seite trägt Namen, Ort und eine Nummer zum Antippen.",
+        betont: "zum Antippen",
+        zusatz:
+          "Oben oder unten, das ist gleich. Nur fehlen darf es auf keiner Seite.",
+        thema: "handy",
+      },
+      {
+        rolle: "einladung",
+        kicker: "Kurz gesagt",
+        text: "Schicken Sie uns die Adresse Ihrer Seite, wir sehen sie durch.",
+        betont: "sehen sie durch",
+        zusatz:
+          "Kostenlos, und wir fangen bei den Unterseiten an, nicht bei der Startseite.",
+        thema: "anfrage",
+      },
+    ],
+  },
 };
 
 /** Die Serie des Tages (yyyy-mm-dd) oder null, wenn es keine gibt. */
