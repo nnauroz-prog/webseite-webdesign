@@ -1088,6 +1088,47 @@ export const SERIEN_AKTUELL: Record<string, StorySerie> = {
       },
     ],
   },
+  "2027-01-01": {
+    titel: "Die zweite Meinung",
+    folien: [
+      {
+        rolle: "aufhaenger",
+        kicker: "POV",
+        text: "Sie sind wieder weg. Jetzt wird Ihr Name neben den anderen gelegt.",
+        betont: "neben den anderen",
+        zusatz:
+          "Nicht der Besuch entscheidet, sondern das, was danach zu finden ist.",
+        thema: "vertrauen",
+      },
+      {
+        rolle: "problem",
+        kicker: "Red Flag",
+        text: "Im Vergleich gewinnt selten der Bessere. Meist der Erklärte.",
+        betont: "der Erklärte",
+        zusatz:
+          "Wer nicht sagt, was in seinem Preis steckt, sieht nur teurer aus.",
+        thema: "texte",
+      },
+      {
+        rolle: "loesung",
+        kicker: "Green Flag",
+        text: "Eine Liste, was enthalten ist, vergleicht sich von selbst.",
+        betont: "von selbst",
+        zusatz:
+          "Anfahrt, Material, Entsorgung, Nacharbeit. Vier Zeilen, die das Angebot tragen.",
+        thema: "eindruck",
+      },
+      {
+        rolle: "einladung",
+        kicker: "Merken",
+        text: "Sagen Sie uns, was in Ihrem Angebot immer enthalten ist.",
+        betont: "immer enthalten ist",
+        zusatz:
+          "Daraus wird die Liste, die neben jedem fremden Angebot für Sie spricht.",
+        thema: "anfrage",
+      },
+    ],
+  },
 };
 
 /** Die Serie des Tages (yyyy-mm-dd) oder null, wenn es keine gibt. */
