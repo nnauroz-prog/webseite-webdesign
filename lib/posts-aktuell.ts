@@ -841,4 +841,32 @@ export const POSTS_AKTUELL: Record<string, AktuellerPost[]> = {
       anlass: "Morgen Neujahr",
     },
   ],
+  "2027-01-01": [
+    {
+      kicker: "Hand aufs Herz",
+      text: "Beim Abendbrot entscheiden zwei. Ihre Website hat nur einer gelesen.",
+      betont: "nur einer gelesen",
+      zusatz:
+        "Er erklärt Sie jetzt in einem Satz. Hat die Seite ihm einen mitgegeben?",
+      thema: "texte",
+      anlass: "Neujahr",
+    },
+    {
+      kicker: "Red Flag",
+      text: "Seit heute Nacht steht unten auf vielen Seiten das falsche Jahr.",
+      betont: "das falsche Jahr",
+      zusatz: "Wer prüft, ob es Sie noch gibt, schaut genau dort nach.",
+      thema: "eindruck",
+      anlass: "Erster Tag im Jahr",
+    },
+    {
+      kicker: "Kurz gesagt",
+      text: "Ein neues Handy kennt Ihre Seite nicht mehr.",
+      betont: "nicht mehr",
+      zusatz:
+        "Lesezeichen weg, Verlauf weg. Gesucht wird wieder nach dem Namen.",
+      thema: "handy",
+      anlass: "Langes Wochenende",
+    },
+  ],
 };
