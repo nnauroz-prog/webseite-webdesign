@@ -1129,6 +1129,47 @@ export const SERIEN_AKTUELL: Record<string, StorySerie> = {
       },
     ],
   },
+  "2027-01-02": {
+    titel: "Die geliehene Adresse",
+    folien: [
+      {
+        rolle: "aufhaenger",
+        kicker: "POV",
+        text: "Ihr Schild ist beschriftet, Ihr Wagen auch. Die Mailadresse nicht.",
+        betont: "Mailadresse nicht",
+        zusatz:
+          "Das Erste, was ein neuer Kunde von Ihnen abtippt, gehört jemand anderem.",
+        thema: "eindruck",
+      },
+      {
+        rolle: "problem",
+        kicker: "Red Flag",
+        text: "Eine geliehene Adresse lässt jeden Betrieb gleich aussehen.",
+        betont: "gleich aussehen",
+        zusatz:
+          "Sie sagt nichts über Ihre Arbeit. Gelesen wird sie trotzdem als Erstes.",
+        thema: "vertrauen",
+      },
+      {
+        rolle: "loesung",
+        kicker: "Green Flag",
+        text: "Eine Adresse mit dem Namen des Betriebs wirkt wie ein Schild.",
+        betont: "wie ein Schild",
+        zusatz:
+          "Sie kostet wenig und bleibt, auch wenn der Anbieter einmal wechselt.",
+        thema: "pflege",
+      },
+      {
+        rolle: "einladung",
+        kicker: "Kurz gesagt",
+        text: "Sagen Sie uns, wie Ihre Adresse heute geschrieben wird.",
+        betont: "heute geschrieben wird",
+        zusatz:
+          "Wir sehen nach, was daran hängt, und sagen, was sich ändern ließe.",
+        thema: "anfrage",
+      },
+    ],
+  },
 };
 
 /** Die Serie des Tages (yyyy-mm-dd) oder null, wenn es keine gibt. */
