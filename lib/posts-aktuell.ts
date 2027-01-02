@@ -869,4 +869,33 @@ export const POSTS_AKTUELL: Record<string, AktuellerPost[]> = {
       anlass: "Langes Wochenende",
     },
   ],
+  "2027-01-02": [
+    {
+      kicker: "Merken",
+      text: "Ihre Antwort auf eine Bewertung liest der Verfasser nie wieder.",
+      betont: "nie wieder",
+      zusatz:
+        "Sie steht für alle da, die nach ihm kommen. Besonders die Antwort auf Kritik.",
+      thema: "google",
+      anlass: "Samstag",
+    },
+    {
+      kicker: "Website-Wahrheit",
+      text: "Wird der Laden umgeräumt, sucht selbst der Stammkunde die Butter.",
+      betont: "die Butter",
+      zusatz:
+        "Bei einer neuen Website ist es genauso. Ein Hinweis vorher nimmt den Ärger.",
+      thema: "pflege",
+      anlass: "Erstes Wochenende im Jahr",
+    },
+    {
+      kicker: "Hot Take",
+      text: "Wer Sie weiterempfiehlt, legt den eigenen Ruf mit auf den Tisch.",
+      betont: "auf den Tisch",
+      zusatz:
+        "Deshalb empfiehlt niemand gern etwas, das sich schwer erklären lässt.",
+      thema: "vertrauen",
+      anlass: "Januar",
+    },
+  ],
 };
